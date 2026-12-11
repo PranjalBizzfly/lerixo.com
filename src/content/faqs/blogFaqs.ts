@@ -1,0 +1,81 @@
+// FAQs for individual blog articles, keyed by article slug.
+import type { FaqItem } from './types';
+
+export const BLOG_FAQS: Record<string, FaqItem[]> = {
+  'how-to-test-a-website-before-launching': [
+    { q: 'Should I run pre-launch tests on a developer\'s laptop?', a: 'No. Walk through the key journeys on the production domain or a production-like environment, because that is what visitors will actually use.' },
+    { q: 'How do I keep old bookmarks and search results working after a redesign?', a: 'Set up permanent (301) redirects from the old URLs to the new ones. Also check for links that redirect several times before reaching their destination.' },
+    { q: 'Where do leftover staging URLs usually hide?', a: 'Often in canonical tags, Open Graph images and hard-coded asset paths. Search the rendered HTML of a few key pages for your staging hostname.' },
+    { q: 'Are Lighthouse scores before launch a final verdict on performance?', a: 'No. Lab results are an estimate, and real-user data only arrives after launch. Treat pre-launch numbers as an early warning.' },
+    { q: 'Do basic security checks replace a professional security assessment?', a: 'No. Checking HTTPS, security headers, exposed files and email authentication is cheap and useful, but it is not a substitute for a professional assessment.' },
+    { q: 'What should I keep doing in the week after launch?', a: 'Watch real-user performance data and error monitoring, and re-run your checks after every hotfix. Quick post-launch changes are where regressions tend to come from.' },
+  ],
+  'improve-website-loading-speed': [
+    { q: 'What is the most useful single view for finding slow-loading resources?', a: 'The network waterfall in your browser\'s developer tools. It shows which requests start late, which are large and which block everything else.' },
+    { q: 'Should every image on a page be lazy-loaded?', a: 'No. Lazy-load images and iframes further down the page, but load the main above-the-fold image eagerly, because it is often the LCP element.' },
+    { q: 'How long should static files be cached?', a: 'Fingerprinted files such as app.3f9a1c.js can be cached for a year with an immutable Cache-Control header. HTML documents should be checked with the server for a fresh copy.' },
+    { q: 'What usually causes a poor INP score?', a: 'Heavy main-thread JavaScript work. Splitting bundles, removing unused libraries and breaking up long tasks all help.' },
+    { q: 'How do I stop a fast site from slowly becoming slow again?', a: 'Agree on a performance budget, such as a maximum page weight or target LCP, and check it regularly. Re-test after every significant release and watch field data.' },
+  ],
+  'seo-testing-guide': [
+    { q: 'Does blocking a URL in robots.txt keep it out of search results?', a: 'Not necessarily. robots.txt controls crawling, not indexing, so a blocked URL can still appear if other sites link to it. A crawler also cannot see a noindex tag on a page it is not allowed to fetch.' },
+    { q: 'Will search engines always use the canonical URL I declare?', a: 'Not always. Webmaster tools such as Google Search Console show which canonical the search engine actually selected, which may differ from the one you declared.' },
+    { q: 'Does the meta description affect rankings?', a: 'It is not a ranking factor, but it often forms the search snippet, so it should still be present and unique.' },
+    { q: 'Do Open Graph and X (Twitter) card tags help SEO?', a: 'They do not affect rankings directly. They control how links look when shared, so each important page should still have a title, description and image.' },
+    { q: 'When are SEO regressions most likely to appear?', a: 'Usually with releases, migrations or infrastructure changes. Test before and after significant releases and run a full crawl on a schedule.' },
+  ],
+  'website-security-testing-explained': [
+    { q: 'Does a clean security header check mean my site is secure?', a: 'No. A header check says nothing about whether your application, such as a login form, is vulnerable to injection or other flaws.' },
+    { q: 'Which type of security testing should I start with?', a: 'Configuration checks are the cheapest layer and the easiest to run continuously, so they are a sensible starting point. They are only one layer, though.' },
+    { q: 'Can I run a vulnerability scan against any website?', a: 'No. Active scanning and penetration testing must only be carried out against systems you own or have written permission to test.' },
+    { q: 'How can I add a Content-Security-Policy without breaking my site?', a: 'Start with the Content-Security-Policy-Report-Only header. Browsers report violations without blocking anything, so you can find legitimate scripts before enforcing the policy.' },
+    { q: 'Is it safe to put API keys in front-end JavaScript?', a: 'Anything shipped to the browser is public. Only publishable keys designed for client-side use belong there.' },
+    { q: 'Does Website Tester do penetration testing?', a: 'No. It performs configuration checking only, so sites handling personal data or payments should also plan for scanning, code review and periodic penetration testing.' },
+  ],
+  'responsive-website-testing': [
+    { q: 'Is checking a phone, a tablet and a desktop size enough?', a: 'No. Bugs often appear between breakpoints, so slowly drag the window from narrow to wide to catch wrapping, overlap and horizontal scrollbars.' },
+    { q: 'Why does text look tiny on mobile even with responsive CSS?', a: 'The viewport meta tag is probably missing. Without it, mobile browsers render the page at desktop width and shrink it to fit.' },
+    { q: 'How big should touch targets be?', a: 'WCAG 2.2 level AA asks for targets of at least 24 by 24 CSS pixels, or enough spacing around smaller ones.' },
+    { q: 'Can browser device emulation replace testing on real phones?', a: 'No. Emulation does not reproduce real hardware performance, on-screen keyboards, changing browser toolbars or the feel of tapping with a finger.' },
+    { q: 'How do I choose which devices and browsers to test?', a: 'Use your analytics to find what visitors actually use, cover the most common combinations on every release and rotate through the rest periodically.' },
+    { q: 'Does the mobile layout have to match the desktop layout?', a: 'No, but it should offer the same essential content and actions. Writing down the expected behaviour at small widths helps testers report genuine defects.' },
+  ],
+  'manual-vs-automated-testing': [
+    { q: 'Do I have to choose between manual and automated testing?', a: 'No. Healthy website projects use both; the real question is which kind of check belongs where.' },
+    { q: 'Why do manual regression passes become less reliable over time?', a: 'People get bored, skip steps and check slightly different things each time, and the pass tends to shrink as deadlines approach.' },
+    { q: 'Why find elements by label and role instead of CSS class in automated tests?', a: 'It makes tests more resilient to styling changes and encourages accessible markup.' },
+    { q: 'When is a check worth automating?', a: 'When it is repeated often, has a clear expected result and would hurt if it silently broke. If a manual check has caught the same issue twice, consider automating it.' },
+    { q: 'What should I do about a test that fails at random?', a: 'Treat it as a bug and fix or delete it. A flaky test teaches the team to ignore failing builds, which is worse than having no test.' },
+  ],
+  'find-and-fix-broken-links': [
+    { q: 'Should I redirect every broken URL to the home page?', a: 'No. Redirect to the closest relevant replacement. If there is none, an honest 404 or 410 is better than a misleading redirect.' },
+    { q: 'What is the difference between a 404 and a 410?', a: 'A 404 means nothing exists at the URL. A 410 means the resource was removed deliberately and will not return.' },
+    { q: 'Does a failed HEAD request always mean the link is broken?', a: 'No. Some servers answer HEAD with 405 or block automated requests. Re-check with a normal GET or in a browser before changing anything.' },
+    { q: 'Where can broken links hide besides the page body?', a: 'Navigation menus, footers, sitemaps, canonical tags, hreflang annotations, PDFs and emails. A broken footer link repeats on every page, so it is often the most valuable fix.' },
+    { q: 'How can I find broken URLs that other sites link to?', a: 'Filter your server or CDN logs for 404 responses. They show broken URLs that real visitors and bots are actually requesting.' },
+    { q: 'Is a link checker on one page enough for a large site?', a: 'It is useful for spot checks of key pages, but larger sites need a full crawl or log analysis alongside it.' },
+  ],
+  'website-accessibility-testing-guide': [
+    { q: 'Does passing an automated accessibility scan mean my site conforms to WCAG?', a: 'No. Automated tools catch many rule-based problems but cannot judge meaning, such as whether alt text actually describes an image. A passing scan is a good start, not proof of conformance.' },
+    { q: 'What contrast ratio does WCAG 2.2 AA require for text?', a: 'At least 4.5:1 against the background, or 3:1 for large text.' },
+    { q: 'Which screen reader should I test with?', a: 'Pick a combination your audience is likely to use, for example NVDA with Firefox or Chrome on Windows, or VoiceOver with Safari on macOS and iOS.' },
+    { q: 'Do I need to be an expert screen reader user to test?', a: 'No. Learning a handful of commands and testing key templates regularly is more valuable than an occasional big audit. For a formal conformance claim, involve experienced testers and disabled users.' },
+    { q: 'How can I tell what a screen reader will announce for a button?', a: 'Inspect the element\'s computed name and role in the browser\'s accessibility panel. If the accessible name is empty, a screen reader user will hear only "button".' },
+    { q: 'Does Website Tester check colour contrast?', a: 'No. Its Accessibility module covers alt text, form labels, document language and heading structure, so pair it with a contrast checker and manual testing.' },
+  ],
+  'how-visual-regression-testing-works': [
+    { q: 'What happens when a visual test fails?', a: 'A person reviews the diff and decides whether the change is a bug or an intended update. Intended changes become the new baseline.' },
+    { q: 'What threshold should I use for pixel differences?', a: 'There is no universal value. A setting such as a 1% maximum diff ratio is a starting point that you tune to your pages.' },
+    { q: 'Why do my visual tests fail when nothing has really changed?', a: 'Common causes are dynamic content, animations, late-loading fonts, lazy-loaded images and different systems rendering text differently. Mask dynamic content, disable animations and capture in the same pinned environment.' },
+    { q: 'Can visual regression testing catch a layout bug that already exists?', a: 'No. If the baseline already contains the bug, the test will protect it. A pixel diff only shows that something changed, not whether it is good.' },
+    { q: 'Should baselines be regenerated automatically when a test fails?', a: 'No. Keep them in version control and update them deliberately in the pull request that changes the design, otherwise they stop protecting anything.' },
+    { q: 'Does Website Tester do screenshot-based visual diffing?', a: 'No. Its Visual & design module and AI Visual Review inspect the rendered page instead, which complements a dedicated pixel-diff tool.' },
+  ],
+  'website-testing-best-practices-for-developers': [
+    { q: 'Why push checks down to unit tests where possible?', a: 'A bug caught by a unit test in milliseconds is cheaper than one caught by a browser test in minutes, or by a customer in production.' },
+    { q: 'What makes automated tests flaky, and how do I avoid it?', a: 'Fixed sleeps, brittle selectors, shared test data and tests that depend on each other. Wait for conditions, select elements by role or label, control your data and keep tests independent.' },
+    { q: 'Should full-site audits run on every pull request?', a: 'Usually not. Keep the pull-request pipeline to a few minutes and move slower checks such as full-site audits to a nightly or post-deploy job.' },
+    { q: 'Why monitor a site when nobody has deployed anything?', a: 'Content editors publish pages, certificates expire, third-party scripts update and external links die. Scheduled audits and uptime monitoring catch this drift.' },
+    { q: 'What should I do when a bug reaches production?', a: 'Add a test that would have caught it before you fix it. Over time this builds a regression suite based on how your site really breaks.' },
+  ],
+};

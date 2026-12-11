@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test:routes": "vite build --ssr scripts/route-smoke.tsx --outDir .route-test --emptyOutDir --logLevel warn && node .route-test/route-smoke.js",
+    "test:responsive": "vite build --ssr scripts/responsive-audit.ts --outDir .audit-build --emptyOutDir --logLevel warn && node .audit-build/responsive-audit.js"
   },
   "dependencies": {
     "framer-motion": "^12.23.12",
