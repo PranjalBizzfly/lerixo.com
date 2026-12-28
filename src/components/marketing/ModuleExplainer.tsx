@@ -128,7 +128,7 @@ export function ModuleExplainer({ m }: { m: AuditModule }) {
         <section data-reveal="up" aria-labelledby="m-output" className="space-y-4">
           <H2 id="output">Expected Output</H2>
           <p className="text-[15px] text-body leading-relaxed max-w-3xl">{d.output.summary}</p>
-          <div className="rounded-2xl border border-line bg-surface overflow-hidden max-w-3xl">
+          <div data-kb-skip className="rounded-2xl border border-line bg-surface overflow-hidden max-w-3xl">
             <div className="px-4 py-2 border-b border-line bg-subtle flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-muted"><span>Example finding</span><span>Illustration, not a real result</span></div>
             <div className="p-5 space-y-3">
               <div className="flex flex-wrap items-center gap-2"><SeverityPill severity={d.output.example.severity} /><span className="text-sm font-bold text-ink">{d.output.example.title}</span></div>

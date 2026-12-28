@@ -15,7 +15,7 @@ export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'steps'; items: { title: string; text: string }[] }
-  | { type: 'callout'; tone: 'info' | 'warning' | 'pending'; title?: string; text: string }
+  | { type: 'callout'; tone: 'info' | 'warning'; title?: string; text: string }
   | { type: 'code'; lang?: string; code: string }
   | { type: 'features'; items: { title: string; text: string; icon?: IconName }[] }
   | { type: 'faq'; items: { q: string; a: string }[] }

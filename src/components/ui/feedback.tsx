@@ -9,7 +9,7 @@ import { Button, Skeleton } from './core';
 
 export const Callout = ({ tone = 'info', title, children, className }: { tone?: 'info' | 'warning' | 'pending' | 'error' | 'success'; title?: ReactNode; children?: ReactNode; className?: string }) => {
   const map = {
-    info: { Icon: Info, cls: 'border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-400/30 dark:bg-sky-500/10 dark:text-sky-100' },
+    info: { Icon: Info, cls: 'border-emerald-200 bg-emerald-50/70 text-ink dark:border-emerald-400/25 dark:bg-emerald-500/10' },
     warning: { Icon: AlertTriangle, cls: 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-100' },
     pending: { Icon: PlugZap, cls: 'border-dashed border-line-strong bg-subtle text-body' },
     error: { Icon: CircleSlash, cls: 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-400/30 dark:bg-rose-500/10 dark:text-rose-100' },

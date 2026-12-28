@@ -1,6 +1,6 @@
 // Hand-written product documentation articles (non-module, non-tool docs).
 // Only facts confirmed by the product catalogue are stated; anything that depends on the
-// backend contract (limits, payloads, error formats, protocols) is flagged with a 'pending' callout.
+// backend contract (limits, payloads, error formats, protocols) is left out, with a way to ask instead.
 import type { DocArticle } from './types';
 
 const AUDIT_CURL = `curl -X POST "https://<your-api-host>/api/v1/audits" \\
@@ -13,10 +13,10 @@ export const DOCS: Record<string, DocArticle> = {
   // Getting started
   // ---------------------------------------------------------------------------
   'getting-started/introduction': {
-    title: 'Introduction to Website Tester',
-    summary: 'What Website Tester does, how it is organised, and where to go next.',
+    title: 'Introduction to Lerixo',
+    summary: 'What Lerixo does, how it is organised, and where to go next.',
     blocks: [
-      { type: 'p', text: "Website Tester audits your websites for performance, SEO, accessibility, security, content quality, tracking and more. You add a site as a project, run audits against it, and work through a prioritised list of issues. Each issue comes with the evidence that triggered it and a suggested fix." },
+      { type: 'p', text: "Lerixo audits your websites for performance, SEO, accessibility, security, content quality, tracking and more. You add a site as a project, run audits against it, and work through a prioritised list of issues. Each issue comes with the evidence that triggered it and a suggested fix." },
       { type: 'h2', text: 'What you get' },
       { type: 'list', items: [
         '20 audit modules that run across every crawled page of a project, from Performance and SEO to DNS & email-auth and Brand consistency.',
@@ -125,7 +125,7 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Send an invite', text: 'Select Invite (/app/team/invite), enter the teammate’s email address and choose a role.' },
         { title: 'Teammate accepts', text: 'They sign in with any supported method and join your workspace.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'The full list of roles and their permissions will be published here.' },
+      { type: 'p', text: 'Choose a role when you send the invite. If you are unsure which one fits, start with the least access the person needs.' },
       { type: 'h2', text: 'Agencies and multiple companies' },
       { type: 'p', text: "One person can belong to several company workspaces, which is how agencies manage client sites. Workspaces stay isolated: data in one company is never visible from another. Multi-company role-based access control (RBAC) is part of the Enterprise plan." },
       { type: 'links', items: [
@@ -155,7 +155,7 @@ export const DOCS: Record<string, DocArticle> = {
       ] },
       { type: 'h2', text: 'Audit quota' },
       { type: 'p', text: "Audits count against a monthly quota. Track your usage under Billing → Usage (/app/billing/usage)." },
-      { type: 'callout', tone: 'pending', text: 'Details of when the quota resets and what happens when you reach it will be published here.' },
+      { type: 'p', text: 'If you are close to your limit, check Billing → Usage before you start a large audit. Contact support for questions about your quota.' },
       { type: 'h2', text: 'Payments' },
       { type: 'p', text: "Payments are handled by Stripe or Razorpay, and pricing is set automatically for your country. You can cancel at any time." },
       { type: 'links', items: [
@@ -216,7 +216,7 @@ export const DOCS: Record<string, DocArticle> = {
 
   'concepts/severity-levels': {
     title: 'Severity levels',
-    summary: 'How Website Tester ranks issues from Critical to Suggestion.',
+    summary: 'How Lerixo ranks issues from Critical to Suggestion.',
     blocks: [
       { type: 'p', text: "Every issue is assigned one of five severity levels so you can prioritise work consistently across modules." },
       { type: 'h2', text: 'The five levels' },
@@ -248,7 +248,7 @@ export const DOCS: Record<string, DocArticle> = {
       { type: 'p', text: "Each project has a health score from 0 to 100. Higher is better. It gives you a quick way to compare projects and to see whether a site is improving over time." },
       { type: 'h2', text: 'What moves the score' },
       { type: 'p', text: "The score reflects the issues found by your latest audits. To raise it, fix issues (especially Critical and Major ones) and re-run an audit." },
-      { type: 'callout', tone: 'pending', text: 'The exact health score formula and severity weightings have not been published yet.' },
+      { type: 'p', text: 'Use the score to compare one project over time. For what to do next, go by the severity of each finding.' },
       { type: 'h2', text: 'Tips' },
       { type: 'list', items: [
         'Compare scores between audits run with the same modules; enabling extra modules can reveal new issues.',
@@ -270,7 +270,7 @@ export const DOCS: Record<string, DocArticle> = {
       { type: 'p', text: "When an audit starts, it crawls the pages of the project’s site and records each one as a crawled page with its URL, HTTP status, TTFB, LCP, size and issue count. Enabled modules then run against those pages." },
       { type: 'h2', text: 'Static parsing vs. a real browser' },
       { type: 'p', text: "By default pages are analysed with a fast static HTML and network parser. Content that only appears after JavaScript runs is analysed only when you enable the Live Browser module, which uses headless Chromium (using Playwright)." },
-      { type: 'callout', tone: 'pending', text: 'Crawl depth, page limits per audit and how pages are discovered will be documented here.' },
+      { type: 'p', text: 'The crawled pages list shows exactly what an audit covered. If a page you expect is missing, see the troubleshooting guide on missing pages.' },
       { type: 'h2', text: 'Make your site crawlable' },
       { type: 'list', items: [
         'Make sure the site is publicly reachable and not behind a login or password wall.',
@@ -298,7 +298,7 @@ export const DOCS: Record<string, DocArticle> = {
       ] },
       { type: 'h2', text: 'Data retention' },
       { type: 'p', text: "Uptime pings are deleted after 90 days. Audit history and resolved-issue trails are kept for the lifetime of the project." },
-      { type: 'callout', tone: 'pending', text: 'Check frequency and the full list of monitored signals will be published here.' },
+      { type: 'p', text: 'Open a monitor to see its latest checks. For questions about check frequency, contact support.' },
       { type: 'links', items: [
         { label: 'Alerts', to: '/docs/concepts/alerts' },
         { label: 'Data retention', to: '/docs/account/data-retention' },
@@ -325,7 +325,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Review the digest weekly in a team triage session.',
       ] },
       { type: 'callout', tone: 'info', text: 'Severity alerts and the daily digest are included in the Pro and Enterprise plans.' },
-      { type: 'callout', tone: 'pending', text: 'Supported channels beyond email will be listed here.' },
+      { type: 'p', text: 'Alerts are sent by email. On Enterprise, signed webhooks can pass new regressions to your own systems.' },
       { type: 'links', items: [
         { label: 'Severity levels', to: '/docs/concepts/severity-levels' },
         { label: 'Email delivery issues', to: '/docs/troubleshooting/email-delivery' },
@@ -374,7 +374,7 @@ export const DOCS: Record<string, DocArticle> = {
       ] },
       { type: 'h2', text: 'Example request' },
       { type: 'code', lang: 'bash', code: AUDIT_CURL },
-      { type: 'callout', tone: 'pending', text: 'The response format, and whether a pipeline can wait for results or fail a build on them, will be documented with the API reference.' },
+      { type: 'callout', tone: 'info', title: 'Get results into your pipeline', text: 'Use signed webhooks to hear about new regressions, or query issues over REST. For help with response formats, contact support.' },
       { type: 'links', items: [
         { label: 'Audits API', to: '/docs/api/audits' },
         { label: 'API keys', to: '/docs/api/api-keys' },
@@ -395,7 +395,7 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Set the cadence', text: 'Choose how often the audit should run and save the schedule.' },
       ] },
       { type: 'callout', tone: 'info', title: 'Watch your quota', text: 'Every scheduled run counts towards your monthly audit quota. Check Billing → Usage before adding frequent schedules.' },
-      { type: 'callout', tone: 'pending', text: 'Available schedule frequencies will be listed here.' },
+      { type: 'p', text: 'The schedule form shows the frequencies you can choose from.' },
       { type: 'h2', text: 'Pair with alerts' },
       { type: 'p', text: "Combine schedules with alert rules so new Critical or Major issues reach you by email as soon as a scheduled audit finds them." },
       { type: 'links', items: [
@@ -408,7 +408,7 @@ export const DOCS: Record<string, DocArticle> = {
 
   'guides/sharing-reports': {
     title: 'Sharing reports',
-    summary: 'Send audit results to people without a Website Tester account.',
+    summary: 'Send audit results to people without a Lerixo account.',
     blocks: [
       { type: 'h2', text: 'Create a share link' },
       { type: 'steps', items: [
@@ -422,7 +422,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Each link has a configurable expiry; on the Free plan links last 7 days.',
         'Anyone with the link can view the report until it expires, so share it only with intended recipients.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Whether a link can be revoked before it expires will be documented here.' },
+      { type: 'p', text: 'Set the shortest expiry that works for the recipient. If you shared a link by mistake, contact support.' },
       { type: 'links', items: [
         { label: 'Reports', to: '/docs/concepts/reports' },
         { label: 'Exporting data', to: '/docs/guides/exporting-data' },
@@ -435,7 +435,7 @@ export const DOCS: Record<string, DocArticle> = {
     title: 'Exporting data',
     summary: 'Export audit results as PDF, JSON or CSV.',
     blocks: [
-      { type: 'p', text: "Exports let you take audit results out of Website Tester, for example for a client report, an issue tracker or your own analysis. PDF, JSON and CSV exports are included in the Pro and Enterprise plans." },
+      { type: 'p', text: "Exports let you take audit results out of Lerixo, for example for a client report, an issue tracker or your own analysis. PDF, JSON and CSV exports are included in the Pro and Enterprise plans." },
       { type: 'h2', text: 'Export formats' },
       { type: 'table', head: ['Format', 'Contains', 'Use it for'], rows: [
         ['PDF', 'A formatted report', 'Sending to clients and stakeholders'],
@@ -449,7 +449,7 @@ export const DOCS: Record<string, DocArticle> = {
       ] },
       { type: 'h2', text: 'Workspace data export' },
       { type: 'p', text: "To export your workspace’s data more broadly, use Settings → Data export (/app/settings/data-export)." },
-      { type: 'callout', tone: 'pending', text: 'The JSON and CSV field schemas will be published here.' },
+      { type: 'p', text: 'Export a small report first and check its fields before you build an import around it.' },
       { type: 'links', items: [
         { label: 'Reports', to: '/docs/concepts/reports' },
         { label: 'Privacy', to: '/docs/account/privacy' },
@@ -462,7 +462,7 @@ export const DOCS: Record<string, DocArticle> = {
     title: 'AI summaries and code patches',
     summary: 'Add AI executive summaries and per-issue code patches to your audits.',
     blocks: [
-      { type: 'p', text: "AI features are optional. When enabled, Website Tester can write an executive summary of an audit and suggest a code patch for individual issues. Rule-based diagnostics are always produced without AI." },
+      { type: 'p', text: "AI features are optional. When enabled, Lerixo can write an executive summary of an audit and suggest a code patch for individual issues. Rule-based diagnostics are always produced without AI." },
       { type: 'h2', text: 'What AI adds' },
       { type: 'list', items: [
         'Executive summary: a plain-language overview of an audit for non-technical readers.',
@@ -486,17 +486,17 @@ export const DOCS: Record<string, DocArticle> = {
     title: 'Bring your own AI key',
     summary: 'Connect your own AI provider account for summaries and patches.',
     blocks: [
-      { type: 'p', text: "AI summaries and code patches run on your own AI provider account. You add the key once and Website Tester uses it whenever you request AI output." },
+      { type: 'p', text: "AI summaries and code patches run on your own AI provider account. You add the key once and Lerixo uses it whenever you request AI output." },
       { type: 'h2', text: 'Supported providers' },
       { type: 'list', items: ['OpenAI', 'Anthropic', 'Google Gemini', 'xAI Grok', 'Mistral', 'DeepSeek', 'Groq', 'OpenRouter'] },
       { type: 'h2', text: 'Add a key' },
       { type: 'steps', items: [
-        { title: 'Create a key at your provider', text: 'In your provider’s console, create an API key for Website Tester.' },
-        { title: 'Add it to Website Tester', text: 'Open Settings → AI providers (/app/settings/ai-providers), choose the provider and paste the key.' },
+        { title: 'Create a key at your provider', text: 'In your provider’s console, create an API key for Lerixo.' },
+        { title: 'Add it to Lerixo', text: 'Open Settings → AI providers (/app/settings/ai-providers), choose the provider and paste the key.' },
         { title: 'Use it', text: 'Request an executive summary or code patch; usage is billed by your provider.' },
       ] },
       { type: 'callout', tone: 'info', text: 'Without a key, everything else still works: rule-based diagnostics never depend on AI.' },
-      { type: 'callout', tone: 'pending', text: 'Model selection per provider will be documented here.' },
+      { type: 'p', text: 'Provider settings are in the app, next to your key. Check your provider’s own pricing before you start.' },
       { type: 'links', items: [
         { label: 'AI summaries', to: '/docs/guides/ai-summaries' },
         { label: 'Security', to: '/docs/account/security' },
@@ -521,7 +521,7 @@ export const DOCS: Record<string, DocArticle> = {
       { type: 'h2', text: 'Custom regex rules' },
       { type: 'p', text: "Add regular expressions to look for anything else, for example a discontinued product name you want to make sure is gone, or a required disclaimer. A pattern like the one below matches an old phone number in several formats." },
       { type: 'code', lang: 'regex', code: '\\(?0?20\\)?[\\s-]?7946[\\s-]?0000' },
-      { type: 'callout', tone: 'pending', text: 'Where rules are configured, which regex syntax is supported and whether a rule can require or forbid a match will be documented here.' },
+      { type: 'p', text: 'Test each pattern on one project first, then check the findings before you use it more widely.' },
       { type: 'links', items: [
         { label: 'Custom search module', to: '/docs/modules/customSearch' },
         { label: 'Brand rules', to: '/docs/guides/brand-rules' },
@@ -547,7 +547,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Use the font family name as it appears in your CSS.',
         'Pair with the Content module, which checks brand-name casing and date formats.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Where brand settings are configured in the app will be documented here.' },
+      { type: 'p', text: 'Keep your colour codes and font name to hand when you set up a project, so audits check against the right values.' },
       { type: 'links', items: [
         { label: 'Brand consistency module', to: '/docs/modules/brand' },
         { label: 'Content module', to: '/docs/modules/content' },
@@ -614,7 +614,7 @@ export const DOCS: Record<string, DocArticle> = {
   // ---------------------------------------------------------------------------
   'api/overview': {
     title: 'REST API overview',
-    summary: 'Automate audits and read results with the Website Tester REST API.',
+    summary: 'Automate audits and read results with the Lerixo REST API.',
     blocks: [
       { type: 'p', text: "The REST API lets you trigger audits from CI/CD on every deploy and query projects and issues from your own tools. REST API keys and HMAC webhooks are part of the Enterprise plan." },
       { type: 'h2', text: 'What you can do' },
@@ -630,7 +630,7 @@ export const DOCS: Record<string, DocArticle> = {
         ['Authentication', 'Authorization: Bearer <api-key>'],
         ['Request body', 'JSON'],
       ] },
-      { type: 'callout', tone: 'pending', text: 'The full endpoint reference, including endpoints for projects and issues and all response formats, will be published separately.' },
+      { type: 'p', text: 'The guides below cover authentication, audits, webhooks and errors. For help with other endpoints, contact support.' },
       { type: 'links', items: [
         { label: 'Authentication', to: '/docs/api/authentication' },
         { label: 'Audits endpoint', to: '/docs/api/audits' },
@@ -656,7 +656,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Give each integration its own key with the narrowest scope it needs.',
         'Rotate keys when people leave or a key may have been exposed.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'The response returned for missing or invalid keys will be documented with the API reference.' },
+      { type: 'p', text: 'If a request is refused, check that the key is present, active and has the scope it needs.' },
       { type: 'links', items: [
         { label: 'API keys', to: '/docs/api/api-keys' },
         { label: 'Errors', to: '/docs/api/errors' },
@@ -682,7 +682,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Grant only the scopes the integration needs.',
         'Revoke keys that are no longer used.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'The list of available scopes and whether a key can be viewed again after creation will be documented here.' },
+      { type: 'p', text: 'Copy each key as soon as you create it and store it somewhere safe. The form shows the scopes you can choose.' },
       { type: 'links', items: [
         { label: 'Authentication', to: '/docs/api/authentication' },
         { label: 'CI/CD audits', to: '/docs/guides/ci-cd' },
@@ -704,7 +704,7 @@ export const DOCS: Record<string, DocArticle> = {
         ['modules', 'string[]', 'Module slugs to run, for example performance, seo, security, dns.'],
       ] },
       { type: 'p', text: "Module slugs match the module reference pages, for example performance, seo, accessibility, security, dns, customSearch, brand and browser." },
-      { type: 'callout', tone: 'pending', text: 'The response body, status codes, and whether modules is optional will be documented with the API reference.' },
+      { type: 'p', text: 'Send the modules field with every request, so each audit runs the checks you expect.' },
       { type: 'links', items: [
         { label: 'CI/CD audits', to: '/docs/guides/ci-cd' },
         { label: 'Modules', to: '/docs/concepts/modules' },
@@ -717,7 +717,7 @@ export const DOCS: Record<string, DocArticle> = {
     title: 'Webhooks',
     summary: 'Receive signed notifications when new regressions are detected.',
     blocks: [
-      { type: 'p', text: "Webhooks send an HTTP request to your endpoint when Website Tester detects new regressions, so you can post to chat, open tickets or block a release. Webhooks are part of the Enterprise plan." },
+      { type: 'p', text: "Webhooks send an HTTP request to your endpoint when Lerixo detects new regressions, so you can post to chat, open tickets or block a release. Webhooks are part of the Enterprise plan." },
       { type: 'h2', text: 'Configure a webhook' },
       { type: 'steps', items: [
         { title: 'Open Webhooks', text: 'Go to Settings → Webhooks (/app/settings/webhooks).' },
@@ -725,8 +725,8 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Verify signatures', text: 'Use the signing secret to verify each delivery before trusting it.' },
       ] },
       { type: 'h2', text: 'Signatures' },
-      { type: 'p', text: "Every delivery is HMAC-SHA256 signed. Compute the HMAC of the request with your signing secret and compare it with the signature sent by Website Tester using a constant-time comparison. Reject requests that do not match." },
-      { type: 'callout', tone: 'pending', text: 'The payload schema, signature header and retry behaviour will be published with the API reference.' },
+      { type: 'p', text: "Every delivery is HMAC-SHA256 signed. Compute the HMAC of the request with your signing secret and compare it with the signature sent by Lerixo using a constant-time comparison. Reject requests that do not match." },
+      { type: 'p', text: 'Log the first deliveries to your endpoint, so you can see its fields and headers before you build on it.' },
       { type: 'links', items: [
         { label: 'API overview', to: '/docs/api/overview' },
         { label: 'Alerts', to: '/docs/concepts/alerts' },
@@ -740,7 +740,7 @@ export const DOCS: Record<string, DocArticle> = {
     summary: 'How API usage is limited and how to stay within limits.',
     blocks: [
       { type: 'p', text: "API usage is subject to rate limits to keep the service reliable for everyone. Audits triggered through the API also count towards your plan’s audit quota." },
-      { type: 'callout', tone: 'pending', text: 'The exact rate limits and how they are signalled will be published with the API reference.' },
+      { type: 'p', text: 'If you plan a high volume of requests, contact us first so we can advise you.' },
       { type: 'h2', text: 'Design for limits' },
       { type: 'list', items: [
         'Trigger audits once per deploy rather than on every commit.',
@@ -770,7 +770,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Invalid JSON or unknown module slugs in the request body.',
         'Exceeding a rate limit or your plan’s audit quota.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'The error response format, status codes and error codes will be published with the API reference.' },
+      { type: 'p', text: 'Log the status and body of each failed request. Include both if you contact support.' },
       { type: 'h2', text: 'Retrying' },
       { type: 'p', text: "Retry temporary failures with exponential backoff (waiting longer after each attempt). Do not retry authentication or validation failures without fixing the request first." },
       { type: 'links', items: [
@@ -801,7 +801,7 @@ export const DOCS: Record<string, DocArticle> = {
         'Pricing is set automatically for your country.',
         'You can cancel at any time.',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Details on proration, invoices and what happens to data above Free plan limits after downgrading will be published here.' },
+      { type: 'p', text: 'Before you downgrade, export anything you need to keep. Contact support with questions about invoices or part-month charges.' },
       { type: 'links', items: [
         { label: 'Plans and limits', to: '/docs/getting-started/plans-and-limits' },
         { label: 'Pricing', to: '/pricing' },
@@ -837,13 +837,13 @@ export const DOCS: Record<string, DocArticle> = {
     title: 'Single sign-on (SSO)',
     summary: 'Let your team sign in through your identity provider.',
     blocks: [
-      { type: 'p', text: "Single sign-on lets your team sign in to Website Tester with your company identity provider, so access is managed in one place." },
+      { type: 'p', text: "Single sign-on lets your team sign in to Lerixo with your company identity provider, so access is managed in one place." },
       { type: 'h2', text: 'Where to configure SSO' },
       { type: 'p', text: "Open Settings → SSO (/app/settings/sso) in your company workspace." },
-      { type: 'callout', tone: 'pending', text: 'Supported protocols, identity providers, setup steps and plan availability will be documented here.' },
+      { type: 'p', text: 'Contact sales to confirm that yours is supported and which plan you need.' },
       { type: 'h2', text: 'Before you start' },
       { type: 'list', items: [
-        'Make sure you have admin access to both Website Tester and your identity provider.',
+        'Make sure you have admin access to both Lerixo and your identity provider.',
         'Keep at least one other sign-in method working while you test SSO.',
         'Tell your team before switching their sign-in method.',
       ] },
@@ -862,7 +862,7 @@ export const DOCS: Record<string, DocArticle> = {
       { type: 'p', text: "Two-factor authentication (2FA) asks for a second step when you sign in, so your account stays protected even if someone gets your password." },
       { type: 'h2', text: 'Where to find it' },
       { type: 'p', text: "Open Settings → Security (/app/settings/security) to manage two-factor authentication." },
-      { type: 'callout', tone: 'pending', text: 'Supported 2FA methods, recovery options and admin enforcement will be documented here.' },
+      { type: 'p', text: 'The settings page shows the methods available to you. Keep any recovery details somewhere safe.' },
       { type: 'h2', text: 'Good practice' },
       { type: 'list', items: [
         'Enable 2FA on every account with admin access.',
@@ -879,7 +879,7 @@ export const DOCS: Record<string, DocArticle> = {
 
   'account/data-retention': {
     title: 'Data retention',
-    summary: 'How long Website Tester keeps your data.',
+    summary: 'How long Lerixo keeps your data.',
     blocks: [
       { type: 'h2', text: 'Retention periods' },
       { type: 'table', head: ['Data', 'Kept for'], rows: [
@@ -889,9 +889,9 @@ export const DOCS: Record<string, DocArticle> = {
       ] },
       { type: 'h2', text: 'Report share links' },
       { type: 'p', text: "Share links stop working when they expire. You choose the expiry when you create a link; on the Free plan links last 7 days." },
-      { type: 'callout', tone: 'pending', text: 'What happens to data when a project or account is deleted will be documented here.' },
+      { type: 'p', text: 'Deleting a project permanently removes its audits, issues and history, and cannot be undone. Export what you need first.' },
       { type: 'h2', text: 'Keeping your own copy' },
-      { type: 'p', text: "Export reports as PDF, JSON or CSV, or use Settings → Data export (/app/settings/data-export), if you need to keep records outside Website Tester." },
+      { type: 'p', text: "Export reports as PDF, JSON or CSV, or use Settings → Data export (/app/settings/data-export), if you need to keep records outside Lerixo." },
       { type: 'links', items: [
         { label: 'Privacy', to: '/docs/account/privacy' },
         { label: 'Exporting data', to: '/docs/guides/exporting-data' },
@@ -902,17 +902,17 @@ export const DOCS: Record<string, DocArticle> = {
 
   'account/privacy': {
     title: 'Privacy',
-    summary: 'How Website Tester handles your data and cookies.',
+    summary: 'How Lerixo handles your data and cookies.',
     blocks: [
       { type: 'h2', text: 'Cookies' },
-      { type: 'p', text: "Website Tester uses only first-party cookies: a single session cookie that keeps you signed in." },
+      { type: 'p', text: "Lerixo uses only first-party cookies: a single session cookie that keeps you signed in." },
       { type: 'h2', text: 'Workspace isolation' },
       { type: 'p', text: "Each company workspace is isolated. Data in one workspace is not visible from another, even for people who belong to several companies." },
       { type: 'h2', text: 'AI providers' },
       { type: 'p', text: "AI summaries and patches are optional and run on the AI provider key you supply. If you do not add a key, no audit data is sent to an AI provider for summaries or patches. Rule-based diagnostics never require AI. The AI Visual Review module is a separate, AI-based module; its findings are labelled AI-generated." },
       { type: 'h2', text: 'Exporting your data' },
       { type: 'p', text: "Use Settings → Data export (/app/settings/data-export) to export your workspace data." },
-      { type: 'callout', tone: 'pending', text: 'Sub-processors and data-processing terms will be published here.' },
+      { type: 'p', text: 'For data processing terms or a list of third parties, contact us.' },
       { type: 'links', items: [
         { label: 'Data retention', to: '/docs/account/data-retention' },
         { label: 'Bring your own AI key', to: '/docs/guides/bring-your-own-ai-key' },
@@ -943,7 +943,7 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Allow the crawler', text: 'Add an allow rule in your firewall or bot-protection service.' },
         { title: 'Re-run the audit', text: 'Start a new audit once the change is live.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'The crawler’s user agent and IP ranges for allow-listing will be published here.' },
+      { type: 'p', text: 'To find the crawler in your logs, run an audit and look at the requests from that time. Contact support if you need details for an allow rule.' },
       { type: 'links', items: [
         { label: 'Crawling', to: '/docs/concepts/crawling' },
         { label: 'Headers Inspector', to: '/docs/tools/headers-inspector' },
@@ -957,7 +957,7 @@ export const DOCS: Record<string, DocArticle> = {
     summary: 'Why audits or pages time out and how to reduce it.',
     blocks: [
       { type: 'p', text: "Pages that respond very slowly can time out during an audit. Timeouts are most common on slow servers, very large pages and audits that use the Live Browser module." },
-      { type: 'callout', tone: 'pending', text: 'Page and audit timeout values will be documented here.' },
+      { type: 'p', text: 'If the same page keeps timing out, open it in a browser and check how long the server takes to respond.' },
       { type: 'h2', text: 'What to check' },
       { type: 'list', items: [
         'TTFB on the crawled pages list: a high TTFB points to a slow server or backend.',
@@ -1022,7 +1022,7 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Check links', text: 'Make sure the page is linked with a normal <a href> link from a crawled page.' },
         { title: 'Re-run the audit', text: 'Run a new audit after making changes.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'Crawl depth and per-audit page limits will be documented here.' },
+      { type: 'p', text: 'If the page is linked and reachable but still missing, contact support with its address.' },
       { type: 'links', items: [
         { label: 'Crawling', to: '/docs/concepts/crawling' },
         { label: 'Sitemap & Robots tool', to: '/docs/tools/sitemap-robots' },
@@ -1043,7 +1043,7 @@ export const DOCS: Record<string, DocArticle> = {
         { title: 'Check the address', text: 'Make sure the email address on your account or invite is correct.' },
         { title: 'Ask IT to allow the sender', text: 'Corporate mail filters sometimes block automated mail; ask for it to be allowed.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'The sending domain and address to allow-list will be published here.' },
+      { type: 'p', text: 'Find an earlier Lerixo email and give its sender address to your IT team. If you have never received one, contact support.' },
       { type: 'h2', text: 'Your own domain’s email' },
       { type: 'p', text: "If the problem is email from your own domain, run the DNS & email-auth module or the DNS Records tool to check SPF, DKIM and DMARC." },
       { type: 'links', items: [

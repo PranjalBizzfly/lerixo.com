@@ -48,7 +48,7 @@ export function Blocks({ blocks, variant = 'docs' }: { blocks: Block[]; variant?
     <div className={cn(prose ? 'space-y-5' : 'space-y-10 [&>h2:not(:last-child)]:!mb-4 [&>h2+p:not(:last-child)]:!mb-6')}>
       {blocks.map((b, i) => {
         switch (b.type) {
-          case 'h2': return <h2 key={i} id={slugify(b.text)} data-reveal="up" className={cn('font-bold text-ink tracking-tight scroll-mt-24', prose ? 'text-xl pt-4' : 'text-2xl sm:text-3xl')}>{headingCase(b.text)}</h2>;
+          case 'h2': return <h2 key={i} id={slugify(b.text)} data-reveal="up" className={cn('font-bold text-ink tracking-tight scroll-mt-24', prose ? 'text-xl pt-4' : 'text-2xl sm:text-3xl', blocks[i + 1]?.type === 'faq' && 'text-center')}>{headingCase(b.text)}</h2>;
           case 'h3': return <h3 key={i} id={slugify(b.text)} data-reveal="up" className="text-base font-bold text-ink scroll-mt-24">{headingCase(b.text)}</h3>;
           case 'p': return <p key={i} data-reveal="fade" className={cn('text-body leading-relaxed', prose ? 'text-[15px]' : 'text-base max-w-3xl')}>{b.text}</p>;
           case 'list': {
@@ -78,7 +78,7 @@ export function Blocks({ blocks, variant = 'docs' }: { blocks: Block[]; variant?
               ))}
             </ol>
           );
-          case 'callout': return <div key={i} data-reveal="up"><Callout tone={b.tone} title={b.title ?? (b.tone === 'pending' ? 'Pending' : undefined)}>{b.text}</Callout></div>;
+          case 'callout': return <div key={i} data-reveal="up"><Callout tone={b.tone} title={b.title}>{b.text}</Callout></div>;
           case 'code': return <div key={i} data-reveal="up"><CodeBlock code={b.code} lang={b.lang} /></div>;
           case 'features': {
             const g = balancedGrid(b.items.length);
@@ -98,7 +98,7 @@ export function Blocks({ blocks, variant = 'docs' }: { blocks: Block[]; variant?
             );
           }
           case 'figure': return <div key={i} data-reveal="scale"><Figure art={b.art} caption={b.caption} /></div>;
-          case 'faq': return <div key={i} data-reveal="up"><Faq items={b.items} /></div>;
+          case 'faq': return <div key={i} data-reveal="up" className="max-w-3xl mx-auto"><Faq items={b.items} /></div>;
           case 'table': return (
             <div key={i} data-reveal="up" className="overflow-x-auto rounded-2xl border border-line bg-surface">
               <table className="w-full text-sm">

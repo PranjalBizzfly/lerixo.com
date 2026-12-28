@@ -13,7 +13,7 @@ type XRayFocus = 'all' | 'links' | 'images' | 'structure' | 'meta' | 'security' 
 type Sev = 'critical' | 'major' | 'warning' | 'notice' | 'suggestion' | 'passed';
 
 export const XRAY_STAGES = [
-  { id: 'load', label: 'Load page', ms: 2000, text: 'Website Tester fetches the page. Most modules read the page’s HTML directly. The optional Live Browser module opens it in a real Chromium browser.' },
+  { id: 'load', label: 'Load page', ms: 2000, text: 'Lerixo fetches the page. Most modules read the page’s HTML directly. The optional Live Browser module opens it in a real Chromium browser.' },
   { id: 'scan', label: 'Scan', ms: 2300, text: 'The page is parsed into its parts: headings, links, images, scripts, metadata and response headers.' },
   { id: 'mark', label: 'Inspect elements', ms: 2900, text: 'Each module checks the parts it owns: links for broken targets, images for alt text and weight, headings and tags for SEO.' },
   { id: 'xray', label: 'X-ray view', ms: 2900, text: 'What sits behind the visible page: its structure, security headers, the TLS certificate and DNS email records.' },
@@ -25,7 +25,7 @@ const SEV: Record<Sev, { label: string; dot: string; text: string; ring: string 
   critical: { label: 'Critical', dot: 'bg-rose-500', text: 'text-rose-300', ring: 'border-rose-400/50' },
   major: { label: 'Major', dot: 'bg-orange-500', text: 'text-orange-300', ring: 'border-orange-400/50' },
   warning: { label: 'Warning', dot: 'bg-amber-400', text: 'text-amber-200', ring: 'border-amber-300/50' },
-  notice: { label: 'Notice', dot: 'bg-sky-400', text: 'text-sky-200', ring: 'border-sky-300/50' },
+  notice: { label: 'Notice', dot: 'bg-slate-300', text: 'text-slate-200', ring: 'border-slate-300/50' },
   suggestion: { label: 'Suggestion', dot: 'bg-emerald-300', text: 'text-emerald-200', ring: 'border-emerald-300/40' },
   passed: { label: 'Passed', dot: 'bg-brand', text: 'text-emerald-300', ring: 'border-brand/50' },
 };

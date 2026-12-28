@@ -4,15 +4,17 @@
 //
 // Run with: npm run test:responsive   (needs `npm run build` first; uses the installed Chrome or Edge, no extra packages)
 // Optional: AUDIT_PATHS="/,/pricing" to limit routes, CHROME_PATH to pick a browser.
+// To run widths side by side, start one process per width with its own AUDIT_WIDTHS and AUDIT_PORT.
+// AUDIT_SHARD=1/3 checks every third route, so one width can be split across processes too.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PAGES } from '../src/routes/registry';
 
-const WIDTHS = [375, 768, 1280];
-const PORT = 4179;
-const DEBUG_PORT = 9339;
+const WIDTHS = process.env.AUDIT_WIDTHS?.split(',').map(Number) ?? [375, 768, 1280];
+const PORT = Number(process.env.AUDIT_PORT ?? 4179);
+const DEBUG_PORT = PORT + 5160;
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const BROWSERS = [
@@ -92,7 +94,8 @@ async function main() {
   if (!existsSync('dist/index.html')) throw new Error('Run `npm run build` first.');
 
   const only = process.env.AUDIT_PATHS?.split(',').map((s) => s.trim()).filter(Boolean);
-  const paths = only ?? PAGES.filter((p) => !p.path.includes(':') && p.path !== '*').map((p) => p.path);
+  const [shard, shards] = (process.env.AUDIT_SHARD ?? '1/1').split('/').map(Number);
+  const paths = (only ?? PAGES.filter((p) => !p.path.includes(':') && p.path !== '*').map((p) => p.path)).filter((_, i) => i % shards === shard - 1);
 
   const procs: ChildProcess[] = [];
   const profile = mkdtempSync(join(tmpdir(), 'wt-audit-'));

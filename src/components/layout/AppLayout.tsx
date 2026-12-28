@@ -4,7 +4,7 @@ import {
   Activity, BarChart3, Bell, BookOpen, Boxes, ChevronDown, CreditCard, FileText, FolderKanban, Globe, HelpCircle,
   LayoutDashboard, LogOut, Menu, Search, Settings, ShieldAlert, Siren, PlugZap, FlaskConical, Users, Wrench, ScanSearch,
 } from 'lucide-react';
-import { WebsiteTesterLogo, ThemeToggle } from '../brand';
+import { LerixoLogo, ThemeToggle } from '../brand';
 import { Avatar } from '../ui/core';
 import { Drawer } from '../ui/overlay';
 import { useToast } from '../ui/feedback';
@@ -164,12 +164,12 @@ export default function AppLayout() {
     <div className="min-h-screen bg-canvas text-body lg:pl-64">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-brand focus:text-white">Skip to content</a>
       <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col bg-surface border-r border-line">
-        <div className="h-16 px-5 flex items-center border-b border-line shrink-0"><Link to="/app" aria-label="Dashboard"><WebsiteTesterLogo /></Link></div>
+        <div className="h-16 px-5 flex items-center border-b border-line shrink-0"><Link to="/app" aria-label="Dashboard"><LerixoLogo /></Link></div>
         <div className="p-3 border-b border-line"><CompanySwitcher /></div>
         <div className="flex-1 overflow-y-auto"><SidebarNav /></div>
       </aside>
 
-      <Drawer open={mobileNav} onClose={() => setMobileNav(false)} title={<WebsiteTesterLogo />} side="left">
+      <Drawer open={mobileNav} onClose={() => setMobileNav(false)} title={<LerixoLogo />} side="left">
         <div className="p-3 border-b border-line"><CompanySwitcher /></div>
         <SidebarNav onNavigate={() => setMobileNav(false)} />
       </Drawer>
@@ -177,7 +177,7 @@ export default function AppLayout() {
       <div className="sticky top-0 z-30 bg-header backdrop-blur-xl border-b border-line">
         <div className="h-16 px-4 sm:px-6 flex items-center gap-2 sm:gap-3">
           <button type="button" onClick={() => setMobileNav(true)} aria-label="Open navigation" className="lg:hidden p-2 -ml-2 rounded-xl hover:bg-subtle text-ink"><Menu className="w-5 h-5" /></button>
-          <Link to="/app" className="lg:hidden shrink-0" aria-label="Dashboard"><span className="hidden min-[380px]:inline-flex"><WebsiteTesterLogo /></span><span className="min-[380px]:hidden"><WebsiteTesterLogo compact /></span></Link>
+          <Link to="/app" className="lg:hidden shrink-0" aria-label="Dashboard"><span className="hidden min-[380px]:inline-flex"><LerixoLogo /></span><span className="min-[380px]:hidden"><LerixoLogo compact /></span></Link>
           <button type="button" onClick={() => setPalette(true)} aria-label="Go to any page" className="ml-auto sm:ml-0 shrink-0 sm:shrink sm:flex-1 min-w-0 max-w-md flex items-center justify-center sm:justify-start gap-2 h-10 w-10 sm:w-auto sm:px-3 rounded-full bg-subtle border border-line text-sm text-muted hover:border-line-strong">
             <Search className="w-4 h-4 text-brand-ink shrink-0" /><span className="hidden sm:inline truncate">Go to any page…</span>
           </button>

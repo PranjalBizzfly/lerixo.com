@@ -1,4 +1,4 @@
-# Website Tester — frontend
+# Lerixo — frontend
 
 React 19 · Vite 7 · Tailwind CSS v4 · react-router 7 · framer-motion · lucide-react.
 This repository is **frontend only**. The backend lives in a separate project.
@@ -6,7 +6,8 @@ This repository is **frontend only**. The backend lives in a separate project.
 ```bash
 npm run dev          # local dev server
 npm run build        # type-check + production build (dist/)
-npm run test:routes  # renders all 300 pages and checks each one
+npm run kb           # rewrites public/knowledge-base.md, which the Ask Me chatbot answers from. Run it after changing website text
+npm run test:routes  # renders every page and checks each one
 ```
 
 ## Connecting the backend
@@ -36,7 +37,7 @@ npm run test:routes  # renders all 300 pages and checks each one
 
 | Path | Purpose |
 | --- | --- |
-| `src/routes/registry.ts` | The full page inventory (300 routes). Routing, ⌘K palette, docs nav and tab bars read it. |
+| `src/routes/registry.ts` | The full page inventory. Routing, ⌘K palette, docs nav and tab bars read it. |
 | `src/routes/AppRoutes.tsx` | Maps registry entries to lazy-loaded layouts + templates; error boundary per page. |
 | `src/templates/` | Page templates: `appGeneric` (list/detail/form/analytics), `appWorkspace`, `appEntities`, `marketing`, `docs`, `auth`, `error`. |
 | `src/components/layout/` | Marketing, App (sidebar shell), Auth (split screen), Docs layouts + command palette. |
@@ -48,6 +49,25 @@ npm run test:routes  # renders all 300 pages and checks each one
 | `src/lib/reveal.ts` | Global scroll-reveal system (one IntersectionObserver + CSS in `styles.css`). |
 
 Page counts: marketing 79 · home 1 · auth/onboarding 15 · docs 71 · workspace 129 · system/error 5.
+
+## Deals & Offers
+
+`src/content/deals.ts` is the only place offers are defined. The footer, Pricing menu, Pricing page,
+`/pricing/deals_and_offers`, each `/pricing/deals_and_offers/<offer_slug>` page and the `/lerixo` popup all read it.
+Live, Upcoming and Ended are worked out from `startsAt` / `endsAt` (UTC). `discount` stays `null`, and pages say
+"not confirmed", until the owner approves real terms.
+
+The home page section (`HomeDeals.tsx`) and popup (`DealsPopup.tsx`) are both built from `src/components/home/OfferParts.tsx`:
+the current seasonal offer as a banner, then `STORE_OFFERS` as cards. `STORE_OFFERS` still holds example offers to confirm.
+
+## 3D page scenes
+
+Every page header has a 3D scene that plays on its own and can be dragged round (`src/components/scene3d/`).
+
+- `sceneFor.ts` gives each page a model and an icon. A new page needs a line here; `npm run test:routes` fails if a page is missing or two pages share the same pair.
+- `models.ts` holds the models, `kit.ts` the shapes, colours and timing helpers, `engine.ts` the single shared WebGL renderer (loaded on demand).
+- `PageScene.tsx` is the component. Visitors can pause it, and the choice is remembered. It starts paused under reduced motion, stops off screen, and shows the icon when WebGL is unavailable.
+- The offer pages, `/lerixo` and `/login` use their own artwork instead.
 
 ## Scroll reveal
 

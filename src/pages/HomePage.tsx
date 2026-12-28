@@ -10,14 +10,18 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { WebsiteTesterLogo, SocialIconButtons, ThemeToggle } from '../components/brand';
+import { LerixoLogo, SocialIconButtons, ThemeToggle } from '../components/brand';
 import { MarketingFooter, MarketingHeader } from '../components/layout/MarketingLayout';
 import { Workflow } from '../components/marketing/Workflow';
 import { CountUp } from '../components/ui/reveal';
 import { WebsiteXRay } from '../components/marketing/XRay';
 import { HomeBackdrop } from '../components/marketing/HomeBackdrop';
+import { PageScene } from '../components/scene3d/PageScene';
 import { LaserPortal } from '../components/marketing/LaserPortal';
+import { HomeWidgets } from '../components/home/HomeWidgets';
+import { HomeDeals } from '../components/home/HomeDeals';
 import { normaliseUrl } from '../lib/validation';
+import { HOME_FAQS } from '../content/faqs/home';
 
 // ============================================================================
 // MOCK DATA & CONSTANTS
@@ -61,32 +65,9 @@ const SEVERITY_META = {
   critical: { label: 'Critical', desc: 'Breaks user flow, availability or SEO ranking. Fix today.', color: 'text-rose-700 dark:text-rose-300', bg: 'bg-rose-50 dark:bg-rose-500/15', border: 'border-rose-200 dark:border-rose-400/30', dot: 'bg-rose-600' },
   major: { label: 'Major', desc: 'Significant impact. Fix this sprint.', color: 'text-orange-700 dark:text-orange-300', bg: 'bg-orange-50 dark:bg-orange-500/15', border: 'border-orange-200 dark:border-orange-400/30', dot: 'bg-orange-600' },
   warning: { label: 'Warning', desc: 'Should fix soon. Not blocking.', color: 'text-amber-800 dark:text-amber-300', bg: 'bg-amber-50 dark:bg-amber-500/15', border: 'border-amber-200 dark:border-amber-400/30', dot: 'bg-amber-500' },
-  notice: { label: 'Notice', desc: 'A best-practice reminder.', color: 'text-sky-700 dark:text-sky-300', bg: 'bg-sky-50 dark:bg-sky-500/15', border: 'border-sky-200 dark:border-sky-400/30', dot: 'bg-sky-600' },
+  notice: { label: 'Notice', desc: 'A best-practice reminder.', color: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-slate-400/15', border: 'border-slate-300 dark:border-slate-400/30', dot: 'bg-slate-500' },
   suggestion: { label: 'Suggestion', desc: 'Optional polish.', color: 'text-emerald-800 dark:text-emerald-300', bg: 'bg-emerald-50 dark:bg-emerald-500/15', border: 'border-emerald-200 dark:border-emerald-400/30', dot: 'bg-emerald-600' },
 };
-
-const FAQS = [
-  {
-    q: 'Does this run in a real browser?',
-    a: 'By default, 19 of our 20 audit modules read the page HTML and network responses directly, so audits finish in seconds. When you need JavaScript to actually run, Core Web Vitals, or mobile tap-target checks, turn on the optional Live Browser module. It uses a real Chromium browser (via Playwright).'
-  },
-  {
-    q: 'Where is my data stored?',
-    a: 'All workspace data is kept separate for each company account. Frequent uptime checks are deleted automatically after 90 days, while your audit history and resolved issues are kept for the lifetime of your project.'
-  },
-  {
-    q: 'Can I share a report with non-users?',
-    a: 'Yes. For any project audit you can create a signed public share link with an expiry date you choose. It is ideal for sending to clients or outside contractors, and they do not need to log in. You can also export reports as PDF, JSON, or CSV.'
-  },
-  {
-    q: 'Is the AI summary required?',
-    a: 'Not at all. Every check gives consistent, rule-based results out of the box. AI executive summaries and per-issue code fixes are completely optional, and you can use your own API key from OpenAI, Anthropic, Google Gemini, xAI Grok, Mistral, DeepSeek, Groq, or OpenRouter.'
-  },
-  {
-    q: 'Is there a REST API?',
-    a: 'Yes. Create company API keys with limited permissions in your workspace. Use them to start audits when you deploy (CI/CD), fetch projects and issues through REST endpoints, and get signed webhooks (HMAC-SHA256) in real time when a new regression is found.'
-  }
-];
 
 const INITIAL_PROJECTS = [
   {
@@ -187,7 +168,7 @@ const INITIAL_ISSUES = [
     status: 'Resolved',
     detectedAt: '3 days ago',
     evidence: `Regex match /©\\s*20(2[0-5])/ matched "© 2024 Ullaa Inc." at line 214.`,
-    aiFix: `<span>© {new Date().getFullYear()} Website Tester. All rights reserved.</span>`,
+    aiFix: `<span>© {new Date().getFullYear()} Lerixo. All rights reserved.</span>`,
     history: ['Marked Resolved on Dec 08, 2026']
   }
 ];
@@ -266,7 +247,7 @@ const TrackArrows = ({ track, label }) => (
 const TRACK_CLASS =
   'flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 scroll-px-4 sm:scroll-px-6 pt-2 pb-6';
 const TRACK_CARD_CLASS =
-  'wt-card shrink-0 w-[290px] min-w-[290px] sm:w-[320px] sm:min-w-[320px] snap-start p-5 rounded-2xl bg-surface border border-line shadow-[0_4px_16px_rgba(15,23,42,0.05)] flex flex-col justify-between';
+  'wt-card shrink-0 w-[290px] min-w-[290px] sm:w-[320px] sm:min-w-[320px] snap-start p-5 rounded-2xl bg-surface border border-line shadow-[0_4px_16px_rgba(15,26,22,0.05)] flex flex-col justify-between';
 
 // ============================================================================
 // HEADER QUICK SEARCH (CENTERED PILL + FLOATING POPOVER)
@@ -369,7 +350,7 @@ const HeaderQuickSearch = ({ onSelectTool, onSelectModule }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-0 right-0 top-full mt-2 rounded-2xl bg-surface border border-line shadow-[0_20px_50px_rgba(15,23,42,0.14)] overflow-hidden z-50"
+            className="absolute left-0 right-0 top-full mt-2 rounded-2xl bg-surface border border-line shadow-[0_20px_50px_rgba(15,26,22,0.14)] overflow-hidden z-50"
           >
             <div className="max-h-80 overflow-y-auto p-1.5">
               {shown.length === 0 && (
@@ -657,7 +638,8 @@ export default function HomePage() {
       </section>
 
       {/* Scroll-triggered product facts (all numbers come from the product catalogue) */}
-      <section aria-label="Website Tester in numbers" className="wt-container pb-16">
+      <section aria-label="Lerixo in numbers" className="wt-container pb-16">
+        <PageScene className="mx-auto mb-8 max-w-xl" />
         <div data-reveal-stagger="up" className="grid grid-cols-2 md:grid-cols-5 gap-3 [&>*:last-child]:col-span-2 md:[&>*:last-child]:col-span-1">
           {[
             { v: 20, l: 'Audit modules', to: '/modules' },
@@ -673,6 +655,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Current deals and offers (data: src/content/deals.ts) */}
+      <HomeDeals />
 
       {/* =====================================================================
           HOW IT WORKS (3-COLUMN WHITE CARDS + EXPANDABLE INTERACTIVE WORKFLOW)
@@ -855,6 +840,8 @@ export default function HomePage() {
       </section>
 
       <section id="pricing" className="wt-container py-16">
+        {/* Target of "Shop Deals Now" in the deals popup. Takes up no space. */}
+        <span id="shop" aria-hidden />
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span data-reveal="fade" className="inline-block px-3 py-1 rounded-full bg-brand-soft text-brand-ink text-[11px] font-bold uppercase tracking-wider mb-2">
             Plans & Pricing
@@ -961,12 +948,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="faq" className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+      <section id="faq" data-kb-skip className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         <h2 data-reveal="mask" className="text-2xl sm:text-3xl font-extrabold text-ink text-center mb-8">
           Frequently Asked Questions
         </h2>
         <div className="space-y-4" data-reveal-stagger="up">
-          {FAQS.map((item, idx) => {
+          {HOME_FAQS.map((item, idx) => {
             const isOpen = openFaqIdx === idx;
             return (
               <div key={item.q} className="rounded-2xl bg-surface border border-line overflow-hidden shadow-xs">
@@ -1074,6 +1061,8 @@ export default function HomePage() {
         )}
       </AnimatePresence>
 
+      {/* Current Deals popup and Ask Me chatbot */}
+      <HomeWidgets />
     </div>
   );
 }

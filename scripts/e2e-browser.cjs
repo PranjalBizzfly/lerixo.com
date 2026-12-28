@@ -327,7 +327,7 @@ async function check(name, fn) { try { await fn(); pass(name); } catch (e) { fai
 
   await check('changelog: filters, search, expandable entries, upcoming kept separate', async () => {
     await go('/changelog');
-    await waitText('Discover the latest improvements, features, and fixes in Website Tester.');
+    await waitText('Discover the latest improvements, features, and fixes in Lerixo.');
     await waitText('Sample release notes');
     const rel = 'ol[aria-label="Releases, newest first"] > li';
     const all = (await page.$$(rel)).length;
@@ -371,9 +371,9 @@ async function check(name, fn) { try { await fn(); pass(name); } catch (e) { fai
 
   await check('home: count-up statistics reach their real values', async () => {
     await go('/');
-    const sec = await page.$('section[aria-label="Website Tester in numbers"]');
+    const sec = await page.$('section[aria-label="Lerixo in numbers"]');
     await sec.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    await page.waitForFunction(() => /20\s*Audit modules/.test(document.querySelector('section[aria-label="Website Tester in numbers"]').innerText), { timeout: 4000 });
+    await page.waitForFunction(() => /20\s*Audit modules/.test(document.querySelector('section[aria-label="Lerixo in numbers"]').innerText), { timeout: 4000 });
   });
 
   await check('features demo: severity filter is interactive', async () => {
@@ -528,7 +528,9 @@ async function check(name, fn) { try { await fn(); pass(name); } catch (e) { fai
 
   await check('scroll reveal: content from client-side navigation is revealed', async () => {
     await go('/features');
-    await page.click('header a[href="/pricing"]');
+    await page.click('header button[data-nav-key="Pricing"]');
+    await page.waitForSelector('#menu-pricing a[href="/pricing"]', { visible: true });
+    await page.click('#menu-pricing a[href="/pricing"]');
     await page.waitForFunction(() => location.pathname === '/pricing');
     await page.waitForSelector('[data-reveal-stagger] > [data-reveal]');
     const left = await hiddenAfterScroll();

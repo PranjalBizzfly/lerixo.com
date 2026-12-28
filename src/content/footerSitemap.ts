@@ -24,7 +24,7 @@ export const FOOTER_COLUMNS: SitemapGroup[][] = [
     { title: 'Company', links: [
       { label: 'About', to: '/about' }, { label: 'Customers', to: '/customers' }, { label: 'Enterprise', to: '/enterprise' },
       { label: 'Careers', to: '/careers' }, { label: 'Press', to: '/press' }, { label: 'Partners', to: '/partners' },
-      { label: 'Book a demo', to: '/demo' }, { label: 'Contact', to: '/contact' },
+      { label: 'Book a demo', to: '/demo' }, { label: 'Contact', to: '/contact' }, { label: 'Recognition', to: '/recognition' },
     ] },
     { title: 'Account', links: [
       { label: 'Sign in', to: '/login' }, { label: 'Create account', to: '/signup' }, { label: 'Single sign-on', to: '/sso' },
@@ -33,7 +33,8 @@ export const FOOTER_COLUMNS: SitemapGroup[][] = [
   ],
   [
     { title: 'Product', links: [
-      { label: 'Features', to: '/features' }, { label: 'How it works', to: '/how-it-works' }, { label: 'Pricing', to: '/pricing' },
+      { label: 'Lerixo overview', to: '/lerixo' }, { label: 'Features', to: '/features' }, { label: 'How it works', to: '/how-it-works' }, { label: 'Pricing', to: '/pricing' },
+      { label: 'Fair Price Guarantee', to: '/pricing/fair-price-guarantee' },
       { label: 'Domain monitoring', to: '/monitoring' }, { label: 'Reports', to: '/reports' }, { label: 'Alerts', to: '/alerts' },
       { label: 'AI summaries', to: '/ai' }, { label: 'Team collaboration', to: '/team-collaboration' },
       { label: 'Integrations', to: '/integrations' }, { label: 'REST API', to: '/api' }, { label: 'Security', to: '/security' },

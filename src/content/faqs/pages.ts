@@ -7,7 +7,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   // Product
   // ---------------------------------------------------------------------------
   '/features': [
-    { q: 'What do I get in one Website Tester workspace?', a: '20 audit modules, 8 one-URL tools, findings ranked by severity, monitoring with alerts, and reports you can share. You turn on only the modules you need.' },
+    { q: 'What do I get in one Lerixo workspace?', a: '20 audit modules, 8 one-URL tools, findings ranked by severity, monitoring with alerts, and reports you can share. You turn on only the modules you need.' },
     { q: 'Why do most audits finish in seconds?', a: '19 of the 20 modules use a fast static HTML and network parser. Only the optional Live Browser module loads pages in a real browser, which takes longer.' },
     { q: 'What does the optional Live Browser add?', a: 'It runs real headless Chromium through Playwright. That lets it catch JavaScript runtime errors, measure Core Web Vitals and check mobile tap targets.' },
     { q: 'Are the findings produced by AI?', a: 'No. Every check gives rule-based results, so the same page gives the same findings. AI summaries and code patches are an optional extra that use your own API key.' },
@@ -24,8 +24,8 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   ],
 
   '/about': [
-    { q: 'What is Website Tester?', a: 'A workspace that audits, monitors and reports on the websites you run, so you find problems before your visitors do.' },
-    { q: 'Who is behind Website Tester?', a: 'Website Tester is part of Ullaa. Company background and team information have not been published yet.' },
+    { q: 'What is Lerixo?', a: 'A workspace that audits, monitors and reports on the websites you run, so you find problems before your visitors do.' },
+    { q: 'Who is behind Lerixo?', a: 'Lerixo is part of Ullaa.' },
     { q: 'What principles guide the product?', a: 'Checks are rule-based, so the same page gives the same findings. AI is optional and its findings are labelled, and the site uses one first-party session cookie with no third-party tracking.' },
     { q: 'How is customer data kept apart?', a: 'Workspace data is isolated per company account.' },
     { q: 'How can I reach the team?', a: 'Use the contact page and we will reply by email.' },
@@ -34,17 +34,17 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   '/security': [
     { q: 'Can other companies see my workspace data?', a: 'No. Workspace data is strictly isolated per company account, even for people who belong to several companies.' },
     { q: 'How do I control what teammates can do?', a: 'Role-based access lets you decide who in your company can view, run and manage audits.' },
-    { q: 'Does Website Tester support two-factor authentication?', a: 'Yes, you manage it under Settings, then Security. Supported methods and recovery options have not been documented yet.' },
-    { q: 'How do I know a webhook really came from Website Tester?', a: 'Each webhook is signed with HMAC-SHA256. Check the signature with your signing secret and reject any request that does not match.' },
-    { q: 'Where are your encryption and compliance details?', a: 'Detailed security documentation, including infrastructure, encryption and compliance, has not been published yet. For a procurement review, please use the contact page.' },
-    { q: 'How do I report a security vulnerability?', a: 'See the responsible disclosure page. Until the final policy is published, use the contact form and mark your message as a security report.' },
+    { q: 'Does Lerixo support two-factor authentication?', a: 'Yes. You manage it under Settings, then Security.' },
+    { q: 'How do I know a webhook really came from Lerixo?', a: 'Each webhook is signed with HMAC-SHA256. Check the signature with your signing secret and reject any request that does not match.' },
+    { q: 'How do I get answers for a security review?', a: 'We answer these questions on request. Send your security questionnaire through the contact page.' },
+    { q: 'How do I report a security vulnerability?', a: 'Use the contact form and mark your message as a security report. The responsible disclosure page explains what to include.' },
   ],
 
   '/enterprise': [
     { q: 'What does the Enterprise plan include?', a: 'Up to 100 projects, unlimited or custom audit volume, REST API keys with HMAC webhooks, multi-company role-based access and a priority SLA.' },
     { q: 'How much does Enterprise cost?', a: 'Enterprise is $200 per month. See the pricing page for everything it includes.' },
     { q: 'Can I run audits from my release pipeline?', a: 'Yes. Trigger an audit from CI/CD on each deploy, query projects and issues over REST, and get a signed webhook when a regression appears.' },
-    { q: 'What are the Enterprise SLA terms?', a: 'Enterprise includes a priority SLA, but the figures have not been published yet. They will appear on the SLA page, and sales can answer questions in the meantime.' },
+    { q: 'What are the Enterprise SLA terms?', a: 'Enterprise includes a priority SLA. Ask sales for the terms in writing before you subscribe.' },
     { q: 'What if I need more than 100 projects?', a: 'No published plan covers more than 100 projects. Contact sales to discuss what you need.' },
   ],
 
@@ -64,7 +64,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   ],
 
   '/community': [
-    { q: 'Where are the community channels?', a: 'Community channels have not been announced yet. They will be listed on this page.' },
+    { q: 'Where can I ask questions or share ideas?', a: 'Use the contact form for questions, and the feedback page to suggest new checks.' },
     { q: 'What will the community cover?', a: 'Audit workflows for agencies, in-house teams and developers, questions about modules and findings, requests for new checks, and tips for automating audits in CI/CD.' },
     { q: 'How can I ask a question today?', a: 'Use the contact form for now. The docs and FAQ also answer many common questions.' },
     { q: 'How do I suggest a new check or platform?', a: 'Send your feature request or feedback through the contact form.' },
@@ -74,8 +74,8 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Which plan includes the REST API?', a: 'REST API keys and HMAC webhooks are included in the Enterprise plan.' },
     { q: 'How do I authenticate API requests?', a: 'Send a company API key in the Authorization header as a bearer token. Keys are scoped, so give each integration only the access it needs.' },
     { q: 'How do I start an audit through the API?', a: 'Send a POST request to /api/v1/audits with the project ID and the module slugs you want to run, such as performance and seo.' },
-    { q: 'What are the API rate limits?', a: 'The exact rate limits have not been published yet. Audits started through the API also count towards your plan’s audit quota.' },
-    { q: 'Is there a full endpoint reference?', a: 'Not yet. The full reference, including project and issue endpoints and response formats, will be published separately.' },
+    { q: 'What are the API rate limits?', a: 'API usage is rate limited to keep the service reliable. Audits started through the API also count towards your plan’s audit quota. Contact us before you send a high volume of requests.' },
+    { q: 'Is there a full endpoint reference?', a: 'The API guides in the docs cover authentication, audits, webhooks and errors. Contact us for help with other endpoints.' },
   ],
 
   '/ai': [
@@ -90,7 +90,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   '/monitoring': [
     { q: 'How is monitoring different from an audit?', a: 'An audit checks your site when it runs. Domain monitors keep watching between audits, so you hear about problems sooner.' },
     { q: 'What does a monitor watch?', a: 'Uptime, SSL certificates and DNS, with a history of incidents.' },
-    { q: 'How often are sites checked?', a: 'Check frequency and the full list of monitored signals have not been published yet.' },
+    { q: 'How often are sites checked?', a: 'Open a monitor in your workspace to see its latest checks. Contact us if you need a specific frequency.' },
     { q: 'How long is monitoring data kept?', a: 'Uptime pings are removed after 90 days. Audit history and resolved-issue trails are kept for the lifetime of the project.' },
     { q: 'Can I see whether a site is getting better over time?', a: 'Yes. Each project has a health score from 0 to 100, so you can follow its trend.' },
   ],
@@ -99,13 +99,13 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Which export formats are available?', a: 'PDF, JSON and CSV. PDF suits clients and managers, JSON suits your own tools, and CSV suits spreadsheets.' },
     { q: 'Do people need an account to open a share link?', a: 'No. Share links are signed public links that anyone with the link can view without logging in, until the link expires.' },
     { q: 'How long does a share link last?', a: 'You choose the expiry when you create it. On the Free plan, links last 7 days.' },
-    { q: 'Can I cancel a share link before it expires?', a: 'This has not been documented yet. Share links only with the people who should see the report.' },
+    { q: 'How do I keep share links safe?', a: 'Choose the shortest expiry that works, and share links only with the people who should see the report. Contact support if you shared one by mistake.' },
     { q: 'What does every report include?', a: 'Findings grouped by severity, the project’s health score and rule-based diagnostics for each issue. Any AI-generated findings are clearly labelled.' },
     { q: 'Can I send just one issue to a developer?', a: 'Yes. Per-issue PDF reports let you hand a single finding to the person who will fix it.' },
   ],
 
   '/alerts': [
-    { q: 'How are alerts delivered?', a: 'By email. Other channels have not been published yet, and Enterprise accounts can also receive signed webhooks for new regressions.' },
+    { q: 'How are alerts delivered?', a: 'By email. Enterprise accounts can also receive signed webhooks for new regressions.' },
     { q: 'Which findings send an alert straight away?', a: 'You choose the severity levels that should send an immediate email. Everything below that goes into a digest.' },
     { q: 'What is the digest?', a: 'A bundle of lower-severity findings sent together, instead of one email per finding.' },
     { q: 'What is a good starting setup?', a: 'Send Critical and Major issues straight away, and leave Warning, Notice and Suggestion for the digest.' },
@@ -115,7 +115,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
 
   '/team-collaboration': [
     { q: 'Can I give teammates different levels of access?', a: 'Yes. Role-based access lets you give each teammate the access their role needs.' },
-    { q: 'How many team members can I add?', a: 'Seat counts have not been published for any plan. Contact sales to confirm what fits your team.' },
+    { q: 'How many team members can I add?', a: 'The plans do not list a number. Contact sales to confirm what fits your team.' },
     { q: 'Can clients see reports without an account?', a: 'Yes. Signed public share links let clients and stakeholders view a report without logging in.' },
     { q: 'Can an agency manage several client companies?', a: 'Yes. Multi-company role-based access is included in the Enterprise plan, and each company’s data stays isolated.' },
     { q: 'How do marketing, SEO and engineering share the work?', a: 'They work from one issue list in one workspace, and per-issue PDFs go straight to whoever owns the fix.' },
@@ -125,7 +125,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Who can become a partner?', a: 'Agencies, consultants and platforms that audit and maintain websites for clients, as well as creators, educators, hosting providers and resellers.' },
     { q: 'What partnership models are there?', a: 'Service partner, technology partner, referral (affiliate) and reseller.' },
     { q: 'How do I apply?', a: 'Fill in the form on the partners page. We read every application and reply by email.' },
-    { q: 'What are the partner tiers and benefits?', a: 'Partner tiers, benefits, a directory and a partner portal have not been published yet. They will appear on the partners page once confirmed.' },
+    { q: 'What are the partner tiers and benefits?', a: 'There are no public tiers. Ask about terms when you apply and we will answer by email.' },
     { q: 'Do partners get special product features?', a: 'No. Features such as multi-company access, share links and exports are standard product features, not partner-only benefits.' },
     { q: 'I run a platform. Where should I start?', a: 'Read the API overview first, then apply as a technology partner using the form.' },
   ],
@@ -142,9 +142,31 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Is there a yearly billing option?', a: 'No yearly option has been published. Paid plans are billed monthly, and you can cancel at any time.' },
     { q: 'Which payment providers are supported?', a: 'Stripe and Razorpay. Pricing automatically detects your country.' },
     { q: 'What does "not listed" mean in the comparison table?', a: 'It means that plan’s published features do not mention the item. Ask sales before you rely on it.' },
-    { q: 'How many team members does each plan include?', a: 'Seat counts are not published for any plan. Multi-company role-based access is listed on Enterprise.' },
+    { q: 'How many team members does each plan include?', a: 'The plans do not list a number. Multi-company role-based access is part of Enterprise. Contact sales to confirm what fits your team.' },
     { q: 'How does the plan recommender work?', a: 'It estimates your audits per month as websites times how often you test, then picks the cheapest plan whose published limits cover that. It runs in your browser and sends nothing.' },
     { q: 'Do scheduled audits count towards my monthly quota?', a: 'Yes. Every scheduled run counts towards your monthly audit quota.' },
+  ],
+
+  '/pricing/deals_and_offers': [
+    { q: 'What is the difference between live and upcoming?', a: 'A live offer is inside its published dates today. An upcoming offer has a start date in the future. The page updates by itself from those dates.' },
+    { q: 'Where do I find the terms of an offer?', a: 'On the page of that offer. It lists the discount if one is confirmed, the billing terms, the exact dates and how to check that an offer is genuine.' },
+    { q: 'What does "Discount not confirmed" mean?', a: 'No price reduction has been approved for that offer yet, so the published plan prices apply. The offer page will show the reduction if one is confirmed.' },
+    { q: 'Can I combine a seasonal offer with a country discount?', a: 'No. Country discounts cannot be combined with seasonal campaigns. Where several apply, the single largest reduction is used.' },
+  ],
+
+  '/pricing/fair-price-guarantee': [
+    { q: 'What is the Fair Price Guarantee?', a: 'A country-based pricing policy for paid plans. Each country is placed in a pricing tier using its GDP per capita from the World Bank.' },
+    { q: 'What discount does my country get?', a: 'Find your country in the table on this page to see its tier. For a discounted tier, contact us and we will confirm the rate for your country.' },
+    { q: 'Where does the GDP data come from?', a: 'From the World Bank indicator NY.GDP.PCAP.CD (GDP per capita, current US$), using the latest year available for each country. A dated copy is kept with the site.' },
+    { q: 'What if my country has no GDP data?', a: 'Countries without current data are not excluded. They are placed in Individual Review and assessed case by case.' },
+    { q: 'Does the Free plan change?', a: 'No. The Free plan is already $0 forever, so the country tiers apply only to paid plans.' },
+  ],
+
+  '/recognition': [
+    { q: 'Has Lerixo won any awards?', a: 'No awards are listed. We only add an award once it can be verified.' },
+    { q: 'How do you decide what to list here?', a: 'We list only recognition we can verify, with the awarding body named. Unverified mentions are left out.' },
+    { q: 'Why are review platforms shown without ratings?', a: 'They are public platforms where customers may review Lerixo in future. No ratings are shown because none have been verified.' },
+    { q: 'I want to nominate Lerixo for an award. Who do I contact?', a: 'Please send the details through the media enquiries page. We will reply by email.' },
   ],
 
   '/modules': [
@@ -167,24 +189,24 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   // Company and feeds
   // ---------------------------------------------------------------------------
   '/customers': [
-    { q: 'What will I find on the customers page?', a: 'Stories from teams that use Website Tester to keep their sites healthy, listed as they are published.' },
-    { q: 'Why is the customer list empty?', a: 'If no stories are shown, none have been published yet.' },
-    { q: 'What kinds of teams is Website Tester built for?', a: 'There are dedicated pages for e-commerce, SaaS, agencies, publishers, marketing teams, developers, QA teams and SEO teams.' },
-    { q: 'Can I try Website Tester before reading more?', a: 'Yes. The Free plan costs $0 and includes 1 project, 10 audits a month and all 8 standalone tools.' },
+    { q: 'What will I find on the customers page?', a: 'The kinds of teams Lerixo is built for. Customer names and stories are only shown with permission.' },
+    { q: 'Why are there no customer names here?', a: 'We only show customers who have given permission. You can judge the product yourself with the Free plan.' },
+    { q: 'What kinds of teams is Lerixo built for?', a: 'There are dedicated pages for e-commerce, SaaS, agencies, publishers, marketing teams, developers, QA teams and SEO teams.' },
+    { q: 'Can I try Lerixo before reading more?', a: 'Yes. The Free plan costs $0 and includes 1 project, 10 audits a month and all 8 standalone tools.' },
   ],
 
   '/careers': [
-    { q: 'Where are the open roles?', a: 'Open roles are listed on the careers page as they are published.' },
+    { q: 'Where are the open roles?', a: 'Any open roles are listed on the careers page. You can also introduce yourself at any time.' },
     { q: 'How do I apply for a role?', a: 'Use the contact form, choose "Other", and start the subject with "Job application" followed by the role.' },
     { q: 'Will I hear back?', a: 'Yes. We reply to every application by email, using the address you give us.' },
-    { q: 'What are the benefits, working arrangements and locations?', a: 'These have not been published yet. They will be listed with each role.' },
+    { q: 'What are the benefits, working arrangements and locations?', a: 'Ask in your application and we will answer by email.' },
     { q: 'Can I apply if no role fits?', a: 'Yes. You can introduce yourself through the contact form.' },
   ],
 
   '/press': [
-    { q: 'How do journalists contact Website Tester?', a: 'Use the contact form and choose the "Press" category. We reply by email.' },
-    { q: 'Is there a media kit?', a: 'Not yet. Logos, screenshots and brand assets will be available on the press page, and you can request them through a media enquiry until then.' },
-    { q: 'Which company owns Website Tester?', a: 'Website Tester is part of Ullaa.' },
+    { q: 'How do journalists contact Lerixo?', a: 'Use the contact form and choose the "Press" category. We reply by email.' },
+    { q: 'Is there a media kit?', a: 'There is no download. Ask for the logo, screenshots or a quote through the contact form with the "Press" category, and tell us the format and your deadline.' },
+    { q: 'Which company owns Lerixo?', a: 'Lerixo is part of Ullaa.' },
     { q: 'What are the key product facts?', a: '20 audit modules, 8 standalone tools and three plans: Free ($0), Pro ($19 a month) and Enterprise ($200 a month). AI features are optional and use the customer’s own provider key.' },
     { q: 'Where can I follow product news?', a: 'The changelog lists releases, the roadmap covers planned work, and the blog has articles on website quality.' },
   ],
@@ -193,13 +215,13 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Are the changelog entries real releases?', a: 'Not yet. Release history has not been published, so the entries shown are samples. Their versions and dates are placeholders.' },
     { q: 'How are updates ordered?', a: 'Updates are listed newest first, so the latest changes are always at the top.' },
     { q: 'Can I filter the changelog?', a: 'Yes. Search the updates, or filter by type: new feature, improvement, bug fix, security, announcement or deprecated.' },
-    { q: 'Where can I see upcoming updates?', a: 'No upcoming updates have been announced. Planned work will be listed on the roadmap once it is published.' },
+    { q: 'Where can I see upcoming updates?', a: 'No upcoming updates are announced. See the roadmap page, or send us your ideas through the feedback page.' },
   ],
 
   '/roadmap': [
-    { q: 'What is the roadmap for?', a: 'It shows what we are working on next.' },
-    { q: 'Is the roadmap a promise?', a: 'No. Planned work shown there is not a commitment.' },
-    { q: 'How is the roadmap different from the changelog?', a: 'The roadmap covers planned work. The changelog lists work that has already been released.' },
+    { q: 'What is the roadmap for?', a: 'It sums up what you can use today and explains how to suggest what comes next.' },
+    { q: 'Do you publish release dates?', a: 'No. We do not list dates or make promises about future features here.' },
+    { q: 'How is the roadmap different from the changelog?', a: 'The roadmap page is about ideas and what is available today. The changelog is for product updates.' },
     { q: 'How can I request a feature?', a: 'Send your request through the contact form.' },
   ],
 
@@ -211,78 +233,78 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
   ],
 
   '/status': [
-    { q: 'What does the status page show?', a: 'The live status of the Website Tester platform.' },
+    { q: 'What is this page for?', a: 'It explains what to do if something in Lerixo is not working and how to report it.' },
     { q: 'Does this page show my own website’s uptime?', a: 'No. To watch your own sites, set up domain monitors in your workspace.' },
     { q: 'How do I report a problem I am seeing?', a: 'Use the contact page and describe what you see. Include your website and company name if relevant.' },
-    { q: 'What uptime does Website Tester commit to?', a: 'SLA figures have not been published yet. They will appear on the SLA page.' },
+    { q: 'What uptime does Lerixo commit to?', a: 'No uptime figure is stated on this website. Enterprise includes a priority SLA, and sales can give you the terms.' },
   ],
 
   // ---------------------------------------------------------------------------
-  // Legal (final texts pending legal review)
+  // Legal (plain-language summaries)
   // ---------------------------------------------------------------------------
   '/legal/privacy': [
-    { q: 'Is the final privacy policy available?', a: 'Not yet. It is pending legal review, and the page outlines what it will cover.' },
-    { q: 'What data will the policy describe?', a: 'Account details, workspace content and audit results, and how they are used to run audits, monitoring, alerts and reports.' },
-    { q: 'Which cookies does Website Tester set?', a: 'First-party cookies only: a single session cookie, with no third-party tracking.' },
+    { q: 'Is this page a legal agreement?', a: 'No. It is a plain-language summary of how Lerixo works today. Contact us if you need formal wording.' },
+    { q: 'What data does Lerixo work with?', a: 'Account details, workspace content and audit results. They are used to run audits, monitoring, alerts and reports.' },
+    { q: 'Which cookies does Lerixo set?', a: 'First-party cookies only: a single session cookie, with no third-party tracking.' },
     { q: 'How long is my data kept?', a: 'Uptime pings are removed after 90 days, and audit history is kept for the lifetime of the project.' },
-    { q: 'How do I ask about my privacy rights?', a: 'Use the contact page. The final policy will explain your rights and how to use them.' },
+    { q: 'How do I ask about my privacy rights?', a: 'Use the contact page and describe your request.' },
   ],
 
   '/legal/terms': [
-    { q: 'Are the terms of service final?', a: 'Not yet. The final text is pending legal review, and the page outlines what it will cover.' },
-    { q: 'What will the terms cover?', a: 'Accounts and workspaces, plans and billing, acceptable use, your content, third-party services such as AI providers, availability and support, and liability.' },
-    { q: 'Can I cancel my plan?', a: 'Yes, you can cancel at any time. Full details on renewals and cancellation will be in the final terms.' },
-    { q: 'Where are the rules on how I may use audits?', a: 'In the acceptable use policy, which is also pending legal review.' },
+    { q: 'Is this page a legal agreement?', a: 'No. It is a plain-language summary of how Lerixo works today. Contact us if you need formal wording.' },
+    { q: 'What does this summary cover?', a: 'Accounts, plans and payments, cancellation, permission to audit a website, and optional AI features.' },
+    { q: 'Can I cancel my plan?', a: 'Yes, you can cancel at any time.' },
+    { q: 'Where are the rules on how I may use audits?', a: 'See the acceptable use page. In short, only audit websites you own or have permission to test.' },
     { q: 'Who do I ask about the terms?', a: 'Use the contact page.' },
   ],
 
   '/legal/cookies': [
-    { q: 'Is the cookie policy published?', a: 'The final text is pending legal review. The page outlines what it will cover.' },
-    { q: 'How many cookies does Website Tester use?', a: 'One: a first-party session cookie that keeps you signed in.' },
-    { q: 'Is there any third-party tracking?', a: 'No. Website Tester uses zero third-party tracking.' },
-    { q: 'How do I manage cookies?', a: 'The final policy will explain how to manage or clear cookies in your browser.' },
+    { q: 'What is the cookie for?', a: 'To keep you signed in. Lerixo does not use cookies to track you across other websites.' },
+    { q: 'How many cookies does Lerixo use?', a: 'One: a first-party session cookie that keeps you signed in.' },
+    { q: 'Is there any third-party tracking?', a: 'No. Lerixo uses zero third-party tracking.' },
+    { q: 'How do I manage cookies?', a: 'Delete them in your browser’s privacy settings. You will need to sign in again afterwards.' },
   ],
 
   '/legal/dpa': [
-    { q: 'Is the data processing agreement available?', a: 'The final DPA is pending legal review. The page outlines what it will cover.' },
+    { q: 'Is the data processing agreement available?', a: 'It is not available to download. Contact us and tell us which company it is for.' },
     { q: 'How do I get a signed DPA?', a: 'Please ask through the contact page.' },
-    { q: 'What will the DPA cover?', a: 'Roles and scope, data categories, security measures, subprocessors, international transfers, data subject requests, breach notification and deletion of data.' },
-    { q: 'Which security measure is already confirmed?', a: 'Per-company workspace isolation, so each company’s data is kept separate.' },
+    { q: 'What does this page summarise?', a: 'The data involved, how it is separated and kept, who processes payments, and how optional AI features work.' },
+    { q: 'How is my company’s data kept separate?', a: 'Per-company workspace isolation, so each company’s data is kept separate.' },
   ],
 
   '/legal/sla': [
-    { q: 'Is the SLA published?', a: 'Not yet. SLA terms and figures are pending legal review and will be published on this page.' },
+    { q: 'Is the SLA published?', a: 'No. Ask sales for the terms in writing before you subscribe to Enterprise.' },
     { q: 'Which plans does the SLA apply to?', a: 'A priority SLA is part of the Enterprise plan.' },
-    { q: 'What uptime figure is guaranteed?', a: 'No availability figure has been published yet. The SLA will set out the commitment and how it is measured.' },
-    { q: 'Are there service credits?', a: 'Service credits and how to claim them will be covered in the final SLA. They have not been published yet.' },
+    { q: 'What uptime figure is guaranteed?', a: 'No figure is stated on this website. Ask sales what is committed to and how it is measured.' },
+    { q: 'Are there service credits?', a: 'None are stated on this website. Ask sales before you subscribe.' },
     { q: 'Who can I ask about Enterprise terms now?', a: 'Contact sales through the contact page.' },
   ],
 
   '/legal/acceptable-use': [
-    { q: 'Is the acceptable use policy final?', a: 'Not yet. It is pending legal review, and the page outlines what it will cover.' },
-    { q: 'Can I audit websites I do not own?', a: 'The policy will cover auditing only websites you own or are authorised to test.' },
-    { q: 'Are there limits on audit volume and API use?', a: 'The policy will cover fair use of audit volumes and API access. Your plan also sets a monthly audit quota.' },
-    { q: 'What happens if the policy is broken?', a: 'Enforcement and account suspension will be covered in the final policy.' },
+    { q: 'Is this page a legal agreement?', a: 'No. It is a plain-language summary of how Lerixo works today. Contact us if you need formal wording.' },
+    { q: 'Can I audit websites I do not own?', a: 'Only if the owner has given you permission.' },
+    { q: 'Are there limits on audit volume and API use?', a: 'Yes. Your plan sets a monthly audit quota, and API usage is rate limited.' },
+    { q: 'How do I report misuse?', a: 'Contact us with the details, including the website and the time it happened.' },
   ],
 
   '/legal/subprocessors': [
-    { q: 'Where is the list of subprocessors?', a: 'The list has not been published yet. It will appear on this page with each subprocessor’s purpose and location.' },
+    { q: 'Where is the list of subprocessors?', a: 'This page describes the third parties named on our website. Contact us if you need a complete list for your records.' },
     { q: 'Who processes payments?', a: 'Stripe and Razorpay.' },
     { q: 'Is my content sent to an AI company?', a: 'Optional AI features send content only to the AI provider whose API key you configure.' },
-    { q: 'Will I be told about changes to subprocessors?', a: 'How customers are notified of changes will be described on this page. Until then, please ask through the contact page.' },
+    { q: 'How do I ask about changes to subprocessors?', a: 'Ask through the contact page if you need to be told about changes for compliance reasons.' },
   ],
 
   '/legal/gdpr': [
-    { q: 'Is the GDPR page final?', a: 'Not yet. It is pending legal review, and the page outlines what it will cover.' },
-    { q: 'What will this page explain?', a: 'Our role as controller and processor, lawful bases, your data rights, retention and deletion, international transfers, and the DPA and subprocessors.' },
+    { q: 'Is this page a statement of compliance?', a: 'No. It lists facts for your own assessment. Contact us if you need formal wording.' },
+    { q: 'What does this page explain?', a: 'How workspace data is separated, how long it is kept, which cookie is used and how to make a data request.' },
     { q: 'How do I make a data request?', a: 'Use the contact page.' },
     { q: 'Can I export my workspace data?', a: 'Yes. Use Settings, then Data export, or export reports as PDF, JSON or CSV.' },
   ],
 
   '/legal/responsible-disclosure': [
-    { q: 'How do I report a vulnerability today?', a: 'Use the contact form and mark your message as a security report. The final reporting channel will be published on this page.' },
-    { q: 'Which systems are in scope?', a: 'The scope has not been published yet. The final policy will list in-scope and out-of-scope systems.' },
-    { q: 'What testing rules should I follow?', a: 'The policy will cover them, including no data access beyond what is needed and no service disruption.' },
-    { q: 'Is there safe harbour or a bug bounty?', a: 'Safe harbour for good-faith research will be covered in the final policy. No bug bounty has been published.' },
+    { q: 'How do I report a vulnerability?', a: 'Use the contact form and mark your message as a security report.' },
+    { q: 'Which systems are in scope?', a: 'Report any security problem you find in the Lerixo website, app or API. If you are unsure, ask first.' },
+    { q: 'What testing rules should I follow?', a: 'Do not access data beyond what you need to show the problem, and do not disrupt the service.' },
+    { q: 'Is there safe harbour or a bug bounty?', a: 'There is no bug bounty, and this page does not give legal protection. Contact us before testing if you need permission in writing.' },
   ],
 };

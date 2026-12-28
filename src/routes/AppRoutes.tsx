@@ -34,6 +34,12 @@ const TEMPLATES: Record<string, T> = {
   newAudit: pick(entities, 'NewAudit'), compare: pick(entities, 'CompareAudits'), auditOverview: pick(entities, 'AuditOverview'),
   auditSummary: pick(entities, 'AuditSummary'), issueDetail: pick(entities, 'IssueDetail'),
   error: pick(errors, 'ErrorPage'),
+  lerixo: lazy(() => import('../pages/lerixo/LerixoPage')) as unknown as T,
+  recognition: lazy(() => import('../pages/recognition/RecognitionPage')) as unknown as T,
+  fairPrice: lazy(() => import('../pages/fair-price/FairPricePage')) as unknown as T,
+  dealsHub: lazy(() => import('../pages/deals/DealsHubPage')) as unknown as T,
+  deal: lazy(() => import('../pages/deals/DealPage')) as unknown as T,
+  redirect: lazy(() => import('../templates/Redirect')) as unknown as T,
 };
 // App-only variant of the tools index
 const AppToolsIndex = pick(workspace, 'AppToolsIndex');

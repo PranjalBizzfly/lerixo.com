@@ -1,7 +1,7 @@
 import type { ArchPage } from './types';
 
 // Resources, business ecosystem and technology ecosystem pages from the site architecture.
-// Facts come from catalog.ts, plans.ts, docs.ts and marketing.ts. Anything not yet published is marked 'pending'.
+// Facts come from catalog.ts, plans.ts, docs.ts and marketing.ts. If a fact is not known, say how to ask; never invent it.
 
 const START_FREE = { label: 'Start free', to: '/signup' };
 const PARTNER_FORM = { label: 'Apply on the partners page', to: '/partners#form' };
@@ -13,18 +13,17 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/insights': {
     eyebrow: 'Insights',
     title: 'Insights on website quality',
-    subtitle: 'Expert perspectives, industry analysis and technology trends in website testing, monitoring and auditing.',
+    subtitle: 'Practical reading on website testing, monitoring and auditing.',
     primaryCta: { label: 'Read the blog', to: '/blog' },
     secondaryCta: { label: 'Guides', to: '/guides' },
     blocks: [
-      { type: 'h2', text: 'What insights will cover' },
+      { type: 'h2', text: 'Topics worth your time' },
       { type: 'list', items: [
-        'How teams decide what to test, and how often',
-        'Changes in web standards such as Core Web Vitals and accessibility guidelines',
+        'How to decide what to test, and how often',
+        'Core Web Vitals and accessibility basics',
         'Where rule-based checks end and human or AI review begins',
-        'Lessons from running audits across many sites at once',
+        'Managing audits across many websites',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Insight articles have not been published yet. Until they are, the blog covers testing practice in depth.' },
       { type: 'h2', text: 'Read now on the blog' },
       { type: 'links', items: [
         { label: 'Manual testing vs automated testing', to: '/blog/manual-vs-automated-testing', text: 'Where human judgement wins and where scripts win.' },
@@ -36,8 +35,8 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
     ],
     faqs: [
       { q: 'How are insights different from the blog?', a: 'The blog explains how to test specific things. Insights will step back and look at trends and wider questions in website quality.' },
-      { q: 'Are insight articles published yet?', a: 'Not yet. This page will list them once they are, and the blog is the best place to read in the meantime.' },
-      { q: 'Will insights promote Website Tester features?', a: 'They will focus on the topic first. Where a product feature is relevant, it will be described as it works today and not as a future promise.' },
+      { q: 'Where should I start reading?', a: 'Start with the testing guides on the blog and the documentation, which cover each audit module and how to act on its findings.' },
+      { q: 'Will insights promote Lerixo features?', a: 'They will focus on the topic first. Where a product feature is relevant, it will be described as it works today and not as a future promise.' },
       { q: 'Can I suggest a topic for an insight article?', a: 'Yes. Send your suggestion through the contact form and tell us what question you would like answered.' },
     ],
   },
@@ -45,7 +44,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/guides': {
     eyebrow: 'Guides',
     title: 'Practical guides and checklists',
-    subtitle: 'Step-by-step tutorials for setting up Website Tester and for testing websites well.',
+    subtitle: 'Step-by-step tutorials for setting up Lerixo and for testing websites well.',
     primaryCta: { label: 'Open the docs', to: '/docs' },
     secondaryCta: { label: 'Read the blog', to: '/blog' },
     blocks: [
@@ -71,7 +70,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
     ],
     faqs: [
       { q: 'Where do product setup guides live?', a: 'In the documentation under Guides. They cover CI/CD, scheduled audits, sharing reports, exports, AI summaries, custom search, brand rules, Live Browser and email authentication.' },
-      { q: 'Do the checklists only work with Website Tester?', a: 'No. The blog checklists describe good testing practice for any website, and you can follow them by hand or with any tool.' },
+      { q: 'Do the checklists only work with Lerixo?', a: 'No. The blog checklists describe good testing practice for any website, and you can follow them by hand or with any tool.' },
       { q: 'Which guide should I read first?', a: 'Start with the Quickstart in the docs. It takes you from creating a project to reading your first audit results.' },
       { q: 'Is there a guide for fixing email authentication findings?', a: 'Yes. The SPF, DKIM and DMARC guide explains each record, gives an example DMARC record and shows how to verify the fix.' },
       { q: 'Can I request a new guide?', a: 'Yes. Tell us what you are trying to do through the contact form and we will consider it for the docs or the blog.' },
@@ -81,28 +80,28 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/research-reports': {
     eyebrow: 'Research reports',
     title: 'Research reports',
-    subtitle: 'Studies, survey findings and data-led reports on website quality.',
+    subtitle: 'How to use audit data to study the quality of your own websites.',
     primaryCta: { label: 'Read the blog', to: '/blog' },
     secondaryCta: { label: 'Contact us', to: '/contact' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'No research reports have been published yet. This page will list them once they are, with the method behind each one explained.' },
-      { type: 'h2', text: 'What reports will cover' },
-      { type: 'list', items: [
-        'Common issue types found across performance, SEO, accessibility and security',
-        'How site quality changes between releases',
-        'Adoption of practices such as security headers and email authentication',
-        'Survey findings from teams that build and maintain websites',
+      { type: 'p', text: 'We do not publish research reports or survey figures at the moment. You can use Lerixo to do your own research on the sites you run.' },
+      { type: 'h2', text: 'Do your own site quality study' },
+      { type: 'steps', items: [
+        { title: 'Choose the sites', text: 'Create a project for each website you run or have permission to test.' },
+        { title: 'Run the same modules', text: 'Checks are rule-based, so results are comparable between sites and over time.' },
+        { title: 'Export the data', text: 'Download findings as JSON or CSV (Pro and Enterprise) and analyse them in your own tools.' },
+        { title: 'Repeat after each release', text: 'Compare runs to see what improved and what slipped.' },
       ] },
       { type: 'h2', text: 'How we will handle data' },
       { type: 'p', text: 'Each company workspace is isolated, and customer audit data stays in that workspace. Any report will state where its data came from and how it was collected.' },
       { type: 'links', items: [
-        { label: 'Privacy', to: '/docs/account/privacy', text: 'How Website Tester handles your data.' },
+        { label: 'Privacy', to: '/docs/account/privacy', text: 'How Lerixo handles your data.' },
         { label: 'Guides', to: '/guides', text: 'Practical guides you can use today.' },
       ] },
       { type: 'cta', title: 'Want to hear when the first report is out?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'Read the blog', to: '/blog' } },
     ],
     faqs: [
-      { q: 'Has Website Tester published any research yet?', a: 'No. Reports will appear on this page once they are ready, and none are listed until then.' },
+      { q: 'Does Lerixo publish research?', a: 'No. We do not publish research figures at the moment. You can export your own audit data as JSON or CSV and analyse it.' },
       { q: 'Will reports use data from my audits?', a: 'Each company workspace is isolated. Every report will explain where its data came from, so you can see exactly what was used.' },
       { q: 'Why is this page at /research-reports and not /reports?', a: 'The /reports page describes the reporting feature inside the product. Research lives here so the two are not confused.' },
       { q: 'Can I take part in a survey?', a: 'No survey is running at the moment. If you would like to be contacted when one starts, let us know through the contact form.' },
@@ -111,18 +110,18 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
 
   '/whitepapers': {
     eyebrow: 'Whitepapers',
-    title: 'Whitepapers',
-    subtitle: 'Technical and business papers on how website auditing works and how to make the case for it.',
+    title: 'Technical and business reading',
+    subtitle: 'How website auditing works and how to make the case for it.',
     primaryCta: { label: 'How it works', to: '/how-it-works' },
     secondaryCta: { label: 'Security', to: '/security' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'No whitepapers have been published yet. Until they are, the pages below cover the same ground.' },
-      { type: 'h2', text: 'Planned topics' },
-      { type: 'features', items: [
-        { icon: 'layers', title: 'How the audit engine works', text: 'Static HTML and network parsing for 19 modules, and headless Chromium for the optional Live Browser.' },
-        { icon: 'chart', title: 'Severity and health scoring', text: 'How five severity levels and a 0 to 100 health score help teams decide what to fix first.' },
-        { icon: 'shield', title: 'Security and data handling', text: 'Workspace isolation, scoped API keys and signed webhooks.' },
-        { icon: 'building', title: 'The business case', text: 'Questions to ask when choosing a website quality tool for a team.' },
+      { type: 'p', text: 'We do not offer whitepaper downloads. These topics are covered on the website, with no form to fill in.' },
+      { type: 'h2', text: 'Read by topic' },
+      { type: 'links', items: [
+        { label: 'How the audit engine works', to: '/how-it-works', text: 'Static parsing for 19 modules, and Chromium for the optional Live Browser.' },
+        { label: 'Severity and health scoring', to: '/docs/concepts/severity-levels', text: 'How five severity levels help you decide what to fix first.' },
+        { label: 'Security and data handling', to: '/security', text: 'Workspace isolation, scoped API keys and signed webhooks.' },
+        { label: 'Choosing a plan', to: '/pricing', text: 'What each plan includes and what it costs.' },
       ] },
       { type: 'h2', text: 'Read now' },
       { type: 'links', items: [
@@ -134,7 +133,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Need a technical answer now?', primary: { label: 'Contact sales', to: '/contact/sales' }, secondary: { label: 'Read the docs', to: '/docs' } },
     ],
     faqs: [
-      { q: 'Are any whitepapers available to download?', a: 'Not yet. This page will list them once they are published.' },
+      { q: 'Are any whitepapers available to download?', a: 'No. The same topics are covered on the pages linked here, free and without a form.' },
       { q: 'Where can I read about how audits work today?', a: 'The How it works page and the Concepts section of the docs explain audits, modules, crawling, severity levels and the health score.' },
       { q: 'Will whitepapers need a form to download?', a: 'That has not been decided. Whatever the format, the page will say so before you start.' },
       { q: 'I need security details for an internal review. Where should I look?', a: 'Start with the Security page and the account security docs. For anything not covered there, contact sales.' },
@@ -143,25 +142,25 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
 
   '/webinars': {
     eyebrow: 'Webinars',
-    title: 'Webinars and product demos',
-    subtitle: 'Online presentations and walk-throughs of Website Tester.',
+    title: 'Product demos and walk-throughs',
+    subtitle: 'See Lerixo in action and ask your questions.',
     primaryCta: { label: 'Book a demo', to: '/demo' },
     secondaryCta: { label: 'How it works', to: '/how-it-works' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'No webinars are scheduled at the moment. Sessions and recordings will be listed here once they are announced.' },
+      { type: 'p', text: 'There are no scheduled webinars. A demo covers the same ground on a site that matters to you.' },
       { type: 'h2', text: 'Want a walk-through now?' },
-      { type: 'p', text: 'Book a demo and we will show you Website Tester on a site that matters to you, from running an audit to reading severity-ranked findings and sharing a report.' },
-      { type: 'h2', text: 'What webinars will cover' },
+      { type: 'p', text: 'Book a demo and we will show you Lerixo on a site that matters to you, from running an audit to reading severity-ranked findings and sharing a report.' },
+      { type: 'h2', text: 'Topics you can ask us to cover' },
       { type: 'list', items: [
         'Getting started: projects, audits and the 20 modules',
-        'Monitoring and alerts: uptime, SSL and DNS checks with severity alerts',
+        'Monitoring and alerts: uptime, SSL and DNS checks',
         'Reporting for clients: exports, per-issue PDFs and share links',
-        'Automation: triggering audits from CI/CD and receiving signed webhooks',
+        'Automation: CI/CD audits and signed webhooks',
       ] },
-      { type: 'cta', title: 'See Website Tester in action', primary: { label: 'Book a demo', to: '/demo' }, secondary: START_FREE },
+      { type: 'cta', title: 'See Lerixo in action', primary: { label: 'Book a demo', to: '/demo' }, secondary: START_FREE },
     ],
     faqs: [
-      { q: 'When is the next webinar?', a: 'None is scheduled yet. Dates will be posted on this page once they are confirmed.' },
+      { q: 'When is the next webinar?', a: 'None is scheduled. Book a demo for a walk-through that fits your site and questions.' },
       { q: 'Can I get a live demo instead?', a: 'Yes. Book a demo and we will walk you through the product.' },
       { q: 'Will webinar recordings be available?', a: 'The format for recordings has not been decided. This page will say what is available when sessions are announced.' },
       { q: 'Can I explore the product on my own first?', a: 'Yes. The Free plan includes 1 project, 10 audits a month and all 8 standalone tools at no cost.' },
@@ -171,16 +170,16 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/events': {
     eyebrow: 'Events',
     title: 'Events',
-    subtitle: 'Conferences, workshops and meet-ups where you can meet the Website Tester team.',
+    subtitle: 'How to meet Lerixo online or invite us to your event.',
     primaryCta: { label: 'Contact us', to: '/contact' },
     secondaryCta: { label: 'Webinars', to: '/webinars' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'No events are listed at the moment. Conferences, workshops and other events will appear here once they are confirmed.' },
-      { type: 'h2', text: 'What you will find here' },
+      { type: 'p', text: 'There are no events on the calendar. You can still talk to us and see the product at any time.' },
+      { type: 'h2', text: 'Ways to meet Lerixo online' },
       { type: 'list', items: [
-        'Conferences where the team is speaking or attending',
-        'Hands-on workshops on website testing and auditing',
-        'Community meet-ups for Website Tester users',
+        'Book a demo and see an audit on a site that matters to you',
+        'Invite us to speak: send the date, topic and audience through the contact form',
+        'Try the 8 standalone tools yourself, with no project needed',
       ] },
       { type: 'h2', text: 'Invite us to your event' },
       { type: 'p', text: 'If you run an event about web development, SEO, accessibility or website operations and would like a speaker, tell us about it through the media enquiries page.' },
@@ -192,10 +191,10 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Prefer to talk one to one?', primary: { label: 'Book a demo', to: '/demo' }, secondary: { label: 'Contact us', to: '/contact' } },
     ],
     faqs: [
-      { q: 'Is Website Tester attending any conferences soon?', a: 'Nothing is confirmed yet. Events will be listed on this page once they are.' },
-      { q: 'Can I invite someone from Website Tester to speak?', a: 'Yes. Send the details of your event through the media enquiries page.' },
+      { q: 'Is Lerixo attending any conferences soon?', a: 'None are on the calendar. If you would like us at your event, send the details through the contact form.' },
+      { q: 'Can I invite someone from Lerixo to speak?', a: 'Yes. Send the details of your event through the media enquiries page.' },
       { q: 'Will there be workshops for customers?', a: 'Workshops are planned for this page but none have been scheduled. In the meantime, the docs and a demo are the best way to learn the product.' },
-      { q: 'Are events in person or online?', a: 'Each listing will say. Online sessions will appear on the webinars page.' },
+      { q: 'Are events in person or online?', a: 'Demos take place online. For an event of your own, tell us the format when you get in touch.' },
     ],
   },
 
@@ -205,7 +204,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/partners/become-a-partner': {
     eyebrow: 'Partners',
     title: 'Become a partner',
-    subtitle: 'How agencies, consultants, platforms and resellers apply to work with Website Tester.',
+    subtitle: 'How agencies, consultants, platforms and resellers apply to work with Lerixo.',
     primaryCta: PARTNER_FORM,
     secondaryCta: { label: 'Partnership enquiries', to: '/contact/partners' },
     blocks: [
@@ -214,7 +213,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
         ['Service partner', 'Agencies and consultants who audit, fix and report on client sites'],
         ['Technology partner', 'Platforms that want to connect through the REST API and webhooks'],
         ['Referral (affiliate)', 'Creators and educators who recommend tools to their audience'],
-        ['Reseller', 'Hosting providers and agencies that want to resell Website Tester'],
+        ['Reseller', 'Hosting providers and agencies that want to resell Lerixo'],
       ] },
       { type: 'h2', text: 'How applying works' },
       { type: 'steps', items: [
@@ -228,14 +227,14 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
         'The kind of sites you manage and roughly how many',
         'Which partner model interests you and why',
       ] },
-      { type: 'callout', tone: 'pending', title: 'Programme terms', text: 'Partner tiers, benefits, a partner directory and a partner portal have not been published. They will appear on the partners page once confirmed.' },
+      { type: 'callout', tone: 'info', title: 'What to ask about', text: 'Terms and benefits depend on how you want to work with us. Put your questions in the application and we will answer them by email.' },
       { type: 'cta', title: 'Ready to apply?', primary: PARTNER_FORM, secondary: { label: 'For agencies', to: '/solutions/agencies' } },
     ],
     faqs: [
       { q: 'Where is the partner application form?', a: 'It is at the bottom of the partners page. One form covers every partner model.' },
-      { q: 'How long does a partner application take to review?', a: 'We read every application and reply by email. A target response time has not been published.' },
+      { q: 'How long does a partner application take to review?', a: 'We read every application and reply by email. If you have a deadline, mention it in your application.' },
       { q: 'Do I need a paid plan before applying as a partner?', a: 'No plan requirement has been published. Tell us which plan you use, if any, when you apply.' },
-      { q: 'What do partners get in return?', a: 'Partner tiers and benefits have not been published yet. Today you can use product features such as multi-company RBAC, share links and exports with clients.' },
+      { q: 'What do partners get in return?', a: 'You can already use multi-company access, share links and exports with clients. Ask about commercial terms in your application.' },
       { q: 'Can a technology partner build on the API?', a: 'Yes. The REST API, scoped API keys and HMAC-SHA256 signed webhooks are on the Enterprise plan, and the API overview is the best place to start.' },
     ],
   },
@@ -247,15 +246,15 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
     primaryCta: { label: 'Partnership enquiries', to: '/contact/partners' },
     secondaryCta: { label: 'Partners', to: '/partners' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'The partner directory has not been published. Until it is, contact us and we will help you directly.' },
-      { type: 'h2', text: 'How the directory will help' },
+      { type: 'p', text: 'Tell us what you need and we will help you directly. The more detail you give, the easier it is to suggest the right kind of help.' },
+      { type: 'h2', text: 'What to look for in a partner' },
       { type: 'features', items: [
-        { icon: 'globe', title: 'By location', text: 'Find a partner who works in your country or region.' },
-        { icon: 'building', title: 'By industry', text: 'Find a partner who knows sites like yours, from e-commerce to publishing and SaaS.' },
-        { icon: 'code', title: 'By expertise', text: 'Find a partner who works with your platform, such as WordPress, Next.js, Shopify or Webflow.' },
+        { icon: 'globe', title: 'Location', text: 'Someone who works in your time zone and language.' },
+        { icon: 'building', title: 'Industry', text: 'Someone who knows sites like yours, from e-commerce to publishing and SaaS.' },
+        { icon: 'code', title: 'Platform', text: 'Someone who works with your platform, such as WordPress, Next.js, Shopify or Webflow.' },
       ] },
       { type: 'h2', text: 'Prefer to do it yourself?' },
-      { type: 'p', text: 'Website Tester is built so your own team can audit, monitor and report without outside help. Start with the Free plan or read the solution pages for your platform.' },
+      { type: 'p', text: 'Lerixo is built so your own team can audit, monitor and report without outside help. Start with the Free plan or read the solution pages for your platform.' },
       { type: 'links', items: [
         { label: 'WordPress', to: '/solutions/wordpress' },
         { label: 'Shopify', to: '/solutions/shopify' },
@@ -265,10 +264,10 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Tell us what you need', primary: { label: 'Partnership enquiries', to: '/contact/partners' }, secondary: START_FREE },
     ],
     faqs: [
-      { q: 'Is there a list of Website Tester partners I can browse?', a: 'Not yet. The directory will appear on this page once it is published.' },
+      { q: 'Is there a list of Lerixo partners I can browse?', a: 'There is no public list. Send us your requirements through partnership enquiries and we will help you directly.' },
       { q: 'How do I find a partner before the directory exists?', a: 'Send us your location, industry and platform through the partnership enquiries page and we will help directly.' },
       { q: 'Does a partner need access to my account?', a: 'On the Enterprise plan, multi-company role-based access lets you invite people with the role they need. You stay in control of who has access.' },
-      { q: 'I am an agency. How do I get listed?', a: 'Apply through the form on the partners page. Listing criteria for the directory have not been published yet.' },
+      { q: 'I am an agency. How do I work with Lerixo?', a: 'Apply through the form on the partners page and tell us about your clients and platforms.' },
     ],
   },
 
@@ -277,13 +276,13 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   // ---------------------------------------------------------------------------
   '/vendors': {
     eyebrow: 'Vendors',
-    title: 'Supplying Website Tester',
-    subtitle: 'Information for companies that want to supply goods or services to Website Tester, part of Ullaa.',
+    title: 'Supplying Lerixo',
+    subtitle: 'Information for companies that want to supply goods or services to Lerixo, part of Ullaa.',
     primaryCta: { label: 'Become a vendor', to: '/vendors/become-a-vendor' },
     secondaryCta: { label: 'Contact us', to: '/contact' },
     blocks: [
-      { type: 'p', text: 'This section is for suppliers. If you want to buy Website Tester, see the procurement page. If you want to resell or refer it, see resellers or affiliates.' },
-      { type: 'callout', tone: 'pending', text: 'The vendor programme, supplier requirements and registration process have not been published. The pages below describe what each will cover.' },
+      { type: 'p', text: 'This section is for suppliers. If you want to buy Lerixo, see the procurement page. If you want to resell or refer it, see resellers or affiliates.' },
+      { type: 'p', text: 'To offer us a product or service, send a proposal through the contact form. The pages below explain what to include and what we look at.' },
       { type: 'links', items: [
         { label: 'Become a vendor', to: '/vendors/become-a-vendor', text: 'How registration will work and what you will submit.' },
         { label: 'Vendor requirements', to: '/vendors/requirements', text: 'Eligibility, documentation and compliance.' },
@@ -293,58 +292,56 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Have a proposal for us?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'Procurement', to: '/procurement' } },
     ],
     faqs: [
-      { q: 'Is this page for buying Website Tester?', a: 'No. This section is for companies that want to supply Website Tester. Buyers should read the procurement page.' },
-      { q: 'Is the vendor programme open?', a: 'Vendor registration has not been published yet. You can still send a proposal through the contact form.' },
-      { q: 'Where can I see which suppliers process customer data?', a: 'The subprocessors page is where that list will be published.' },
-      { q: 'Who runs Website Tester?', a: 'Website Tester is part of Ullaa. Supplier questions go through the contact form on this site.' },
+      { q: 'Is this page for buying Lerixo?', a: 'No. This section is for companies that want to supply Lerixo. Buyers should read the procurement page.' },
+      { q: 'How do I offer my services to Lerixo?', a: 'There is no separate registration system. You can send a proposal through the contact form.' },
+      { q: 'Where can I see which suppliers process customer data?', a: 'See the subprocessors page. It names the payment processors and explains how AI providers are used.' },
+      { q: 'Who runs Lerixo?', a: 'Lerixo is part of Ullaa. Supplier questions go through the contact form on this site.' },
     ],
   },
 
   '/vendors/become-a-vendor': {
     eyebrow: 'Vendors',
     title: 'Become a vendor',
-    subtitle: 'How prospective suppliers will register with Website Tester and what they will submit.',
+    subtitle: 'How to offer your products or services to Lerixo.',
     primaryCta: { label: 'Contact us', to: '/contact' },
     secondaryCta: { label: 'Vendor requirements', to: '/vendors/requirements' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Vendor registration is not open yet. The steps below describe how it is expected to work and may change before launch.' },
-      { type: 'h2', text: 'How registration will work' },
+      { type: 'h2', text: 'How to send a proposal' },
       { type: 'steps', items: [
-        { title: 'Introduce your company', text: 'Tell us who you are, what you supply and how it could help Website Tester.' },
-        { title: 'Submit documents', text: 'Provide the documents listed on the vendor requirements page once it is final.' },
-        { title: 'Review', text: 'We review your submission against our requirements and policies.' },
-        { title: 'Outcome', text: 'We tell you whether you have been approved and what happens next.' },
+        { title: 'Introduce your company', text: 'Tell us who you are, what you supply and how it could help Lerixo.' },
+        { title: 'Add the key details', text: 'Include pricing, contact details and how you handle data, if that applies.' },
+        { title: 'Send it', text: 'Use the contact form, choose "Other" and start the subject with "Vendor proposal".' },
+        { title: 'Hear from us', text: 'We reply by email.' },
       ] },
       { type: 'h2', text: 'Before registration opens' },
       { type: 'p', text: 'If you have a proposal now, send a short summary through the contact form. Include your company name, what you supply and a contact email.' },
       { type: 'cta', title: 'Send us an introduction', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'Vendor policies', to: '/vendors/policies' } },
     ],
     faqs: [
-      { q: 'Can I register as a vendor today?', a: 'Not yet. Registration will open once the vendor requirements are final.' },
-      { q: 'What should I include in an introduction?', a: 'Your company name, what you supply, how it could help Website Tester and a contact email.' },
+      { q: 'Can I register as a vendor today?', a: 'There is no registration form. Send a proposal through the contact form and start the subject with "Vendor proposal".' },
+      { q: 'What should I include in an introduction?', a: 'Your company name, what you supply, how it could help Lerixo and a contact email.' },
       { q: 'Will registering guarantee that we buy from you?', a: 'No. Registration means your company can be considered, and each purchase decision is made separately.' },
-      { q: 'Is there a fee to become a vendor?', a: 'No fee has been published. The final process will be described on this page.' },
+      { q: 'Is there a fee to become a vendor?', a: 'Sending a proposal through the contact form is free.' },
     ],
   },
 
   '/vendors/requirements': {
     eyebrow: 'Vendors',
     title: 'Vendor requirements',
-    subtitle: 'The eligibility, documentation and compliance requirements suppliers will need to meet.',
+    subtitle: 'What to prepare before you send us a proposal.',
     primaryCta: { label: 'Contact us', to: '/contact' },
     secondaryCta: { label: 'Vendor policies', to: '/vendors/policies' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Vendor requirements have not been finalised. The outline below describes what this page will cover. It is not a list of final requirements.' },
-      { type: 'h2', text: 'What this page will cover' },
+      { type: 'p', text: 'This is guidance to help you prepare a proposal, not a formal list of conditions.' },
+      { type: 'h2', text: 'What to have ready' },
       { type: 'list', items: [
-        'Eligibility: the kinds of suppliers we work with',
-        'Company documentation: registration and contact details',
-        'Financial documentation: invoicing and payment details',
-        'Security and privacy: how suppliers that handle data must protect it',
-        'Compliance: legal and regulatory obligations that apply to suppliers',
+        'Company details: registration and a contact person',
+        'Commercial details: pricing, invoicing and payment information',
+        'Security and privacy: how you protect any data you would handle',
+        'Compliance: the laws and standards that apply to your service',
       ] },
       { type: 'h2', text: 'Suppliers that process customer data' },
-      { type: 'p', text: 'Any supplier that processes customer data on our behalf will be listed as a subprocessor. Our data processing terms are published on the DPA page.' },
+      { type: 'p', text: 'If your service would handle customer data, tell us in your proposal. See the subprocessors and DPA pages for how we approach data processing.' },
       { type: 'links', items: [
         { label: 'Subprocessors', to: '/legal/subprocessors' },
         { label: 'Data processing agreement', to: '/legal/dpa' },
@@ -353,9 +350,9 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Questions about requirements?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'Become a vendor', to: '/vendors/become-a-vendor' } },
     ],
     faqs: [
-      { q: 'Are the vendor requirements final?', a: 'No. This page is an outline of what the requirements will cover, and the final list will replace it.' },
-      { q: 'Will suppliers that handle customer data have extra requirements?', a: 'Yes, that is expected. Those suppliers will be listed on the subprocessors page and covered by our data processing terms.' },
-      { q: 'Which documents should I prepare now?', a: 'We cannot give a final list yet. Company registration, contact and invoicing details are a sensible start.' },
+      { q: 'Is this a complete list of requirements?', a: 'They are guidance for preparing a proposal. We may ask for more, depending on what you supply.' },
+      { q: 'Will suppliers that handle customer data have extra requirements?', a: 'Expect questions about security and data protection. Explain in your proposal which data you would handle and how you protect it.' },
+      { q: 'Which documents should I prepare now?', a: 'Company registration, contact and invoicing details are a sensible start.' },
       { q: 'Who can I ask about a specific requirement?', a: 'Send your question through the contact form and say that it is about vendor requirements.' },
     ],
   },
@@ -363,18 +360,18 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/vendors/policies': {
     eyebrow: 'Vendors',
     title: 'Vendor policies',
-    subtitle: 'The standards and ethics we will expect from every supplier.',
+    subtitle: 'The topics to address when you want to supply Lerixo.',
     primaryCta: { label: 'Contact us', to: '/contact' },
     secondaryCta: { label: 'Vendor requirements', to: '/vendors/requirements' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Pending legal review. This page will be published with the final policy text. The outline below describes what it will cover.' },
-      { type: 'h2', text: 'What the policies will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language guide, not a contract. Any binding terms would be in a written agreement.' },
+      { type: 'h2', text: 'What we ask suppliers to consider' },
       { type: 'list', items: [
         'Business ethics, including bribery, gifts and conflicts of interest',
         'Data protection and information security',
         'Fair treatment of workers',
         'Environmental responsibility',
-        'How suppliers can raise concerns',
+        'A clear way for people to raise concerns',
       ] },
       { type: 'h2', text: 'Raising a concern' },
       { type: 'p', text: 'Suppliers, like anyone else, can raise an ethics concern through our speak up pages, including anonymously.' },
@@ -386,10 +383,10 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Questions about our standards?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'Speak up', to: '/speak-up' } },
     ],
     faqs: [
-      { q: 'Are the vendor policies published?', a: 'Not yet. They are pending legal review and this page shows an outline until the final text is ready.' },
+      { q: 'Are these policies a contract?', a: 'This page is a guide to the topics we ask suppliers to consider. It is not a contract.' },
       { q: 'How can a supplier report unethical behaviour?', a: 'Use the ethics concerns page or the anonymous report page in our speak up section.' },
-      { q: 'Will suppliers have to agree to these policies?', a: 'How suppliers accept the policies will be set out in the final text.' },
-      { q: 'Do the policies cover data protection?', a: 'Yes. Data protection and information security are among the topics the final policies will cover.' },
+      { q: 'Will suppliers have to agree to these policies?', a: 'Anything binding would be set out in a written agreement between us.' },
+      { q: 'Do the policies cover data protection?', a: 'Yes. Data protection and information security are among the topics to address in your proposal.' },
     ],
   },
 
@@ -399,7 +396,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   '/affiliates': {
     eyebrow: 'Affiliates',
     title: 'Affiliate programme',
-    subtitle: 'For creators, educators and communities who recommend Website Tester to their audience.',
+    subtitle: 'For creators, educators and communities who recommend Lerixo to their audience.',
     primaryCta: { label: 'How to join', to: '/affiliates/join' },
     secondaryCta: { label: 'Partners', to: '/partners' },
     blocks: [
@@ -411,7 +408,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       ] },
       { type: 'h2', text: 'What you would be recommending' },
       { type: 'p', text: 'A website auditing workspace with 20 audit modules, 8 free standalone tools, severity-ranked findings, domain monitoring and shareable reports, with a Free plan to start.' },
-      { type: 'callout', tone: 'pending', title: 'Programme details', text: 'Commission rates, cookie periods, payout methods and eligibility rules have not been published. They will appear on the affiliate terms page once confirmed.' },
+      { type: 'callout', tone: 'info', title: 'Ask before you apply', text: 'Commission, payouts and eligibility are not set out on this website. Ask about them in your application and we will answer by email.' },
       { type: 'links', items: [
         { label: 'Join the programme', to: '/affiliates/join' },
         { label: 'Affiliate terms', to: '/affiliates/terms' },
@@ -420,9 +417,9 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Interested in becoming an affiliate?', primary: { label: 'How to join', to: '/affiliates/join' }, secondary: PARTNER_FORM },
     ],
     faqs: [
-      { q: 'How much commission do affiliates earn?', a: 'Commission rates have not been published yet. They will be set out on the affiliate terms page.' },
+      { q: 'How much commission do affiliates earn?', a: 'There is no public rate. Ask in your application and we will reply by email.' },
       { q: 'Is the affiliate programme the same as the referral partner model?', a: 'Yes. The partners page lists referral (affiliate) as one of the ways to work with us.' },
-      { q: 'Do I need to be a customer to become an affiliate?', a: 'Eligibility rules have not been published. It helps to know the product, and the Free plan lets you try it at no cost.' },
+      { q: 'Do I need to be a customer to become an affiliate?', a: 'It helps to know the product. The Free plan lets you try it at no cost before you apply.' },
       { q: 'What can I point my audience to for free?', a: 'The 8 standalone tools, such as Quick Check and Link Checker, and the Free plan with 1 project and 10 audits a month.' },
     ],
   },
@@ -444,35 +441,35 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'h2', text: 'Before you apply' },
       { type: 'list', items: [
         'Try the product yourself on the Free plan or with the free tools',
-        'Read the affiliate terms outline so you know what is still pending',
-        'Have links to the channels where you would recommend Website Tester',
+        'Read the affiliate terms page so you know what to ask us',
+        'Have links to the channels where you would recommend Lerixo',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Affiliate terms, including commission and payouts, are not final. Applying now registers your interest and does not commit you to any terms.' },
+      { type: 'callout', tone: 'info', title: 'No commitment', text: 'Applying registers your interest. It does not commit you to any terms.' },
       { type: 'cta', title: 'Apply as an affiliate', primary: PARTNER_FORM, secondary: { label: 'Affiliate terms', to: '/affiliates/terms' } },
     ],
     faqs: [
       { q: 'Is there a separate affiliate application form?', a: 'No. Use the form on the partners page and say you are interested in the referral model.' },
       { q: 'What details should I give about my audience?', a: 'Where you publish, who your audience is and roughly how many people you reach.' },
       { q: 'Am I agreeing to terms when I apply as an affiliate?', a: 'No. The terms are not final, so an application only registers your interest.' },
-      { q: 'Will I get an affiliate link straight away?', a: 'No. Tracking links, dashboards and payouts have not been published, and we will reply by email after reviewing your application.' },
+      { q: 'Will I get an affiliate link straight away?', a: 'No. Applying starts a conversation, and we reply by email after we have read your application.' },
     ],
   },
 
   '/affiliates/terms': {
     eyebrow: 'Affiliates',
     title: 'Affiliate terms',
-    subtitle: 'The terms that will govern the Website Tester affiliate programme.',
+    subtitle: 'What to agree with us before you promote Lerixo.',
     primaryCta: { label: 'Affiliate programme', to: '/affiliates' },
     secondaryCta: { label: 'Contact us', to: '/contact' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Pending legal review. This page will be published with the final terms. The outline below describes what they will cover.' },
-      { type: 'h2', text: 'What the terms will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'There is no affiliate agreement in force through this page. Get the terms in writing before you start promoting Lerixo.' },
+      { type: 'h2', text: 'Questions to settle before you start' },
       { type: 'list', items: [
         'Who can join and how applications are approved',
         'How referrals are tracked and credited',
         'Commission, payout timing and payment methods',
-        'Rules for promotion, including brand use, paid ads and disclosure',
-        'Ending the agreement and what happens to unpaid commission',
+        'Rules for brand use, paid ads and disclosure',
+        'How either side can end the agreement',
       ] },
       { type: 'h2', text: 'Related terms' },
       { type: 'links', items: [
@@ -483,10 +480,10 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Questions about the terms?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'How to join', to: '/affiliates/join' } },
     ],
     faqs: [
-      { q: 'Are the affiliate terms in force?', a: 'No. They are pending legal review and only an outline is shown here.' },
-      { q: 'Will the terms explain how referrals are tracked?', a: 'Yes. Tracking and crediting of referrals is one of the topics the final terms will cover.' },
+      { q: 'Are the affiliate terms in force?', a: 'No. This page is a checklist of what to agree with us in writing. It is not an agreement.' },
+      { q: 'How are referrals tracked?', a: 'Tracking and crediting is one of the points to agree with us before you start.' },
       { q: 'Will affiliates have to disclose that they earn commission?', a: 'Disclosure rules will be part of the promotion rules in the final terms.' },
-      { q: 'Do the general terms of service apply to affiliates?', a: 'If you also use the product, the terms of service apply to that use. The affiliate terms will cover the programme itself.' },
+      { q: 'Do the general terms of service apply to affiliates?', a: 'If you also use the product, the terms of service apply to that use. Affiliate arrangements are agreed separately.' },
     ],
   },
 
@@ -495,8 +492,8 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   // ---------------------------------------------------------------------------
   '/resellers': {
     eyebrow: 'Resellers',
-    title: 'Resell Website Tester',
-    subtitle: 'For hosting providers and agencies that want to offer Website Tester to their own customers.',
+    title: 'Resell Lerixo',
+    subtitle: 'For hosting providers and agencies that want to offer Lerixo to their own customers.',
     primaryCta: PARTNER_FORM,
     secondaryCta: { label: 'Contact sales', to: '/contact/sales' },
     blocks: [
@@ -505,7 +502,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
         { icon: 'building', title: 'Multi-company RBAC', text: 'On Enterprise, manage several companies with role-based access, so each customer stays separate.' },
         { icon: 'layers', title: '100 projects', text: 'Enterprise covers 100 projects and unlimited or custom audits.' },
         { icon: 'share', title: 'Share links and exports', text: 'Send reports with signed share links, or export PDF, JSON and CSV.' },
-        { icon: 'code', title: 'REST API and webhooks', text: 'Connect Website Tester to your own platform with scoped API keys and signed webhooks.' },
+        { icon: 'code', title: 'REST API and webhooks', text: 'Connect Lerixo to your own platform with scoped API keys and signed webhooks.' },
       ] },
       { type: 'h2', text: 'How to register' },
       { type: 'steps', items: [
@@ -513,25 +510,25 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
         { title: 'Review', text: 'We read every application and reply by email.' },
         { title: 'Agree arrangements', text: 'We discuss how reselling would work for your business.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'Reseller pricing, margins, white-label options and contract terms have not been published.' },
+      { type: 'callout', tone: 'info', title: 'What to ask about', text: 'Reseller pricing, white-label options and contract terms are discussed case by case. Include your questions in your application.' },
       { type: 'cta', title: 'Talk to us about reselling', primary: PARTNER_FORM, secondary: { label: 'Compare plans', to: '/pricing' } },
     ],
     faqs: [
-      { q: 'Can I white-label Website Tester?', a: 'White-label options have not been published. Ask about them when you apply.' },
+      { q: 'Can I white-label Lerixo?', a: 'White-labelling is not part of the listed plans. Ask about it when you apply.' },
       { q: 'Which plan suits a reseller with many customers?', a: 'Enterprise covers 100 projects, unlimited or custom audits and multi-company RBAC, which keeps each customer separate.' },
-      { q: 'Is there a reseller discount?', a: 'Reseller pricing and margins have not been published. They will be discussed after you apply.' },
+      { q: 'Is there a reseller discount?', a: 'There is no public reseller price. Ask when you apply and we will discuss it with you.' },
       { q: 'Can my customers see each other’s data?', a: 'No. Each company workspace is isolated, even for people who belong to several companies.' },
     ],
   },
 
   '/marketplace': {
     eyebrow: 'Marketplace',
-    title: 'Marketplace',
-    subtitle: 'Apps, integrations and extensions that work with Website Tester.',
+    title: 'Integrations and extensions',
+    subtitle: 'Built-in integrations, and how to connect Lerixo to your own tools.',
     primaryCta: { label: 'See integrations', to: '/integrations' },
     secondaryCta: { label: 'Developers', to: '/developers' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'There is no third-party marketplace yet. No apps or extensions are listed, and this page will be updated if one launches.' },
+      { type: 'p', text: 'There is no third-party app store. Lerixo works with the services below through its modules, and you can build your own connections with the REST API and webhooks on Enterprise.' },
       { type: 'h2', text: 'Built-in integrations available today' },
       { type: 'features', items: [
         { icon: 'gauge', title: 'PageSpeed Insights', text: 'Google’s Lighthouse run, with Core Web Vitals and improvement opportunities.' },
@@ -541,19 +538,19 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       ] },
       { type: 'h2', text: 'Build your own integration' },
       { type: 'p', text: 'On Enterprise, the REST API and HMAC-SHA256 signed webhooks let you connect audit results to your own tools.' },
-      { type: 'cta', title: 'Want to build on Website Tester?', primary: { label: 'Developers', to: '/developers' }, secondary: { label: 'Partnership enquiries', to: '/contact/partners' } },
+      { type: 'cta', title: 'Want to build on Lerixo?', primary: { label: 'Developers', to: '/developers' }, secondary: { label: 'Partnership enquiries', to: '/contact/partners' } },
     ],
     faqs: [
-      { q: 'Can I install third-party apps in Website Tester?', a: 'No. There is no app marketplace yet, and integrations today are built into the product.' },
-      { q: 'Which services does Website Tester already connect to?', a: 'PageSpeed Insights, GTmetrix with your own key, and eight AI providers for optional summaries and patches.' },
-      { q: 'How would I list an integration I have built?', a: 'There is no listing process yet. Tell us about your integration through the partnership enquiries page.' },
+      { q: 'Can I install third-party apps in Lerixo?', a: 'No. There is no app marketplace yet, and integrations today are built into the product.' },
+      { q: 'Which services does Lerixo already connect to?', a: 'PageSpeed Insights, GTmetrix with your own key, and eight AI providers for optional summaries and patches.' },
+      { q: 'How would I list an integration I have built?', a: 'There is no app store to list it in. Tell us about it through the partnership enquiries page.' },
       { q: 'Do I need a key to use GTmetrix data?', a: 'Yes. The GTmetrix module requires your own GTmetrix API key and is off until you add one.' },
     ],
   },
 
   '/procurement': {
     eyebrow: 'Procurement',
-    title: 'Buying Website Tester',
+    title: 'Buying Lerixo',
     subtitle: 'What your purchasing, finance and security teams need to know before you buy.',
     primaryCta: { label: 'Contact sales', to: '/contact/sales' },
     secondaryCta: { label: 'Compare plans', to: '/pricing' },
@@ -567,12 +564,12 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'p', text: 'Payments are processed by Stripe or Razorpay. Pricing is set automatically for your country, and you can cancel at any time.' },
       { type: 'h2', text: 'A typical purchasing process' },
       { type: 'steps', items: [
-        { title: 'Evaluate', text: 'Try the Free plan or book a demo to check that Website Tester fits your needs.' },
+        { title: 'Evaluate', text: 'Try the Free plan or book a demo to check that Lerixo fits your needs.' },
         { title: 'Review security and data', text: 'Share the security, privacy and data processing pages with your reviewers.' },
         { title: 'Talk to sales', text: 'Raise purchase orders, invoicing needs or questionnaires with the sales team.' },
         { title: 'Subscribe', text: 'Choose your plan and manage it under Billing in the app.' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'Details on purchase orders, invoices, yearly billing and security questionnaires have not been published. Contact sales for these.' },
+      { type: 'p', text: 'Need a purchase order, an invoice or a security questionnaire completed? Contact sales with your requirements. Pro and Enterprise are billed monthly.' },
       { type: 'links', items: [
         { label: 'Security', to: '/security' },
         { label: 'Data processing agreement', to: '/legal/dpa' },
@@ -582,9 +579,9 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Start a purchase', primary: { label: 'Contact sales', to: '/contact/sales' }, secondary: { label: 'Book a demo', to: '/demo' } },
     ],
     faqs: [
-      { q: 'Can we pay with a purchase order?', a: 'Purchase order handling has not been published. Contact sales to discuss it.' },
-      { q: 'Is yearly billing available?', a: 'A yearly option is not published. Pro and Enterprise are billed monthly.' },
-      { q: 'Which payment processors does Website Tester use?', a: 'Payments are processed by Stripe or Razorpay.' },
+      { q: 'Can we pay with a purchase order?', a: 'Contact sales before you subscribe. Standard payments go through Stripe and Razorpay.' },
+      { q: 'Is yearly billing available?', a: 'No. Pro and Enterprise are billed monthly.' },
+      { q: 'Which payment processors does Lerixo use?', a: 'Payments are processed by Stripe or Razorpay.' },
       { q: 'What should our security team review?', a: 'The Security page, the account security and privacy docs, the DPA and the subprocessors page. Send any remaining questions to sales.' },
       { q: 'Can we cancel if it does not work out?', a: 'Yes. You can cancel at any time.' },
     ],
@@ -592,12 +589,12 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
 
   '/academy': {
     eyebrow: 'Academy',
-    title: 'Website Tester Academy',
-    subtitle: 'Learn to audit, monitor and report on websites with Website Tester.',
+    title: 'Lerixo Academy',
+    subtitle: 'Learn to audit, monitor and report on websites with Lerixo.',
     primaryCta: { label: 'Start with the Quickstart', to: '/docs/getting-started/quickstart' },
     secondaryCta: { label: 'Open the docs', to: '/docs' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Academy courses and certifications have not been published. Until they are, the learning paths below use the existing documentation.' },
+      { type: 'p', text: 'Learn at your own pace with these free paths through the documentation. There are no courses or certificates to sign up for.' },
       { type: 'h2', text: 'Learning path: the basics' },
       { type: 'links', items: [
         { label: 'Introduction', to: '/docs/getting-started/introduction' },
@@ -622,9 +619,9 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Learn by doing', primary: START_FREE, secondary: { label: 'Book a demo', to: '/demo' } },
     ],
     faqs: [
-      { q: 'Does the Academy offer certifications?', a: 'Not yet. No courses or certifications have been published.' },
+      { q: 'Does the Academy offer certifications?', a: 'No. It offers free learning paths through the documentation.' },
       { q: 'How should a new user learn the product?', a: 'Follow the basics path: the introduction, your first audit, then modules, severity levels and the health score.' },
-      { q: 'Is there training for team onboarding?', a: 'Formal training has not been published. The inviting your team guide and a demo are good places to start.' },
+      { q: 'Is there training for team onboarding?', a: 'The inviting your team guide and a demo are good places to start.' },
       { q: 'Are learning materials free?', a: 'Yes. All the documentation linked here is free to read without an account.' },
     ],
   },
@@ -634,7 +631,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
   // ---------------------------------------------------------------------------
   '/developers': {
     eyebrow: 'Developers',
-    title: 'Build with Website Tester',
+    title: 'Build with Lerixo',
     subtitle: 'The REST API, scoped API keys and signed webhooks for putting audits into your own pipeline.',
     primaryCta: { label: 'API docs', to: '/docs/api/overview' },
     secondaryCta: { label: 'REST API', to: '/api' },
@@ -655,7 +652,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
         { label: 'Errors', to: '/docs/api/errors' },
         { label: 'Audits in CI/CD', to: '/docs/guides/ci-cd' },
       ] },
-      { type: 'callout', tone: 'pending', text: 'Official SDKs and the full endpoint reference have not been published. Use the REST API directly with any HTTP client.' },
+      { type: 'p', text: 'You can call the REST API with any HTTP client. The guides above cover authentication, audits, webhooks and errors.' },
       { type: 'callout', tone: 'info', text: 'REST API keys and HMAC webhooks are included in the Enterprise plan.' },
       { type: 'cta', title: 'Put audits in your pipeline', primary: { label: 'Contact sales', to: '/contact/sales' }, secondary: { label: 'Check service status', to: '/status' } },
     ],
@@ -664,18 +661,18 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { q: 'How do I authenticate API requests?', a: 'Send a company API key in the Authorization header as a bearer token, over HTTPS only.' },
       { q: 'Which plan includes API access?', a: 'REST API keys and HMAC webhooks are included in the Enterprise plan.' },
       { q: 'Do API-triggered audits use my audit quota?', a: 'Yes. Audits triggered through the API count towards your plan’s audit quota.' },
-      { q: 'How do I verify that a webhook really came from Website Tester?', a: 'Compute the HMAC-SHA256 of the request with your signing secret and compare it with the signature sent, using a constant-time comparison.' },
+      { q: 'How do I verify that a webhook really came from Lerixo?', a: 'Compute the HMAC-SHA256 of the request with your signing secret and compare it with the signature sent, using a constant-time comparison.' },
     ],
   },
 
   '/sandbox': {
     eyebrow: 'Sandbox',
-    title: 'Sandbox',
-    subtitle: 'Isolated environments for testing API calls and integrations before they touch real data.',
+    title: 'Test the API safely',
+    subtitle: 'How to try API calls and integrations without disturbing your live projects.',
     primaryCta: { label: 'API docs', to: '/docs/api/overview' },
     secondaryCta: { label: 'Developers', to: '/developers' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'There is no separate sandbox environment yet. API calls run against your real workspace and count towards your audit quota.' },
+      { type: 'p', text: 'Lerixo has no separate sandbox: API calls run in your real workspace and count towards your audit quota. You can still test safely with the steps below.' },
       { type: 'h2', text: 'Testing safely today' },
       { type: 'steps', items: [
         { title: 'Use a dedicated test project', text: 'Create a project for a staging or test site, so integration runs stay apart from production results.' },
@@ -702,12 +699,12 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
 
   '/labs': {
     eyebrow: 'Labs',
-    title: 'Website Tester Labs',
-    subtitle: 'Where experimental features and early access will be announced.',
+    title: 'Lerixo Labs',
+    subtitle: 'Optional features you can turn on today, and how to suggest an idea.',
     primaryCta: { label: 'See the roadmap', to: '/roadmap' },
     secondaryCta: { label: 'Changelog', to: '/changelog' },
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'There is no beta or early access programme at the moment. Experimental features will be listed here once one opens.' },
+      { type: 'p', text: 'There is no beta programme to join. These optional features are part of the product and ready to use.' },
       { type: 'h2', text: 'Optional features you can turn on today' },
       { type: 'features', items: [
         { icon: 'gauge', title: 'Live Browser', text: 'Loads pages in headless Chromium via Playwright for JavaScript errors, Core Web Vitals and mobile tap targets. It is off by default.' },
@@ -724,7 +721,7 @@ export const BUSINESS_PAGES: Record<string, ArchPage> = {
       { type: 'cta', title: 'Have an idea for an experiment?', primary: { label: 'Share feedback', to: '/feedback' }, secondary: { label: 'See the roadmap', to: '/roadmap' } },
     ],
     faqs: [
-      { q: 'How do I join the beta programme?', a: 'There is no beta or early access programme at the moment. This page will explain how to join if one opens.' },
+      { q: 'How do I join the beta programme?', a: 'There is no beta programme. You can turn on the optional features listed here and send ideas through the feedback page.' },
       { q: 'Is the Live Browser module experimental?', a: 'No. It is a standard module that is off by default because it runs a real browser and takes longer than static checks.' },
       { q: 'Are the AI features required to run an audit?', a: 'No. Every check is rule-based, and AI summaries and code patches are optional features that use your own provider key.' },
       { q: 'Where can I see what has shipped recently?', a: 'The changelog lists what has shipped, and the roadmap shows what is planned.' },

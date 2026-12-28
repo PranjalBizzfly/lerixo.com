@@ -1,9 +1,10 @@
-// The complete page inventory (300 pages). Every route in the app is declared here once;
+// The complete page inventory. Every route in the app is declared here once;
 // routing, the command palette, the docs sidebar, tab bars and the route tests all read it.
 import { AI_PROVIDERS, MODULES, SEVERITIES, SEVERITY_META, TOOLS } from '../content/catalog';
 import type { Column } from '../components/ui/data';
 import type { FieldDef, ListProps, DetailProps, FormProps, PageDef } from './types';
 import { ARCH_NEW_PAGES } from '../content/architecture';
+import { DEALS, DEALS_PATH, DEALS_TITLE, dealPath } from '../content/deals';
 
 const col = (key: string, label: string, kind?: Column['kind'], hideOnMobile?: boolean): Column => ({ key, label, kind, hideOnMobile });
 
@@ -47,13 +48,13 @@ const MARKETING_COPY_PAGES: [string, string][] = [
 const FORMS: Record<string, string> = { '/demo': 'demo', '/partners': 'partners' };
 
 const FEEDS: [string, string, string, string][] = [
-  ['/customers', 'Customers', 'customers', 'Stories from teams that use Website Tester to keep their sites healthy.'],
-  ['/careers', 'Careers', 'careers', 'Open roles at Website Tester.'],
+  ['/customers', 'Customers', 'customers', 'The teams Lerixo is built for, and how to share your own experience.'],
+  ['/careers', 'Careers', 'careers', 'Open roles at Lerixo.'],
   ['/press', 'Press', 'press', 'News, announcements and media resources.'],
   ['/changelog', 'Changelog', 'changelog', 'Everything we ship, newest first.'],
-  ['/roadmap', 'Roadmap', 'roadmap', 'What we are working on next.'],
+  ['/roadmap', 'Roadmap', 'roadmap', 'What Lerixo offers today, and how to suggest what comes next.'],
   ['/blog', 'Blog', 'blog', 'Guides and notes on website quality, performance, SEO and accessibility.'],
-  ['/status', 'System status', 'status', 'Live status of the Website Tester platform.'],
+  ['/status', 'System status', 'status', 'What to do if something in Lerixo is not working.'],
 ];
 
 const marketing: PageDef[] = [
@@ -69,6 +70,15 @@ const marketing: PageDef[] = [
   { path: '/share/:token', title: 'Shared report', layout: 'marketing', kind: 'sharedReport' },
   // Pages from the site-architecture PDF, linked from the footer's architecture section.
   ...ARCH_NEW_PAGES.map(([path, title, group]): PageDef => ({ path, title, layout: 'marketing', kind: 'marketing', group, props: { key: path } })),
+  // Premium product landing page (own header use, own footer) and the two policy pages linked from it.
+  { path: '/lerixo', title: 'Lerixo overview', layout: 'home', kind: 'lerixo', group: 'Product' },
+  { path: '/recognition', title: 'Recognition', layout: 'marketing', kind: 'recognition', group: 'Company' },
+  { path: '/pricing/fair-price-guarantee', title: 'Fair Price Guarantee', layout: 'marketing', kind: 'fairPrice', group: 'Product' },
+  // Deals & Offers: one hub and one page per entry in src/content/deals.ts.
+  { path: DEALS_PATH, title: DEALS_TITLE, layout: 'marketing', kind: 'dealsHub', group: 'Product' },
+  ...DEALS.map((d): PageDef => ({ path: dealPath(d), title: d.title, layout: 'marketing', kind: 'deal', group: 'Deals', props: { slug: d.slug } })),
+  // Old address: the awards page moved to /recognition.
+  { path: '/about/awards', title: 'Awards and recognition', layout: 'bare', kind: 'redirect', props: { to: '/recognition', label: 'Recognition' } },
 ];
 
 // =========================================================== AUTH & ONBOARDING (14)
@@ -156,7 +166,7 @@ const appPages: PageDef[] = [
   projectTab('alerts', 'Alerts', 'list', { props: { endpoint: 'project.alerts', columns: [col('name', 'Rule', 'strong'), col('condition', 'Condition'), col('channel', 'Channel', 'text', true), col('status', 'Status', 'status')] } satisfies ListProps, actions: [{ label: 'New rule', to: '/app/alerts/rules/new' }] }),
   projectSettingsForm('', 'General', 'Name and address of this project.', [f('name', 'Project name', 'text', { required: true }), f('url', 'Website URL', 'url', { required: true, placeholder: 'https://example.com' })], 'general'),
   projectSettingsForm('crawl', 'Crawl', 'Control which pages audits visit.', [f('maxPages', 'Maximum pages per audit', 'number', { defaultValue: 50 }), f('startUrls', 'Start URLs', 'textarea', { placeholder: 'One URL per line', hint: 'Leave empty to start from the homepage.' }), f('exclude', 'Exclude patterns', 'textarea', { placeholder: '/admin/*\n/cart' })], 'crawl'),
-  projectSettingsForm('brand', 'Brand', 'The Brand consistency module checks these on every audited page.', [f('primaryColor', 'Primary colour', 'color', { defaultValue: '#10B981' }), f('secondaryColor', 'Secondary colour', 'color', { defaultValue: '#5B7FFF' }), f('font', 'Brand font', 'text', { placeholder: 'Inter' })], 'brand'),
+  projectSettingsForm('brand', 'Brand', 'The Brand consistency module checks these on every audited page.', [f('primaryColor', 'Primary colour', 'color', { defaultValue: '#10B981' }), f('secondaryColor', 'Secondary colour', 'color', { defaultValue: '#0D241C' }), f('font', 'Brand font', 'text', { placeholder: 'Inter' })], 'brand'),
   projectSettingsForm('custom-search', 'Custom search', 'Values the Custom search module must find on your site.', [f('email', 'Contact email', 'email'), f('phone', 'Phone number'), f('address', 'Postal address', 'textarea', { rows: 2 } as Partial<FieldDef>), f('socials', 'Social profile URLs', 'textarea', { placeholder: 'One URL per line' }), f('regex', 'Custom regex rules', 'textarea', { placeholder: '/©\\s*2026/' }), f('footerYear', 'Check footer copyright year', 'switch', { defaultValue: true })], 'customSearch'),
   projectSettingsForm('tracking', 'Tracking', 'Expected IDs. The Tracking module flags missing or mismatched tags.', [f('gtm', 'Google Tag Manager ID', 'text', { placeholder: 'GTM-XXXXXXX' }), f('ga4', 'GA4 measurement ID', 'text', { placeholder: 'G-XXXXXXXXXX' }), f('metaPixel', 'Meta Pixel ID'), f('clarity', 'Microsoft Clarity ID')], 'tracking'),
   projectTab('settings/danger', 'Danger zone', 'danger', { tabs: 'projectSettings', description: 'Archive or permanently delete this project.' }),
@@ -241,7 +251,7 @@ const appPages: PageDef[] = [
   settingsPage(list('/app/settings/api-keys', 'API keys', 'Scoped keys for the REST API. Use them to trigger audits from CI/CD.', { endpoint: 'apiKeys.list', columns: [col('name', 'Name', 'strong'), col('prefix', 'Key', 'mono'), col('scopes', 'Scopes', 'mono', true), col('created', 'Created', 'text', true), col('lastUsed', 'Last used')],
     create: { label: 'Create API key', endpoint: 'apiKeys.create', successText: 'API key created. Copy it now, because it will not be shown again.', fields: [f('name', 'Key name', 'text', { required: true, placeholder: 'ci-deploy' }), f('scope', 'Scope', 'select', { options: ['audits:write', 'read-only'] })] } })),
   settingsPage(list('/app/settings/webhooks', 'Webhooks', 'Signed notifications (HMAC-SHA256) sent when a regression is detected.', { endpoint: 'webhooks.list', columns: [col('url', 'Endpoint', 'url'), col('events', 'Events', 'mono', true), col('lastDelivery', 'Last delivery', 'text', true), col('status', 'Status', 'status')],
-    create: { label: 'Add endpoint', endpoint: 'webhooks.create', successText: 'Webhook endpoint added.', fields: [f('url', 'Endpoint URL', 'url', { required: true, placeholder: 'https://hooks.example.com/website-tester' }), f('events', 'Events', 'select', { options: ['regression.detected'] })] } })),
+    create: { label: 'Add endpoint', endpoint: 'webhooks.create', successText: 'Webhook endpoint added.', fields: [f('url', 'Endpoint URL', 'url', { required: true, placeholder: 'https://hooks.example.com/lerixo' }), f('events', 'Events', 'select', { options: ['regression.detected'] })] } })),
   settingsPage(list('/app/settings/ai-providers', 'AI providers', 'Bring your own key for AI summaries and code patches. AI is optional.', { endpoint: 'aiProviders.list', columns: [col('provider', 'Provider', 'strong'), col('usedFor', 'Used for', 'text', true), col('status', 'Status', 'status')],
     create: { label: 'Add provider key', endpoint: 'aiProviders.update', successText: 'Provider key saved.', fields: [f('provider', 'Provider', 'select', { options: AI_PROVIDERS }), f('apiKey', 'API key', 'password', { required: true })] } })),
   settingsPage(list('/app/settings/integrations', 'Integrations', 'Services connected to your workspace.', { endpoint: 'integrations.list', columns: [col('name', 'Integration', 'strong'), col('detail', 'Detail'), col('status', 'Status', 'status')] })),

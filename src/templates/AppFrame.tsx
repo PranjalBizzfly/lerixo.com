@@ -8,6 +8,7 @@ import { fillPath } from '../lib/cn';
 import { PageHeader, useDocumentTitle } from '../components/ui/page';
 import { LinkTabs } from '../components/ui/data';
 import { ButtonLink } from '../components/ui/core';
+import { PageScene } from '../components/scene3d/PageScene';
 
 const GROUP_ROOT: Record<string, string> = {
   Projects: '/app/projects', Audits: '/app/audits', Issues: '/app/issues', Pages: '/app/pages', Modules: '/app/modules',
@@ -52,14 +53,17 @@ export function AppFrame({ def, children }: { def: PageDef; children: ReactNode 
 
   return (
     <div className="space-y-6">
-      <PageHeader
+      <div className="flex items-start gap-3 sm:gap-5">
+      <div className="min-w-0 flex-1"><PageHeader
         title={entity ? entity.name : def.title}
         description={entity ? entity.sub : def.description}
         breadcrumbs={crumbs}
         actions={def.actions?.map((a) => (
           <ButtonLink key={a.to} to={fillPath(a.to, params)} variant={a.variant ?? 'primary'} size="md" icon={a.variant === 'secondary' ? undefined : <Plus className="w-4 h-4" />}>{a.label}</ButtonLink>
         ))}
-      />
+      /></div>
+      <PageScene path={def.path} size="mini" />
+      </div>
       {primaryTabs && <LinkTabs tabs={primaryTabs} label={TAB_LABEL} />}
       {secondaryTabs && <LinkTabs tabs={secondaryTabs} label="Settings sections" />}
       {entity && def.description && <p className="text-sm text-body -mt-2">{def.description}</p>}

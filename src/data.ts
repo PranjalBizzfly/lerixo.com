@@ -56,7 +56,7 @@ export const issues = [
 ]
 
 export const projects = [
-  { id: 'ullaa', name: 'Ullaa Digital', url: 'ullaa.com', score: 84, color: '#818cf8', issues: '2 critical · 5 major · 11 warning', time: '12 min ago', company: 'Ullaa Digital', icon: 'U' },
+  { id: 'ullaa', name: 'Ullaa Digital', url: 'ullaa.com', score: 84, color: '#2EE59D', issues: '2 critical · 5 major · 11 warning', time: '12 min ago', company: 'Ullaa Digital', icon: 'U' },
   { id: '1xl', name: '1XL Commerce', url: 'shop.1xl.com', score: 92, color: '#34d399', issues: '0 critical · 2 major · 6 warning', time: '2 hours ago', company: 'Ullaa Digital', icon: '1' },
   { id: 'saas', name: 'SaaS Demo', url: 'app.saasdemo.io', score: 71, color: '#fbbf24', issues: '1 critical · 8 major · 14 warning', time: 'Yesterday', company: 'Ullaa Digital', icon: 'S' },
 ]

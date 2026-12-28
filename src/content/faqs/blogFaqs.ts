@@ -30,7 +30,7 @@ export const BLOG_FAQS: Record<string, FaqItem[]> = {
     { q: 'Can I run a vulnerability scan against any website?', a: 'No. Active scanning and penetration testing must only be carried out against systems you own or have written permission to test.' },
     { q: 'How can I add a Content-Security-Policy without breaking my site?', a: 'Start with the Content-Security-Policy-Report-Only header. Browsers report violations without blocking anything, so you can find legitimate scripts before enforcing the policy.' },
     { q: 'Is it safe to put API keys in front-end JavaScript?', a: 'Anything shipped to the browser is public. Only publishable keys designed for client-side use belong there.' },
-    { q: 'Does Website Tester do penetration testing?', a: 'No. It performs configuration checking only, so sites handling personal data or payments should also plan for scanning, code review and periodic penetration testing.' },
+    { q: 'Does Lerixo do penetration testing?', a: 'No. It performs configuration checking only, so sites handling personal data or payments should also plan for scanning, code review and periodic penetration testing.' },
   ],
   'responsive-website-testing': [
     { q: 'Is checking a phone, a tablet and a desktop size enough?', a: 'No. Bugs often appear between breakpoints, so slowly drag the window from narrow to wide to catch wrapping, overlap and horizontal scrollbars.' },
@@ -61,7 +61,7 @@ export const BLOG_FAQS: Record<string, FaqItem[]> = {
     { q: 'Which screen reader should I test with?', a: 'Pick a combination your audience is likely to use, for example NVDA with Firefox or Chrome on Windows, or VoiceOver with Safari on macOS and iOS.' },
     { q: 'Do I need to be an expert screen reader user to test?', a: 'No. Learning a handful of commands and testing key templates regularly is more valuable than an occasional big audit. For a formal conformance claim, involve experienced testers and disabled users.' },
     { q: 'How can I tell what a screen reader will announce for a button?', a: 'Inspect the element\'s computed name and role in the browser\'s accessibility panel. If the accessible name is empty, a screen reader user will hear only "button".' },
-    { q: 'Does Website Tester check colour contrast?', a: 'No. Its Accessibility module covers alt text, form labels, document language and heading structure, so pair it with a contrast checker and manual testing.' },
+    { q: 'Does Lerixo check colour contrast?', a: 'No. Its Accessibility module covers alt text, form labels, document language and heading structure, so pair it with a contrast checker and manual testing.' },
   ],
   'how-visual-regression-testing-works': [
     { q: 'What happens when a visual test fails?', a: 'A person reviews the diff and decides whether the change is a bug or an intended update. Intended changes become the new baseline.' },
@@ -69,7 +69,7 @@ export const BLOG_FAQS: Record<string, FaqItem[]> = {
     { q: 'Why do my visual tests fail when nothing has really changed?', a: 'Common causes are dynamic content, animations, late-loading fonts, lazy-loaded images and different systems rendering text differently. Mask dynamic content, disable animations and capture in the same pinned environment.' },
     { q: 'Can visual regression testing catch a layout bug that already exists?', a: 'No. If the baseline already contains the bug, the test will protect it. A pixel diff only shows that something changed, not whether it is good.' },
     { q: 'Should baselines be regenerated automatically when a test fails?', a: 'No. Keep them in version control and update them deliberately in the pull request that changes the design, otherwise they stop protecting anything.' },
-    { q: 'Does Website Tester do screenshot-based visual diffing?', a: 'No. Its Visual & design module and AI Visual Review inspect the rendered page instead, which complements a dedicated pixel-diff tool.' },
+    { q: 'Does Lerixo do screenshot-based visual diffing?', a: 'No. Its Visual & design module and AI Visual Review inspect the rendered page instead, which complements a dedicated pixel-diff tool.' },
   ],
   'website-testing-best-practices-for-developers': [
     { q: 'Why push checks down to unit tests where possible?', a: 'A bug caught by a unit test in milliseconds is cheaper than one caught by a browser test in minutes, or by a customer in production.' },

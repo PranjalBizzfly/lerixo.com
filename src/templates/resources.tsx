@@ -11,6 +11,7 @@ import { ARTICLES, BLOG_CATEGORIES, articleBySlug, formatDate, readingMinutes, t
 import { CHANGE_KIND_META, SAMPLE_RELEASES, type ChangeKind, type Release } from '../content/changelog';
 import { Blocks, slugify } from '../components/content/Blocks';
 import { Figure } from '../components/content/Figure';
+import { PageScene } from '../components/scene3d/PageScene';
 import { Hero, Section } from '../components/marketing/Page';
 import { Badge, Button, ButtonLink } from '../components/ui/core';
 import { Callout, EmptyState } from '../components/ui/feedback';
@@ -23,12 +24,12 @@ import { balancedGrid } from '../lib/grid';
 
 // ================================================================== shared bits
 const CATEGORY_STYLE: Record<BlogCategory, { icon: LucideIcon; from: string; to: string }> = {
-  Guides: { icon: BookOpen, from: '#10B981', to: '#0D9488' },
-  Performance: { icon: Gauge, from: '#22C55E', to: '#14B8A6' },
-  SEO: { icon: Search, from: '#06B6D4', to: '#10B981' },
-  Security: { icon: Shield, from: '#059669', to: '#0F766E' },
-  Accessibility: { icon: Accessibility, from: '#34D399', to: '#0EA5E9' },
-  'Testing practices': { icon: Wrench, from: '#14B8A6', to: '#22C55E' },
+  Guides: { icon: BookOpen, from: '#10B981', to: '#047857' },
+  Performance: { icon: Gauge, from: '#22C55E', to: '#34D399' },
+  SEO: { icon: Search, from: '#2EE59D', to: '#10B981' },
+  Security: { icon: Shield, from: '#059669', to: '#065F46' },
+  Accessibility: { icon: Accessibility, from: '#34D399', to: '#047857' },
+  'Testing practices': { icon: Wrench, from: '#34D399', to: '#22C55E' },
 };
 
 /** Article thumbnail drawn in CSS (no image files): category gradient, grid texture and icon. */
@@ -189,7 +190,7 @@ export function BlogIndex({ def }: { def: PageDef }) {
             </div>
             <div data-reveal="left" data-delay="100" className="rounded-2xl bg-surface border border-line p-5">
               <div className="text-xs font-bold uppercase tracking-wider text-muted mb-3">Product updates</div>
-              <p className="text-sm text-body">Looking for what changed in Website Tester? Release notes live in the changelog, separate from these guides.</p>
+              <p className="text-sm text-body">Looking for what changed in Lerixo? Release notes live in the changelog, separate from these guides.</p>
               <Link to="/changelog" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">Open the changelog <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </aside>
@@ -258,11 +259,14 @@ function LocalArticle({ a }: { a: BlogArticle }) {
       <div className="wt-progress" style={{ ['--p' as string]: progress }} role="progressbar" aria-label="Reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} />
       <section className="wt-container pt-10 sm:pt-14">
         <Link to="/blog" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink hover:underline"><ArrowLeft className="w-3.5 h-3.5" /> All articles</Link>
-        <div className="max-w-3xl mt-5">
+        <div className="mt-5 grid max-w-5xl items-center gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <div className="min-w-0 max-w-3xl">
           <div data-reveal="fade" className="flex flex-wrap items-center gap-2"><Link to={`/blog?category=${encodeURIComponent(a.category)}`}><Badge tone="brand">{a.category}</Badge></Link><Badge>Sample · not yet published</Badge></div>
           <RevealWords as="h1" text={a.title} className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.1]" />
           <p data-reveal="up" data-delay="200" className="mt-4 text-lg text-body leading-relaxed">{a.subtitle}</p>
           <div data-reveal="up" data-delay="300" className="mt-5"><Meta a={a} /></div>
+        </div>
+        <PageScene />
         </div>
         <div data-reveal="scale" data-delay="200" className="mt-8 max-w-5xl"><Thumb a={a} large /></div>
       </section>
@@ -316,6 +320,7 @@ export function BlogArticlePage() {
   return (
     <Section className="pt-14 max-w-3xl">
       <Link to="/blog" className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink hover:underline"><ArrowLeft className="w-3.5 h-3.5" /> All articles</Link>
+      <PageScene path="/blog/:slug" size="doc" className="mt-4" />
       <h1 className="mt-4 text-3xl font-extrabold text-ink tracking-tight">Article Not Found</h1>
       <p className="mt-3 text-body">There is no article at <span className="font-mono text-sm">/blog/{slug}</span> in the local editorial content.</p>
       {remote.status === 'success' && remote.data?.title
@@ -403,11 +408,11 @@ export function Changelog() {
 
   return (
     <>
-      <Hero eyebrow="Resources" title="Changelog" accent="Changelog" subtitle="Discover the latest improvements, features, and fixes in Website Tester." />
+      <Hero eyebrow="Resources" title="Changelog" accent="Changelog" subtitle="Discover the latest improvements, features, and fixes in Lerixo." />
       <Section className="space-y-8">
         {!remote && (
           <SampleNotice>
-            <b>Sample release notes.</b> Website Tester has not published release history here yet. The entries below preview the layout and describe capabilities listed on this site, but their versions and dates are placeholders, not actual releases.
+            <b>Sample release notes.</b> Lerixo has not published release history here yet. The entries below preview the layout and describe capabilities listed on this site, but their versions and dates are placeholders, not actual releases.
           </SampleNotice>
         )}
 

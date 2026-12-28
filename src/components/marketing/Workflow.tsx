@@ -25,7 +25,7 @@ const SAMPLE_FINDINGS = [
   { sev: 'Critical', cls: 'bg-rose-500', title: 'DMARC policy missing', mod: 'DNS & email-auth' },
   { sev: 'Major', cls: 'bg-orange-500', title: 'Render-blocking script in <head>', mod: 'Performance' },
   { sev: 'Warning', cls: 'bg-amber-500', title: '3 images without alt text', mod: 'Accessibility' },
-  { sev: 'Notice', cls: 'bg-sky-500', title: 'Meta description over 160 characters', mod: 'SEO' },
+  { sev: 'Notice', cls: 'bg-slate-500', title: 'Meta description over 160 characters', mod: 'SEO' },
 ];
 
 /** Browser-window mock that changes with the active step. Clearly an illustration — no real data. */
@@ -154,7 +154,7 @@ export function Workflow({ className }: { className?: string }) {
     <div className={cn('grid lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12 items-center', className)}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div>
-        <ol className="relative space-y-1" aria-label="How Website Tester works" data-reveal-stagger="left">
+        <ol className="relative space-y-1" aria-label="How Lerixo works" data-reveal-stagger="left">
           {/* connecting line + progress */}
           <span aria-hidden className="absolute left-[27.5px] top-7 bottom-7 w-px bg-line">
             <motion.span className="absolute inset-x-0 top-0 bg-brand" animate={{ height: `${progress}%` }} transition={{ duration: 0.4 }} />

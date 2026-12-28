@@ -6,11 +6,36 @@ import { cn } from '../../lib/cn';
 
 export const useDocumentTitle = (title?: string) => {
   useEffect(() => {
-    if (title) document.title = `${title} · Website Tester`;
+    if (title) document.title = `${title} · Lerixo`;
   }, [title]);
 };
 
-export const Breadcrumbs = ({ items }: { items: { label: string; to?: string }[] }) => (
+/**
+ * Title, meta description and canonical URL for one page. The previous description and canonical are
+ * restored on leave, so pages that do not call this keep the site defaults from index.html.
+ */
+export const usePageMeta = ({ title, description, path }: { title: string; description: string; path: string }) => {
+  useDocumentTitle(title);
+  useEffect(() => {
+    const head = document.head;
+    let desc = head.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdDesc = !desc;
+    if (!desc) { desc = document.createElement('meta'); desc.name = 'description'; head.appendChild(desc); }
+    const prevDesc = desc.content;
+    desc.content = description;
+    let canon = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const createdCanon = !canon;
+    if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; head.appendChild(canon); }
+    const prevCanon = canon.href;
+    canon.href = new URL(path, window.location.origin).href;
+    return () => {
+      if (createdDesc) desc!.remove(); else desc!.content = prevDesc;
+      if (createdCanon) canon!.remove(); else canon!.href = prevCanon;
+    };
+  }, [description, path]);
+};
+
+export const Breadcrumbs =({ items }: { items: { label: string; to?: string }[] }) => (
   <nav aria-label="Breadcrumb" className="text-xs text-muted">
     <ol className="flex flex-wrap items-center gap-1">
       {items.map((it, i) => (

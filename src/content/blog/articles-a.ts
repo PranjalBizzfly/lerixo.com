@@ -12,7 +12,7 @@ export const ARTICLES_A: BlogArticle[] = [
     category: 'Guides',
     tags: ['launch', 'checklist', 'qa', 'testing'],
     date: '2026-09-08',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     featured: true,
     sample: true,
     blocks: [
@@ -61,7 +61,7 @@ Disallow: /
 
       { type: 'h2', text: 'Launch day and the week after' },
       { type: 'p', text: 'On the day itself, repeat the critical journeys on the live domain as soon as DNS has switched. Submit the sitemap in the search engines\' webmaster tools, watch server logs and error monitoring for unexpected 404s and 500s, and keep the person who can roll back a release within reach. In the following week, look at real-user performance data as it arrives and re-run your checks after every hotfix: launches tend to be followed by a burst of quick changes, and quick changes are where regressions come from.' },
-      { type: 'p', text: 'Website Tester can run much of the automated part of this checklist in one audit, with modules for performance, SEO, accessibility, functional and UX issues, technical hygiene and security configuration, plus standalone tools for quick spot checks. It complements, rather than replaces, the manual journey testing described above.' },
+      { type: 'p', text: 'Lerixo can run much of the automated part of this checklist in one audit, with modules for performance, SEO, accessibility, functional and UX issues, technical hygiene and security configuration, plus standalone tools for quick spot checks. It complements, rather than replaces, the manual journey testing described above.' },
       { type: 'links', items: [
         { label: 'Quick Check', to: '/tools/quick-check', text: 'A fast audit of any URL with the top findings by severity.' },
         { label: 'Link Checker', to: '/tools/link-checker', text: 'Checks up to 60 links on a page for redirects, slow responses and breakage.' },
@@ -79,7 +79,7 @@ Disallow: /
     category: 'Performance',
     tags: ['performance', 'core web vitals', 'images', 'caching'],
     date: '2026-09-22',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     editorsPick: true,
     sample: true,
     blocks: [
@@ -129,7 +129,7 @@ Cache-Control: no-cache` },
 
       { type: 'h2', text: 'Keep it fast after the fix' },
       { type: 'p', text: 'Performance tends to drift. A new marketing tag here, an unoptimised banner image there, and a fast site becomes a slow one within months. Agree on a simple performance budget, for example a maximum page weight or a target LCP for key templates, and check it regularly rather than once a year. Re-test after every significant release, and keep an eye on field data, which reflects the devices and networks your visitors really use.' },
-      { type: 'p', text: 'Website Tester\'s Performance module reports TTFB, total page weight, render-blocking resources, image bytes and text compression, and the PageSpeed Insights module runs Google\'s Lighthouse for Core Web Vitals and improvement opportunities. Scheduled audits make it easier to notice when a page starts to slow down.' },
+      { type: 'p', text: 'Lerixo\'s Performance module reports TTFB, total page weight, render-blocking resources, image bytes and text compression, and the PageSpeed Insights module runs Google\'s Lighthouse for Core Web Vitals and improvement opportunities. Scheduled audits make it easier to notice when a page starts to slow down.' },
       { type: 'links', items: [
         { label: 'Performance module', to: '/modules/performance', text: 'TTFB, page weight, render-blocking resources, image bytes and compression.' },
         { label: 'Quick Check', to: '/tools/quick-check', text: 'Response time and page weight for any URL in seconds.' },
@@ -146,7 +146,7 @@ Cache-Control: no-cache` },
     category: 'SEO',
     tags: ['seo', 'robots.txt', 'sitemaps', 'structured data'],
     date: '2026-10-06',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: 'SEO testing is the technical side of search optimisation: checking that search engines can reach your pages, understand them and are allowed to show them. It does not decide whether your content is the best answer to a query, but it makes sure good content is not held back by a configuration mistake. Many of the most damaging SEO problems, such as an accidental noindex or a canonical pointing at the wrong domain, are silent: the site looks perfectly normal to visitors.' },
@@ -194,7 +194,7 @@ Sitemap: https://www.example.com/sitemap.xml` },
 
       { type: 'h2', text: 'Make SEO testing routine' },
       { type: 'p', text: 'SEO regressions usually arrive with releases: a new template drops the canonical tag, a migration changes URLs without redirects, or a CMS setting flips pages to noindex. Test before and after significant releases, re-check robots.txt and the sitemap after any infrastructure change, and run a full crawl on a schedule. Pair automated checks with periodic reviews of search performance data so that you notice when something has changed, not just whether a rule passed.' },
-      { type: 'p', text: 'Website Tester\'s SEO module checks titles, meta descriptions, canonical and Open Graph tags, sitemap presence and image alt text. The Sitemap & Robots and Schema Validator tools look at crawl rules, sitemap freshness and structured data in more detail.' },
+      { type: 'p', text: 'Lerixo\'s SEO module checks titles, meta descriptions, canonical and Open Graph tags, sitemap presence and image alt text. The Sitemap & Robots and Schema Validator tools look at crawl rules, sitemap freshness and structured data in more detail.' },
       { type: 'links', items: [
         { label: 'SEO module', to: '/modules/seo', text: 'Titles, meta descriptions, canonical, Open Graph, sitemap and alt text.' },
         { label: 'Sitemap & Robots', to: '/tools/sitemap-robots', text: 'robots.txt groups, sitemap freshness and indexing blockers.' },
@@ -212,7 +212,7 @@ Sitemap: https://www.example.com/sitemap.xml` },
     category: 'Security',
     tags: ['security', 'https', 'security headers', 'owasp'],
     date: '2026-10-20',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: '"Security testing" is used to describe very different activities, from looking at a few HTTP headers to a weeks-long engagement by specialist testers. Knowing which kind you are doing, and which you are not, matters: a clean result from a header check says nothing about whether your login form is vulnerable to injection. This article explains the main types of website security testing and the configuration basics that every site should get right.' },
@@ -251,8 +251,8 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()` },
       { type: 'p', text: 'Session cookies should be marked Secure (sent only over HTTPS), HttpOnly (not readable by JavaScript) and given an appropriate SameSite value to reduce cross-site request forgery risk. Next, check what is reachable that should not be: backup files, .env files, .git directories, database dumps, verbose error pages and forgotten admin tools are regularly found on live sites. Finally, inspect page source and JavaScript bundles for API keys or tokens. Anything shipped to the browser is public, so only publishable keys designed for client-side use belong there.' },
       { type: 'code', lang: 'http', code: `Set-Cookie: session=abc123; Path=/; Secure; HttpOnly; SameSite=Lax` },
 
-      { type: 'h2', text: 'Where Website Tester fits' },
-      { type: 'p', text: 'Website Tester performs configuration checking, not penetration testing or vulnerability scanning. Its Security module checks the SSL certificate, security headers, exposed sensitive paths and leaked secrets in page source; the Headers Inspector and SSL / TLS tools look at headers, CORS, cookie flags and the certificate chain in detail. That makes it useful for catching configuration drift between releases, but it does not test your application logic, and a clean report is not evidence that a site is free of vulnerabilities. For sites handling personal data or payments, plan for scanning, code review and periodic penetration testing as well.' },
+      { type: 'h2', text: 'Where Lerixo fits' },
+      { type: 'p', text: 'Lerixo performs configuration checking, not penetration testing or vulnerability scanning. Its Security module checks the SSL certificate, security headers, exposed sensitive paths and leaked secrets in page source; the Headers Inspector and SSL / TLS tools look at headers, CORS, cookie flags and the certificate chain in detail. That makes it useful for catching configuration drift between releases, but it does not test your application logic, and a clean report is not evidence that a site is free of vulnerabilities. For sites handling personal data or payments, plan for scanning, code review and periodic penetration testing as well.' },
       { type: 'links', items: [
         { label: 'Security module', to: '/modules/security', text: 'SSL, security headers, sensitive paths and leaked secrets.' },
         { label: 'Headers Inspector', to: '/tools/headers-inspector', text: 'Security headers, CORS settings and cookie flags.' },
@@ -270,7 +270,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()` },
     category: 'Testing practices',
     tags: ['responsive design', 'mobile', 'cross-browser', 'testing'],
     date: '2026-11-10',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: 'A responsive website adapts its layout and behaviour to the device it is viewed on, from a small phone to a wide desktop monitor. Responsive testing is the practice of checking that this adaptation actually works: that content remains readable, controls remain usable and nothing important disappears or overflows at any size in between. Because a large share of web traffic comes from phones, a layout that only looks right on the designer\'s laptop is a real business risk.' },
@@ -312,8 +312,8 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()` },
       { type: 'p', text: 'You cannot test every combination of device and browser, so choose deliberately. Use your analytics to find the browsers, operating systems and screen widths your visitors actually use, cover the most common ones on every release, and rotate through less common ones periodically. Prioritise key journeys such as sign-up, checkout and contact forms over static pages, and record what was tested so the next person does not start from scratch.' },
       { type: 'p', text: 'It also helps to agree what "working" means at each size. A mobile layout does not need to match the desktop one, but it should offer the same essential content and actions. Write down the expected behaviour for navigation, tables, carousels and forms at small widths, so that testers can report a genuine defect rather than a difference of opinion about design.' },
 
-      { type: 'h2', text: 'Where Website Tester fits' },
-      { type: 'p', text: 'Website Tester covers a few responsive-related checks, not full responsive testing. The optional Live browser module runs headless Chromium and checks mobile tap-target sizes, alongside JavaScript errors and Core Web Vitals, and the Visual & design module looks at sticky header behaviour. It does not test layouts across multiple viewports or browsers, and it does not take screenshots for visual regression comparison, so pair it with the manual and cross-browser testing described above.' },
+      { type: 'h2', text: 'Where Lerixo fits' },
+      { type: 'p', text: 'Lerixo covers a few responsive-related checks, not full responsive testing. The optional Live browser module runs headless Chromium and checks mobile tap-target sizes, alongside JavaScript errors and Core Web Vitals, and the Visual & design module looks at sticky header behaviour. It does not test layouts across multiple viewports or browsers, and it does not take screenshots for visual regression comparison, so pair it with the manual and cross-browser testing described above.' },
       { type: 'links', items: [
         { label: 'Live browser module', to: '/modules/browser', text: 'Headless Chromium: JavaScript errors, Web Vitals and mobile tap targets.' },
         { label: 'Accessibility module', to: '/modules/accessibility', text: 'Alt text, form labels, document language and heading structure.' },

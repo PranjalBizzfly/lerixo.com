@@ -1,0 +1,357 @@
+/* Fair Price Guarantee (/pricing/fair-price-guarantee): country-based pricing policy and the
+   searchable discount-per-country table. All tiers, rates and countries come from src/content/fair-price.ts.
+   Ported from the Design Kit (FairPrice.tsx); it sits inside the site's marketing layout (header + footer). */
+
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { MotionConfig, motion } from 'framer-motion';
+import { TypedText } from '../../components/TypedText';
+import { PageScene } from '../../components/scene3d/PageScene';
+import { usePageMeta } from '../../components/ui/page';
+import { COUNTRIES, DISCOUNTS_APPROVED, GDP_SOURCE, LATEST_YEAR, TIERS, tierById, tierRateText, type CountryRow, type TierId } from '../../content/fair-price';
+import '../lerixo/lx-theme.css';
+import './fair-price.css';
+
+export const FAIR_PRICE_TITLE = 'Fair Price Guarantee';
+export const FAIR_PRICE_DESCRIPTION = 'Country-based pricing for Lerixo paid plans, linked to GDP per capita from the World Bank. Find your country, its pricing tier and how to apply.';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 } };
+
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+function Heading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: ReactNode }) {
+  return (
+    <motion.div className="pp-heading" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
+      <span className="ls-eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {lead && <p>{lead}</p>}
+    </motion.div>
+  );
+}
+
+const Icon = ({ d }: { d: string }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+
+/* ---------- content ---------- */
+const HOW = [
+  { icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', title: 'Based On Your Primary Country', body: 'Pricing follows the country where your business is registered and primarily operates, not where an individual user happens to log in from.' },
+  { icon: 'M3 3v18h18M7 15l4-4 3 3 5-6', title: 'Linked To GDP Per Capita', body: 'Each country is placed in a pricing tier using its GDP per capita from the World Bank. Lower-income economies fall into tiers with a larger reduction.' },
+  { icon: 'M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z', title: 'Verified Before It Applies', body: 'A country discount is applied after a short verification of your business details. Once approved, it is applied to your subscription at checkout.' },
+];
+
+/** DRAFT business policy: needs owner approval and legal review before publishing (see src/content/fair-price.ts). */
+const RULES: { icon: string; title: string; body: string }[] = [
+  { icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', title: 'Eligible Countries', body: 'Every country in the table below can apply. Countries without current GDP data are reviewed individually rather than excluded.' },
+  { icon: 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4', title: 'Business Size', body: 'The programme is intended for small and mid-sized businesses, startups, non-profits and educational organisations. Large enterprises and subsidiaries of multinational groups pay standard pricing.' },
+  { icon: 'M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z', title: 'Primary Country Verification', body: 'We confirm your primary country from business registration, tax or billing records. VPNs, virtual offices or a single team member abroad do not change your tier.' },
+  { icon: 'M2 7h20v12H2zM2 11h20M6 15h4', title: 'Billing And Payment', body: 'The billing address and payment method must match the verified country. Prices are charged in the currency shown at checkout.' },
+  { icon: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', title: 'Monthly And Annual Billing', body: 'Approved discounts apply to paid plans billed monthly, and to annual billing where it is offered. The Free plan is already free and is not discounted.' },
+  { icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', title: 'Validity And Policy Changes', body: 'Discounts are reviewed periodically as economic data is updated. If your tier changes, the new rate applies from your next renewal, never mid-term.' },
+  { icon: 'M9 9l6 6M15 9h.01M9 15h.01M20 12l-8 8-9-9V3h8z', title: 'Combining Offers', body: 'Country discounts cannot be combined with other promotions, coupons or seasonal campaigns. Where several apply, the single largest reduction is used.' },
+  { icon: 'M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z', title: 'Fair Use', body: 'Lerixo may withdraw a discount obtained with inaccurate information. We will tell you first and give you the chance to correct the details.' },
+];
+
+const STEPS = [
+  { title: 'Select A Pricing Plan', body: 'Choose the Pro or Enterprise plan that fits your team.' },
+  { title: 'Select Your Primary Country', body: 'Find your country in the table below to see its tier.' },
+  { title: 'Submit Business Details', body: 'Share your registered business name, country and website.' },
+  { title: 'Request Discount Verification', body: 'Contact the Lerixo team with your details to start a review.' },
+  { title: 'Receive Eligibility Confirmation', body: 'We confirm your tier once the review of your details is complete.' },
+  { title: 'Apply The Approved Discount', body: 'The approved rate is applied to your subscription at checkout.' },
+];
+
+/* ---------- discount table ---------- */
+type SortKey = 'name' | 'code' | 'gdp' | 'discount';
+type SortState = { key: SortKey; dir: 1 | -1 };
+
+/** Sort value for "% Discount": the tier rank (a larger reduction ranks higher); no-data rows sort last. */
+const discountRank = (c: CountryRow): number | null => {
+  const r = tierById(c.tier).rank;
+  return r < 0 ? null : r;
+};
+
+function Th({ k, sort, onSort, children, className }: { k: SortKey; sort: SortState; onSort: (k: SortKey) => void; children: ReactNode; className?: string }) {
+  const active = sort.key === k;
+  return (
+    <th scope="col" aria-sort={active ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'} className={className}>
+      <button type="button" className="fp-sort" onClick={() => onSort(k)} data-active={active}>
+        {children}
+        <span aria-hidden="true">{active ? (sort.dir === 1 ? '↑' : '↓') : '↕'}</span>
+      </button>
+    </th>
+  );
+}
+
+function DiscountTable() {
+  const [q, setQ] = useState('');
+  const [region, setRegion] = useState('all');
+  const [tier, setTier] = useState<'all' | TierId>('all');
+  // Default order: lowest GDP per capita first.
+  const [sort, setSort] = useState<SortState>({ key: 'gdp', dir: 1 });
+  const query = useDeferredValue(q.trim().toLowerCase());
+
+  const regions = useMemo(() => [...new Set(COUNTRIES.map((c) => c.region))].sort(), []);
+  const rows = useMemo(() => {
+    const list = COUNTRIES.filter(
+      (c) =>
+        (region === 'all' || c.region === region) &&
+        (tier === 'all' || c.tier === tier) &&
+        (!query || c.name.toLowerCase().includes(query) || c.code3.toLowerCase() === query || c.code.toLowerCase() === query),
+    );
+    const val = (c: CountryRow): string | number | null =>
+      sort.key === 'name' ? c.name : sort.key === 'code' ? c.code3 : sort.key === 'gdp' ? c.gdpPerCapita : discountRank(c);
+    return [...list].sort((a, b) => {
+      const x = val(a), y = val(b);
+      // Rows without data always sit at the bottom, whichever direction is chosen.
+      if (x == null || y == null) return x == null && y == null ? a.name.localeCompare(b.name) : x == null ? 1 : -1;
+      const r = typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number);
+      return (r || a.name.localeCompare(b.name)) * sort.dir;
+    });
+  }, [query, region, tier, sort]);
+
+  const sortBy = (key: SortKey) => setSort((s) => ({ key, dir: s.key === key ? ((-s.dir) as 1 | -1) : key === 'discount' ? -1 : 1 }));
+  const th = { sort, onSort: sortBy };
+  const reset = () => { setQ(''); setRegion('all'); setTier('all'); };
+  const filtered = q !== '' || region !== 'all' || tier !== 'all';
+
+  return (
+    <motion.div className="fp-table-card lpx-card" {...reveal} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.5, ease: EASE }}>
+      <div className="fp-controls">
+        <label className="fp-search">
+          <Icon d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search country or code…" aria-label="Search countries" />
+        </label>
+        <label className="fp-select">
+          <span>Region</span>
+          <select value={region} onChange={(e) => setRegion(e.target.value)}>
+            <option value="all">All regions</option>
+            {regions.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </label>
+        <label className="fp-select">
+          <span>Tier</span>
+          <select value={tier} onChange={(e) => setTier(e.target.value as 'all' | TierId)}>
+            <option value="all">All tiers</option>
+            {TIERS.map((t) => (
+              <option key={t.id} value={t.id}>{t.label}{DISCOUNTS_APPROVED && t.discount != null ? ` (${t.discount === 0 ? 'standard' : `${t.discount}% off`})` : ''}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="fp-meta" aria-live="polite">
+        <span><b>{rows.length}</b> of {COUNTRIES.length} countries</span>
+        {filtered && <button type="button" onClick={reset}>Clear filters</button>}
+      </div>
+
+      <div className="fp-scroll">
+        <table className="fp-table">
+          <caption className="sr-only">Discount per country. Select a column header to sort.</caption>
+          <thead>
+            <tr>
+              <Th {...th} k="name">Primary Country</Th>
+              <Th {...th} k="code">Country Code</Th>
+              <Th {...th} k="gdp">GDP Per Capita</Th>
+              <Th {...th} k="discount">% Discount</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((c) => (
+              <tr key={c.code3}>
+                <th scope="row" data-label="Primary country">{c.name}</th>
+                <td data-label="Country code"><code>{c.code3}</code></td>
+                <td data-label="GDP per capita">
+                  {c.gdpPerCapita != null ? usd.format(c.gdpPerCapita) : <span className="fp-muted">Not reported</span>}
+                  {c.year != null && c.year !== LATEST_YEAR && <small>{c.year} data</small>}
+                </td>
+                <td data-label="% Discount">{tierRateText(tierById(c.tier), 'table')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length === 0 && (
+          <p className="fp-empty">No countries match your search. <button type="button" onClick={reset}>Clear filters</button></p>
+        )}
+      </div>
+
+      <p className="fp-source">
+        Source: {GDP_SOURCE.publisher}, {GDP_SOURCE.name} (<a href={GDP_SOURCE.url} target="_blank" rel="noopener noreferrer">{GDP_SOURCE.indicator}</a>),
+        latest available year per country ({LATEST_YEAR} for most). Data retrieved {GDP_SOURCE.fetchedAt}.
+      </p>
+    </motion.div>
+  );
+}
+
+/* ---------- page ---------- */
+export default function FairPricePage() {
+  usePageMeta({ title: FAIR_PRICE_TITLE, description: FAIR_PRICE_DESCRIPTION, path: '/pricing/fair-price-guarantee' });
+  const navigate = useNavigate();
+  const contact = () => navigate('/contact');
+  const toTable = () => document.getElementById('discounts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const counts = TIERS.map((t) => ({ t, n: COUNTRIES.filter((c) => c.tier === t.id).length }));
+  const regionCount = new Set(COUNTRIES.map((c) => c.region)).size;
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="lx-page fp-page">
+        <section className="pp-hero fp-hero">
+          <div className="pp-grid-bg" aria-hidden="true" />
+          <div className="pp-par" aria-hidden="true"><div className="pp-orb pp-orb-a" /></div>
+          <div className="pp-par" aria-hidden="true"><div className="pp-orb pp-orb-b" /></div>
+          <div className="lpx-container relative z-10 fp-hero-grid">
+            <div>
+              <nav className="pp-crumbs" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+                <span aria-hidden="true">/</span>
+                <Link to="/pricing">Pricing</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Fair Price Guarantee</span>
+              </nav>
+              <motion.span className="lpx-eyebrow" {...reveal} transition={{ duration: 0.45, ease: EASE }}>Pricing Policy</motion.span>
+              <h1 className="pp-title">
+                <TypedText text="Fair Price" accent="Guarantee." accentClass="lpx-grad-text" />
+              </h1>
+              <motion.p className="pp-lead" {...reveal} transition={{ delay: 0.12, duration: 0.5, ease: EASE }}>
+                Catching website issues should not depend on where your business is based. Lerixo adjusts paid plan pricing by country, using GDP per capita, so teams in every economy pay a price that is fair for them.
+              </motion.p>
+              <motion.div className="pp-hero-actions" {...reveal} transition={{ delay: 0.18, duration: 0.5, ease: EASE }}>
+                <button type="button" className="lpx-btn lpx-btn-primary" onClick={toTable}><span className="relative z-10">Find Your Country</span></button>
+                <Link className="lpx-btn lpx-btn-ghost" to="/pricing">View Plans</Link>
+              </motion.div>
+              <motion.div className="fp-hero-stats" {...reveal} transition={{ delay: 0.24, duration: 0.5, ease: EASE }}>
+                <div><b>{COUNTRIES.length}</b><span>Countries Covered</span></div>
+                <div><b>{TIERS.length - 1}</b><span>Pricing Tiers</span></div>
+                <div><b>{regionCount}</b><span>World Regions</span></div>
+              </motion.div>
+              {!DISCOUNTS_APPROVED && (
+                <div className="fp-notice" role="note">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" /></svg>
+                  <p><b>Ask us for your rate.</b> Find your country to see its pricing tier, then contact us and we will confirm the rate that applies. Tiers with a discount show "Rate On Request".</p>
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0">
+            <PageScene className="mb-4" />
+            <motion.aside className="fp-snapshot" aria-label="Countries per pricing tier" initial={{ opacity: 0, y: 30, rotateX: 10 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: EASE }}>
+              <div className="fp-snapshot-head">
+                <span className="fp-snapshot-dot" aria-hidden="true" />
+                <b>Pricing Tiers</b>
+                <small>by GDP per capita</small>
+              </div>
+              <ul>
+                {counts.map(({ t, n }, i) => (
+                  <li key={t.id} data-tier={t.id}>
+                    <div className="fp-snapshot-row">
+                      <span className="fp-badge" data-tier={t.id}>{t.label}</span>
+                      <span className="fp-snapshot-val">{tierRateText(t)}</span>
+                    </div>
+                    <div className="fp-bar" aria-hidden="true">
+                      <motion.i initial={{ width: 0 }} animate={{ width: `${(n / COUNTRIES.length) * 100}%` }} transition={{ delay: 0.5 + i * 0.1, duration: 0.9, ease: EASE }} />
+                    </div>
+                    <small>{n} countries</small>
+                  </li>
+                ))}
+              </ul>
+              <p className="fp-snapshot-foot">Source: {GDP_SOURCE.publisher}, GDP per capita (current US$), {LATEST_YEAR} data</p>
+            </motion.aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="lpx-section">
+          <div className="lpx-container">
+            <Heading eyebrow="HOW IT WORKS" title="How Country-Based Pricing Works." lead="Discounts vary by country. Your tier is set by the economy your business operates in, and confirmed before it is applied." />
+            <div className="pp-cards" data-cols={3}>
+              {HOW.map((c, i) => (
+                <motion.div key={c.title} className="pp-card lpx-card" {...reveal} transition={{ delay: i * 0.06, duration: 0.5, ease: EASE }}>
+                  <span className="pp-card-icon"><Icon d={c.icon} /></span>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </motion.div>
+              ))}
+            </div>
+            <motion.div className="fp-tiers" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
+              {counts.map(({ t, n }) => (
+                <div key={t.id} className="fp-tier" data-tier={t.id}>
+                  <span className="fp-badge" data-tier={t.id}>{t.label}</span>
+                  <b>{tierRateText(t)}</b>
+                  <small>
+                    {t.id === 'review' ? 'No current Gross Domestic Product (GDP) data' : t.maxGdp == null ? `GDP per capita ≥ ${usd.format(t.minGdp ?? 0)}` : t.minGdp == null ? `GDP per capita below ${usd.format(t.maxGdp)}` : `${usd.format(t.minGdp)} – ${usd.format(t.maxGdp)}`}
+                  </small>
+                  <small>{n} countries</small>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="lpx-section">
+          <div className="lpx-container">
+            <Heading eyebrow="ELIGIBILITY" title="Eligibility And Rules." lead="Simple rules that keep pricing fair for every customer." />
+            <p className="fp-draft">Draft policy: these rules may change before the programme opens.</p>
+            <div className="fp-rules">
+              {RULES.map((r, i) => (
+                <motion.div key={r.title} className="fp-rule lpx-card" {...reveal} transition={{ delay: (i % 4) * 0.05, duration: 0.45, ease: EASE }}>
+                  <span className="fp-rule-check" aria-hidden="true"><Icon d={r.icon} /></span>
+                  <div>
+                    <h3>{r.title}</h3>
+                    <p>{r.body}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lpx-section">
+          <div className="lpx-container">
+            <Heading eyebrow="HOW TO APPLY" title="Apply In Six Simple Steps." />
+            <ol className="fp-steps">
+              {STEPS.map((s, i) => (
+                <motion.li key={s.title} className="fp-step lpx-card" {...reveal} transition={{ delay: (i % 3) * 0.06, duration: 0.45, ease: EASE }}>
+                  <span className="pp-step-n">{i + 1}</span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                  </div>
+                </motion.li>
+              ))}
+            </ol>
+            <div className="fp-apply">
+              <button type="button" className="lpx-btn lpx-btn-primary" onClick={contact}><span className="relative z-10">Request Discount Verification</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section className="lpx-section" id="discounts">
+          <div className="lpx-container">
+            <Heading
+              eyebrow="DISCOUNT PER COUNTRY"
+              title="Find Your Country's Price."
+              lead={<>Search, filter and sort all {COUNTRIES.length} countries. Listed from the lowest GDP per capita to the highest.</>}
+            />
+            <DiscountTable />
+          </div>
+        </section>
+
+        <section className="lpx-section">
+          <div className="lpx-container">
+            <motion.div className="pp-cta" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
+              <div>
+                <h2>Questions About Your Country&apos;s Price?</h2>
+                <p>Tell us where your business is based and we will confirm your tier.</p>
+              </div>
+              <div className="pp-cta-actions">
+                <Link className="lpx-btn lpx-btn-primary" to="/signup"><span className="relative z-10">Get Started For Free</span></Link>
+                <button type="button" className="lpx-btn lpx-btn-ghost" onClick={contact}>Talk To Our Team</button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </div>
+    </MotionConfig>
+  );
+}

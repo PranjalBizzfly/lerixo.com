@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, Home, RefreshCw, Search, WifiOff, Wrench, Lock, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Home, RefreshCw } from 'lucide-react';
 import type { PageDef } from '../routes/types';
-import { WebsiteTesterLogo } from '../components/brand';
+import { LerixoLogo } from '../components/brand';
 import { Button, ButtonLink } from '../components/ui/core';
+import { PageScene } from '../components/scene3d/PageScene';
 import { useDocumentTitle } from '../components/ui/page';
 
-const COPY: Record<number, { title: string; text: string; Icon: typeof Home }> = {
-  404: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved.', Icon: Search },
-  403: { title: 'Access denied', text: 'Your role does not allow access to this page. Ask a company admin for access.', Icon: Lock },
-  500: { title: 'Something went wrong', text: 'An unexpected error occurred. Try again, and contact support if it keeps happening.', Icon: AlertTriangle },
-  503: { title: 'Scheduled maintenance', text: 'Website Tester is being updated. Please check back shortly.', Icon: Wrench },
-  0: { title: 'You are offline', text: 'Check your internet connection. This page will work again once you are back online.', Icon: WifiOff },
+const COPY: Record<number, { title: string; text: string }> = {
+  404: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved.' },
+  403: { title: 'Access denied', text: 'Your role does not allow access to this page. Ask a company admin for access.' },
+  500: { title: 'Something went wrong', text: 'An unexpected error occurred. Try again, and contact support if it keeps happening.' },
+  503: { title: 'Scheduled maintenance', text: 'Lerixo is being updated. Please check back shortly.' },
+  0: { title: 'You are offline', text: 'Check your internet connection. This page will work again once you are back online.' },
 };
+
+const SCENE_PATH: Record<number, string> = { 404: '*', 403: '/403', 500: '/500', 503: '/maintenance', 0: '/offline' };
 
 export function ErrorScreen({ code, detail }: { code: number; detail?: string }) {
   const c = COPY[code] ?? COPY[500];
@@ -28,8 +31,8 @@ export function ErrorScreen({ code, detail }: { code: number; detail?: string })
   return (
     <main className="min-h-screen bg-canvas flex flex-col items-center justify-center px-6 text-center relative overflow-hidden">
       <div aria-hidden className="wt-hero-glow absolute inset-0 -z-10 opacity-60" />
-      <Link to="/" className="mb-10"><WebsiteTesterLogo /></Link>
-      <div className="w-16 h-16 rounded-3xl bg-brand-soft text-brand-ink flex items-center justify-center mb-5"><c.Icon className="w-7 h-7" /></div>
+      <Link to="/" className="mb-10"><LerixoLogo /></Link>
+      <PageScene path={SCENE_PATH[code] ?? '/500'} className="mb-4 max-w-md" />
       {code > 0 && <div className="font-mono text-sm text-brand-ink font-semibold">Error {code}</div>}
       <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mt-1">{c.title}</h1>
       <p className="text-body mt-3 max-w-md">{c.text}</p>

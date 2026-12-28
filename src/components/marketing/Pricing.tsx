@@ -26,7 +26,7 @@ const TIER_ICONS: Record<PlanName, LucideIcon> = { Free: UserRound, Pro: Zap, En
 const FEATURE_TIPS: Record<string, string> = {
   '7-day report share links': 'A public, read-only link to a report that expires after 7 days.',
   'All 20 audit modules + Live Browser': 'Live Browser is an optional module (off by default) that runs a real Chromium browser in the background to catch JavaScript errors, measure Core Web Vitals and check mobile tap targets.',
-  'REST API keys & HMAC webhooks': 'API keys let your own tools call the REST API. Webhooks carry a signature (HMAC) so your server can check that each delivery came from Website Tester.',
+  'REST API keys & HMAC webhooks': 'API keys let your own tools call the REST API. Webhooks carry a signature (HMAC) so your server can check that each delivery came from Lerixo.',
   'Multi-company RBAC & priority SLA': 'RBAC is role-based access control: you give each member a role, across more than one company. SLA is the service-level agreement that sets priority support terms.',
 };
 /** Features shown with a stronger weight (the headline differences between plans). */

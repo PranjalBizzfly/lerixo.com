@@ -13,6 +13,7 @@ import { RevealWords } from '../components/ui/reveal';
 import { EmptyState } from '../components/ui/feedback';
 import { useActiveHeading } from '../lib/useActiveHeading';
 import { cn } from '../lib/cn';
+import { PageScene } from '../components/scene3d/PageScene';
 import { balancedGrid } from '../lib/grid';
 
 const DOC_PAGES = DOC_GROUP_ORDER.flatMap((g) => PAGES.filter((p) => p.layout === 'docs' && p.group === g));
@@ -39,8 +40,13 @@ function Article({ group, title, summary, blocks }: { group: string; title: stri
     <div className="xl:grid xl:grid-cols-[1fr_200px] xl:gap-10">
       <article className="min-w-0 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Docs', to: '/docs' }, { label: group }, { label: title }]} />
-        <h1 data-reveal="up" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mt-3">{headingCase(title)}</h1>
-        <p data-reveal="up" data-delay="100" className="text-base text-body mt-3 mb-8 leading-relaxed">{summary}</p>
+        <div className="mb-8 grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_240px]">
+          <div className="min-w-0">
+            <h1 data-reveal="up" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mt-3">{headingCase(title)}</h1>
+            <p data-reveal="up" data-delay="100" className="text-base text-body mt-3 leading-relaxed">{summary}</p>
+          </div>
+          <PageScene size="doc" />
+        </div>
         <Blocks blocks={blocks} />
         <PrevNext />
       </article>
@@ -63,9 +69,11 @@ export function DocsHome() {
   const docGrid = balancedGrid(groups.length, { max: 3, gap: 'gap-5' });
   return (
     <div>
+      <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_280px]"><div className="min-w-0">
       <div data-reveal="fade" className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-ink"><BookOpen className="w-4 h-4" /> Documentation</div>
-      <RevealWords as="h1" text="Website Tester docs" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mt-2" />
+      <RevealWords as="h1" text="Lerixo docs" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mt-2" />
       <p data-reveal="up" data-delay="200" className="text-base text-body mt-3 max-w-2xl">Set up projects, understand every audit module, automate audits from CI/CD and connect the REST API.</p>
+      </div><PageScene size="doc" /></div>
       <div className={cn('mt-10', docGrid.container)} data-reveal-stagger="up">
         {groups.map(({ g, pages }, i) => (
           <section key={g} className={cn('p-5 rounded-2xl bg-surface border border-line', docGrid.item(i))}>

@@ -10,7 +10,7 @@ import { Badge } from '../ui/core';
 import { cn } from '../../lib/cn';
 
 const DemoFrame = ({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) => (
-  <div data-reveal="up" className="rounded-3xl border border-line bg-surface overflow-hidden">
+  <div data-reveal="up" data-kb-skip className="rounded-3xl border border-line bg-surface overflow-hidden">
     <div className="px-5 py-3 border-b border-line bg-subtle flex flex-wrap items-center justify-between gap-2">
       <div className="text-sm font-bold text-ink">{title}</div>
       <div className="flex items-center gap-2 text-[11px] text-muted"><span>{hint}</span><Badge>Demonstration</Badge></div>
@@ -199,7 +199,7 @@ export function SolutionModules({ slug }: { slug: string }) {
                   <ul className="mt-3 space-y-1.5">{d.benefits.map((b) => <li key={b} className="flex gap-2 text-[13px] text-body"><Check className="w-4 h-4 text-brand-ink mt-0.5 shrink-0" />{b}</li>)}</ul>
                   <Link to={`/modules/${m.slug}`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink hover:underline">How the {m.name} module works <ArrowRight className="w-3.5 h-3.5" /></Link>
                 </div>
-                <div className="rounded-xl border border-line bg-subtle p-4 space-y-2">
+                <div data-kb-skip className="rounded-xl border border-line bg-subtle p-4 space-y-2">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-muted">Example finding · illustration</div>
                   <div className="flex flex-wrap items-center gap-2"><SeverityPill severity={d.output.example.severity} /><span className="text-sm font-semibold text-ink">{d.output.example.title}</span></div>
                   <div className="text-xs text-body"><b className="text-ink">Fix: </b>{d.output.example.fix}</div>

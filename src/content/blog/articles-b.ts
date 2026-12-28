@@ -1,5 +1,5 @@
 // Blog articles 6 to 10. Local sample editorial content (see types.ts): vendor-neutral education,
-// with only modest, catalogue-accurate mentions of Website Tester.
+// with only modest, catalogue-accurate mentions of Lerixo.
 import type { BlogArticle } from './types';
 
 export const ARTICLES_B: BlogArticle[] = [
@@ -12,7 +12,7 @@ export const ARTICLES_B: BlogArticle[] = [
     category: 'Testing practices',
     tags: ['manual testing', 'test automation', 'qa', 'strategy'],
     date: '2026-09-08',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     editorsPick: true,
     sample: true,
     blocks: [
@@ -73,7 +73,7 @@ test('visitor can submit the contact form', async ({ page }) => {
 
       { type: 'h2', text: 'Combining both in practice' },
       { type: 'p', text: 'A common pattern is a layered approach: automated checks run on every change and catch regressions early, scheduled site-wide audits catch drift in content and configuration, and people spend their time on exploratory testing of whatever is new. Each layer covers gaps in the others.' },
-      { type: 'p', text: 'Website Tester sits in the automated, rule-based layer: its audit modules check things like broken calls to action, missing legal links, SEO tags and security headers across your pages, and the optional Live browser module runs pages in headless Chromium to capture JavaScript errors and Web Vitals. It does not replace your own end-to-end tests of business-specific journeys or a person looking at the site.' },
+      { type: 'p', text: 'Lerixo sits in the automated, rule-based layer: its audit modules check things like broken calls to action, missing legal links, SEO tags and security headers across your pages, and the optional Live browser module runs pages in headless Chromium to capture JavaScript errors and Web Vitals. It does not replace your own end-to-end tests of business-specific journeys or a person looking at the site.' },
       { type: 'links', items: [
         { label: 'Functional & UX module', to: '/modules/functional', text: 'Broken CTAs, missing legal links and form field types.' },
         { label: 'Live browser module', to: '/modules/browser', text: 'Optional real-browser checks for JS errors and Web Vitals.' },
@@ -90,7 +90,7 @@ test('visitor can submit the contact form', async ({ page }) => {
     category: 'SEO',
     tags: ['broken links', 'seo', 'redirects', 'http status codes'],
     date: '2026-09-22',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: 'Every site collects broken links over time. Pages get renamed, products are discontinued, external sites disappear and someone mistypes a URL in a footer. Each one is a small dead end for a visitor and a wasted request for search engine crawlers. The good news is that broken links are one of the easiest website problems to detect and fix systematically.' },
@@ -145,7 +145,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' https://example.com/old-page` },
         'Schedule regular checks so that external links that die between releases are caught.',
         'Keep a simple redirect map in version control so redirects are reviewed like code.',
       ] },
-      { type: 'p', text: 'Website Tester\'s free Link Checker tool HEAD-checks up to 60 links from a page per run and sorts them into OK, redirect, slow and broken, which is useful for spot checks of key pages. For larger sites you will want a full crawl or log analysis alongside it.' },
+      { type: 'p', text: 'Lerixo\'s free Link Checker tool HEAD-checks up to 60 links from a page per run and sorts them into OK, redirect, slow and broken, which is useful for spot checks of key pages. For larger sites you will want a full crawl or log analysis alongside it.' },
       { type: 'links', items: [
         { label: 'Link Checker', to: '/tools/link-checker', text: 'HEAD-check up to 60 links on a page.' },
       ] },
@@ -161,7 +161,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' https://example.com/old-page` },
     category: 'Accessibility',
     tags: ['accessibility', 'wcag', 'a11y', 'screen readers', 'testing'],
     date: '2026-10-06',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     editorsPick: true,
     sample: true,
     blocks: [
@@ -215,7 +215,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' https://example.com/old-page` },
         'Test new templates with a screen reader before they go live.',
         'Schedule a periodic full review against WCAG 2.2 AA, especially after redesigns.',
       ] },
-      { type: 'p', text: 'Website Tester\'s Accessibility module covers WCAG basics across your audited pages: image alternative text, form field labels, document language and heading structure. It is not a full conformance audit and it does not check colour contrast, so pair it with a contrast checker and the manual testing described above.' },
+      { type: 'p', text: 'Lerixo\'s Accessibility module covers WCAG basics across your audited pages: image alternative text, form field labels, document language and heading structure. It is not a full conformance audit and it does not check colour contrast, so pair it with a contrast checker and the manual testing described above.' },
       { type: 'links', items: [
         { label: 'Accessibility module', to: '/modules/accessibility', text: 'Alt text, labels, document language and heading structure.' },
       ] },
@@ -231,7 +231,7 @@ curl -s -o /dev/null -w '%{http_code}\\n' https://example.com/old-page` },
     category: 'Testing practices',
     tags: ['visual regression', 'screenshots', 'ui testing', 'automation'],
     date: '2026-10-20',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: 'Functional tests confirm that a button works. They do not notice that a CSS change made it white text on a white background. Visual regression testing fills that gap by comparing how pages look now with how they looked when someone last approved them.' },
@@ -276,8 +276,8 @@ test('pricing page looks right', async ({ page }) => {
       { type: 'p', text: 'A pixel diff tells you that something changed, not whether it is good. If the baseline already had a layout bug, the test will happily protect it. Visual testing also says nothing about accessibility, performance or whether the page reads well. It works best as one layer alongside functional tests, accessibility checks and human review.' },
       { type: 'p', text: 'Baselines also need care. Store them in version control next to the tests so changes to them are reviewed like any other change, and update them deliberately as part of the pull request that changes the design. A baseline that is regenerated automatically whenever a test fails no longer protects anything.' },
 
-      { type: 'h2', text: 'Where Website Tester fits' },
-      { type: 'p', text: 'To be clear: Website Tester does not do screenshot or pixel-based visual regression diffing. Its Visual & design module and AI Visual Review inspect the rendered page instead, for example flagging clickable elements that are not real buttons or links, favicon sizes, sticky header behaviour, dark-mode support, icon legibility over photos and visual hierarchy (AI findings are labelled as AI-generated). You can compare two audits to see which findings are new, which complements a dedicated pixel-diff tool rather than replacing it.' },
+      { type: 'h2', text: 'Where Lerixo fits' },
+      { type: 'p', text: 'To be clear: Lerixo does not do screenshot or pixel-based visual regression diffing. Its Visual & design module and AI Visual Review inspect the rendered page instead, for example flagging clickable elements that are not real buttons or links, favicon sizes, sticky header behaviour, dark-mode support, icon legibility over photos and visual hierarchy (AI findings are labelled as AI-generated). You can compare two audits to see which findings are new, which complements a dedicated pixel-diff tool rather than replacing it.' },
       { type: 'links', items: [
         { label: 'Visual & design module', to: '/modules/visual', text: 'Rule-based checks on the rendered page.' },
         { label: 'AI Visual Review', to: '/modules/visualReview', text: 'AI inspection of legibility, density and hierarchy.' },
@@ -294,7 +294,7 @@ test('pricing page looks right', async ({ page }) => {
     category: 'Guides',
     tags: ['best practices', 'ci', 'testing strategy', 'developers'],
     date: '2026-11-10',
-    author: 'Website Tester Editorial Team',
+    author: 'Lerixo Editorial Team',
     sample: true,
     blocks: [
       { type: 'p', text: 'Good website testing is less about any single tool and more about habits. The practices below apply whether you run a marketing site, a web shop or a complex web application, and whether your team is two people or twenty.' },
@@ -353,7 +353,7 @@ jobs:
       { type: 'h2', text: 'Monitor production and own the findings' },
       { type: 'p', text: 'Websites change even when you do not deploy: content editors publish pages, certificates expire, third-party scripts update and external links die. Scheduled audits and uptime monitoring catch this drift. Just as important is deciding who acts on findings. Sort findings by severity, fix critical issues immediately, schedule the rest, and resist the temptation to let low-priority warnings pile up until nobody reads them.' },
       { type: 'p', text: 'When a bug does reach production, add a test that would have caught it before you fix it. Over time this turns real incidents into a regression suite that reflects the way your site actually breaks, rather than the way you imagined it might.' },
-      { type: 'p', text: 'Website Tester is built for this scheduled, site-wide layer: its audit modules check performance, SEO, accessibility basics, security headers and more, with findings graded by severity, and the Enterprise plan lists REST API keys and HMAC-signed webhooks so results can feed into your own tooling.' },
+      { type: 'p', text: 'Lerixo is built for this scheduled, site-wide layer: its audit modules check performance, SEO, accessibility basics, security headers and more, with findings graded by severity, and the Enterprise plan lists REST API keys and HMAC-signed webhooks so results can feed into your own tooling.' },
       { type: 'links', items: [
         { label: 'Documentation', to: '/docs', text: 'How audits, modules and severities work.' },
         { label: 'API', to: '/api', text: 'Trigger audits and fetch results from your pipeline.' },

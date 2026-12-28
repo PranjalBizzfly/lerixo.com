@@ -1,11 +1,10 @@
 // Marketing page copy. Facts here must match src/content/catalog.ts.
-// Anything not yet confirmed (legal text, company history, figures) is marked with a 'pending' callout.
+// Never invent legal text, company history or figures: state what is known and how to ask.
 import type { MarketingPage } from './types';
 import { ARCH_MARKETING } from './arch';
 
 const START_FREE = { label: 'Start free', to: '/signup' };
 
-const PENDING_LEGAL = 'Pending legal review. This page will be published with the final policy text. The outline below describes what it will cover.';
 
 export const MARKETING: Record<string, MarketingPage> = {
   // ---------------------------------------------------------------------------
@@ -67,7 +66,7 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/about': {
     eyebrow: 'About',
     title: 'Catch website issues before users do',
-    subtitle: 'Website Tester audits, monitors and reports on the websites you run, so problems are found by you rather than your visitors.',
+    subtitle: 'Lerixo audits, monitors and reports on the websites you run, so problems are found by you rather than your visitors.',
     primaryCta: START_FREE,
     secondaryCta: { label: 'Contact us', to: '/contact' },
     blocks: [
@@ -79,8 +78,15 @@ export const MARKETING: Record<string, MarketingPage> = {
         { icon: 'lock', title: 'Privacy-minded', text: 'One first-party session cookie, no third-party tracking, and workspace data isolated per company account.' },
       ] },
       { type: 'h2', text: 'Our story' },
-      { type: 'callout', tone: 'pending', text: 'Company background and team information will be published here.' },
-      { type: 'cta', title: 'Questions about Website Tester?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'See features', to: '/features' } },
+      { type: 'p', text: 'Websites change all the time, and visitors are often the first to notice when something breaks. Lerixo exists so that you notice first. It brings audits, monitoring and reports into one workspace, with 20 audit modules and 8 inspection tools.' },
+      { type: 'p', text: 'Lerixo is part of Ullaa. It is built for people who look after websites: developers, marketers, QA and SEO teams, and agencies that report to clients.' },
+      { type: 'h2', text: 'Get in touch' },
+      { type: 'links', items: [
+        { label: 'General questions', to: '/contact', text: 'Plans, Enterprise, security reviews or the product.' },
+        { label: 'Press', to: '/press', text: 'For media enquiries, choose the "Press" category in the contact form.' },
+        { label: 'Support', to: '/support', text: 'Help with your workspace, audits and reports.' },
+      ] },
+      { type: 'cta', title: 'Questions about Lerixo?', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'See features', to: '/features' } },
     ],
   },
 
@@ -102,7 +108,7 @@ export const MARKETING: Record<string, MarketingPage> = {
       { type: 'h2', text: 'Your own API keys for AI' },
       { type: 'p', text: 'AI features are optional. When you enable them, you bring your own key for your chosen provider, so you control which provider processes that content.' },
       { type: 'h2', text: 'Further documentation' },
-      { type: 'callout', tone: 'pending', text: 'Detailed security documentation (infrastructure, encryption and compliance details) will be published on this page.' },
+      { type: 'p', text: 'Working on a security review? Send your questions about hosting, encryption or internal controls through the contact form. These pages summarise each topic.' },
       { type: 'links', items: [
         { label: 'Privacy policy', to: '/legal/privacy' },
         { label: 'Subprocessors', to: '/legal/subprocessors' },
@@ -130,7 +136,7 @@ export const MARKETING: Record<string, MarketingPage> = {
       ] },
       { type: 'h2', text: 'Built into your release process' },
       { type: 'p', text: 'Trigger audits from CI/CD on every deploy, query projects and issues over REST, and receive a signed webhook when a regression appears.' },
-      { type: 'callout', tone: 'pending', title: 'SLA terms', text: 'Enterprise SLA figures will be published on the SLA page.' },
+      { type: 'callout', tone: 'info', title: 'Priority SLA', text: 'Enterprise includes a priority SLA. Ask sales for the terms before you subscribe.' },
       { type: 'links', items: [
         { label: 'API overview', to: '/api' },
         { label: 'Team collaboration', to: '/team-collaboration' },
@@ -202,19 +208,19 @@ export const MARKETING: Record<string, MarketingPage> = {
 
   '/community': {
     eyebrow: 'Community',
-    title: 'Learn alongside other Website Tester users',
-    subtitle: 'A place to share audit workflows, ask questions and suggest new checks.',
+    title: 'Learn more and share ideas',
+    subtitle: 'Guides to help you get more from Lerixo, and ways to ask questions or suggest checks.',
     primaryCta: START_FREE,
     secondaryCta: { label: 'Contact us', to: '/contact' },
     blocks: [
-      { type: 'h2', text: 'What the community will cover' },
+      { type: 'h2', text: 'What you can share with us' },
       { type: 'list', items: [
         'Audit workflows for agencies, in-house teams and developers',
         'Questions about modules, severity levels and findings',
         'Requests for new checks and platform support',
         'Tips for automating audits in CI/CD',
       ] },
-      { type: 'callout', tone: 'pending', text: 'Community channels will be announced here. In the meantime, use the contact form for questions and feedback.' },
+      { type: 'p', text: 'Use the contact form for questions and ideas, or the feedback page to suggest a new check.' },
       { type: 'links', items: [
         { label: 'Documentation', to: '/docs' },
         { label: 'FAQ', to: '/faq' },
@@ -232,14 +238,14 @@ export const MARKETING: Record<string, MarketingPage> = {
     blocks: [
       { type: 'h2', text: 'Product' },
       { type: 'faq', items: [
-        { q: 'What does Website Tester check?', a: '20 audit modules cover performance, SEO, accessibility, grammar, content, functional UX, visual design, tracking, custom search, technical hygiene, security, brand consistency, live browser, DNS and email-auth, GTmetrix, PageSpeed Insights, WordPress, Next.js, hosted site builders and AI Visual Review.' },
+        { q: 'What does Lerixo check?', a: '20 audit modules cover performance, SEO, accessibility, grammar, content, functional UX, visual design, tracking, custom search, technical hygiene, security, brand consistency, live browser, DNS and email-auth, GTmetrix, PageSpeed Insights, WordPress, Next.js, hosted site builders and AI Visual Review.' },
         { q: 'How fast is an audit?', a: '19 of the 20 modules run on a fast static HTML and network parser, so audits finish in seconds. The optional Live Browser module runs real headless Chromium and takes longer.' },
         { q: 'Why did a module not run on my site?', a: 'The WordPress, Next.js and hosted site builder modules only fire when that platform is detected. GTmetrix requires a GTmetrix API key, and Live Browser is off by default.' },
         { q: 'How are findings prioritised?', a: 'Each finding gets one of five severities (Critical, Major, Warning, Notice or Suggestion), and each project gets a health score from 0 to 100.' },
       ] },
       { type: 'h2', text: 'AI' },
       { type: 'faq', items: [
-        { q: 'Do I need AI to use Website Tester?', a: 'No. Every check gives consistent, rule-based results. AI summaries and code patches are optional.' },
+        { q: 'Do I need AI to use Lerixo?', a: 'No. Every check gives consistent, rule-based results. AI summaries and code patches are optional.' },
         { q: 'Which AI providers are supported?', a: 'Bring your own key for OpenAI, Anthropic, Google Gemini, xAI Grok, Mistral, DeepSeek, Groq or OpenRouter.' },
         { q: 'How do I know which findings are AI-generated?', a: 'AI Visual Review findings are labelled as AI-generated.' },
       ] },
@@ -402,7 +408,7 @@ export const MARKETING: Record<string, MarketingPage> = {
 
   '/partners': {
     eyebrow: 'Partners',
-    title: 'Partner with Website Tester',
+    title: 'Partner with Lerixo',
     subtitle: 'For agencies, consultants and platforms that audit and maintain websites for clients.',
     primaryCta: { label: 'Apply below', to: '/partners' },
     secondaryCta: { label: 'For agencies', to: '/solutions/agencies' },
@@ -418,7 +424,7 @@ export const MARKETING: Record<string, MarketingPage> = {
         ['Service partner', 'Agencies and consultants who audit, fix and report on client sites', 'Apply with the form on this page'],
         ['Technology partner', 'Platforms that want to connect through the REST API and webhooks', 'Read the API overview, then apply'],
         ['Referral (affiliate)', 'Creators and educators who recommend tools to their audience', 'Apply with the form on this page'],
-        ['Reseller', 'Hosting providers and agencies that want to resell Website Tester', 'Apply with the form on this page'],
+        ['Reseller', 'Hosting providers and agencies that want to resell Lerixo', 'Apply with the form on this page'],
       ] },
       { type: 'links', items: [
         { label: 'API overview', to: '/docs/api/overview', text: 'Scoped company API keys and the audits endpoint.' },
@@ -437,7 +443,7 @@ export const MARKETING: Record<string, MarketingPage> = {
         { title: 'Review', text: 'We read every application and reply by email.' },
         { title: 'Get started', text: 'Set up your workspace and start auditing client sites.' },
       ] },
-      { type: 'callout', tone: 'pending', title: 'Programme terms', text: 'Partner tiers, benefits, a partner directory and a partner portal have not been published. They will appear on this page once confirmed.' },
+      { type: 'callout', tone: 'info', title: 'What to ask about', text: 'Terms and benefits depend on how you want to work with us. Put your questions in the form and we will answer by email.' },
       { type: 'h2', text: 'Get in touch' },
       { type: 'p', text: 'Tell us about your business, the sites you manage and how you would like to work with us. We will review your submission and follow up by email.' },
     ],
@@ -446,13 +452,13 @@ export const MARKETING: Record<string, MarketingPage> = {
   // Careers and Press keep their CMS feed (open roles / press items); this copy frames it.
   '/careers': {
     eyebrow: 'Careers',
-    title: 'Careers at Website Tester',
+    title: 'Careers at Lerixo',
     subtitle: 'Help teams catch website issues before their users do.',
     primaryCta: { label: 'See open roles', to: '#feed' },
     secondaryCta: { label: 'About us', to: '/about' },
     blocks: [
       { type: 'h2', text: 'What we build' },
-      { type: 'p', text: 'Website Tester is a website auditing workspace: 20 audit modules, 8 standalone tools, domain monitoring, severity alerts, shareable reports and a REST API. It is part of Ullaa.' },
+      { type: 'p', text: 'Lerixo is a website auditing workspace: 20 audit modules, 8 standalone tools, domain monitoring, severity alerts, shareable reports and a REST API. It is part of Ullaa.' },
       { type: 'features', items: [
         { icon: 'search', title: 'Auditing', text: 'Rule-based checks across performance, SEO, accessibility, content, security, DNS and more.' },
         { icon: 'gauge', title: 'Monitoring', text: 'Uptime, SSL and DNS monitoring with incident history.' },
@@ -462,7 +468,7 @@ export const MARKETING: Record<string, MarketingPage> = {
       { type: 'h2', text: 'How we work' },
       { type: 'list', items: [
         'Deterministic first: every check should give the same result on the same page.',
-        'Honest product: pending work is labelled as pending, and AI output is labelled as AI.',
+        'Honest product: we describe what works today, and AI output is labelled as AI.',
         'Privacy-minded: one first-party session cookie and no third-party tracking on our own site.',
       ] },
       { type: 'h2', text: 'How to apply' },
@@ -471,7 +477,7 @@ export const MARKETING: Record<string, MarketingPage> = {
         { title: 'Send your application', text: 'Use the contact form, choose "Other", and start the subject with "Job application" followed by the role.' },
         { title: 'Hear back by email', text: 'We reply to every application from the email address you give us.' },
       ] },
-      { type: 'callout', tone: 'pending', title: 'Benefits and locations', text: 'Benefits, working arrangements and hiring locations will be published here with each role.' },
+      { type: 'callout', tone: 'info', title: 'Benefits and working arrangements', text: 'Ask about benefits, working arrangements and location in your application, and we will answer by email.' },
       { type: 'cta', title: 'No role that fits?', text: 'You can still introduce yourself through the contact form.', primary: { label: 'Contact us', to: '/contact' }, secondary: { label: 'About us', to: '/about' } },
     ],
   },
@@ -483,8 +489,8 @@ export const MARKETING: Record<string, MarketingPage> = {
     primaryCta: { label: 'Media enquiry', to: '/contact' },
     secondaryCta: { label: 'Product changelog', to: '/changelog' },
     blocks: [
-      { type: 'h2', text: 'About Website Tester' },
-      { type: 'p', text: 'Website Tester audits, monitors and reports on the websites a team runs, so problems are found by the team rather than its visitors. It combines 20 audit modules, 8 standalone tools, severity-ranked findings, domain monitoring and shareable reports in one workspace. Website Tester is part of Ullaa.' },
+      { type: 'h2', text: 'About Lerixo' },
+      { type: 'p', text: 'Lerixo audits, monitors and reports on the websites a team runs, so problems are found by the team rather than its visitors. It combines 20 audit modules, 8 standalone tools, severity-ranked findings, domain monitoring and shareable reports in one workspace. Lerixo is part of Ullaa.' },
       { type: 'h2', text: 'Key facts' },
       { type: 'table', head: ['', ''], rows: [
         ['Product', 'Website auditing, monitoring and reporting'],
@@ -496,26 +502,33 @@ export const MARKETING: Record<string, MarketingPage> = {
       ] },
       { type: 'h2', text: 'Product news' },
       { type: 'links', items: [
-        { label: 'Changelog', to: '/changelog', text: 'Every release, newest first.' },
-        { label: 'Roadmap', to: '/roadmap', text: 'What is being worked on next.' },
+        { label: 'Changelog', to: '/changelog', text: 'Product updates, newest first.' },
+        { label: 'Roadmap', to: '/roadmap', text: 'What you can use today, and how to suggest what comes next.' },
         { label: 'Blog', to: '/blog', text: 'Articles on website quality.' },
       ] },
       { type: 'h2', text: 'Media kit' },
-      { type: 'callout', tone: 'pending', text: 'Logos, product screenshots and approved brand assets will be available to download here. Until then, request them through a media enquiry.' },
+      { type: 'p', text: 'You can ask for the Lerixo logo, product screenshots or a quote. Tell us which format you need, where it will appear and your deadline.' },
+      { type: 'h2', text: 'Facts you can use' },
+      { type: 'list', items: [
+        'Lerixo audits, monitors and reports on websites',
+        '20 audit modules and 8 standalone inspection tools in one workspace',
+        'Findings use five severity levels, and each project has a health score from 0 to 100',
+        'Lerixo is part of Ullaa',
+      ] },
       { type: 'h2', text: 'Media enquiries' },
       { type: 'p', text: 'Journalists and publishers can reach us through the contact form: choose the "Press" category. We reply by email.' },
-      { type: 'cta', title: 'Writing about Website Tester?', primary: { label: 'Media enquiry', to: '/contact' }, secondary: { label: 'See features', to: '/features' } },
+      { type: 'cta', title: 'Writing about Lerixo?', primary: { label: 'Media enquiry', to: '/contact' }, secondary: { label: 'See features', to: '/features' } },
     ],
   },
 
   '/demo': {
     eyebrow: 'Demo',
-    title: 'See Website Tester on your own site',
+    title: 'See Lerixo on your own site',
     subtitle: 'A guided walkthrough of audits, severity triage, monitoring and reporting.',
     primaryCta: { label: 'Request a demo', to: '/demo' },
     secondaryCta: { label: 'Start free instead', to: '/signup' },
     blocks: [
-      { type: 'h2', text: 'What we will cover' },
+      { type: 'h2', text: 'What we can show you' },
       { type: 'list', items: [
         'Running an audit across the 20 modules',
         'Triage by severity and the health score (0 to 100)',
@@ -831,25 +844,26 @@ export const MARKETING: Record<string, MarketingPage> = {
   },
 
   // ---------------------------------------------------------------------------
-  // Legal: outlines only; final text pending legal review.
+  // Legal: plain-language summaries of known facts, not agreements. Replace with the final texts when approved.
   // ---------------------------------------------------------------------------
   '/legal/privacy': {
     eyebrow: 'Legal',
-    title: 'Privacy policy',
-    subtitle: 'How Website Tester collects, uses and protects personal data.',
+    title: 'Privacy summary',
+    subtitle: 'How Lerixo collects, uses and protects personal data.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What this policy will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language summary, not a legal agreement. If you need formal wording for a contract or review, contact us.' },
+      { type: 'h2', text: 'How Lerixo handles data' },
       { type: 'list', items: [
-        'Data we collect: account details, workspace content and audit results',
-        'How we use data to run audits, monitoring, alerts and reports',
-        'Cookies: first-party only, one session cookie, no third-party tracking',
-        'Retention: uptime pings deleted after 90 days; audit history kept for the lifetime of the project',
-        'Optional AI features and data sent to the AI provider you configure',
-        'Payment processing',
-        'Your rights and how to exercise them',
-        'How to contact us about privacy',
+        'Data we work with: account details, workspace content and audit results',
+        'What it is used for: running audits, monitoring, alerts and reports',
+        'Cookies: one first-party session cookie and no third-party tracking',
+        'Retention: uptime pings are deleted after 90 days, and audit history is kept for the lifetime of the project',
+        'AI features: optional, and content goes only to the AI provider you configure',
+        'Payments: processed by Stripe and Razorpay',
+        'Your data: export it under Settings, then Data export',
       ] },
+      { type: 'h2', text: 'Privacy questions and requests' },
+      { type: 'p', text: 'Send your request through the contact form and describe what you need. We reply by email.' },
       { type: 'links', items: [
         { label: 'Cookie policy', to: '/legal/cookies' },
         { label: 'Subprocessors', to: '/legal/subprocessors' },
@@ -861,20 +875,18 @@ export const MARKETING: Record<string, MarketingPage> = {
 
   '/legal/terms': {
     eyebrow: 'Legal',
-    title: 'Terms of service',
-    subtitle: 'The agreement that governs your use of Website Tester.',
+    title: 'Terms of service summary',
+    subtitle: 'The main points about accounts, plans and using Lerixo.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What these terms will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language summary, not a legal agreement. If you need formal wording for a contract or review, contact us.' },
+      { type: 'h2', text: 'How the service works' },
       { type: 'list', items: [
-        'Accounts, workspaces and company access',
-        'Plans, billing, renewals and cancellation',
-        'Acceptable use of audits and tools',
-        'Your content and audit data',
-        'Third-party services, including AI providers you connect',
-        'Availability and support',
-        'Liability, warranties and termination',
-        'Changes to these terms',
+        'Accounts: your team shares a company workspace, and each member has a role',
+        'Plans: Free, Pro and Enterprise, billed monthly for the paid plans',
+        'Payments: processed by Stripe and Razorpay',
+        'Cancellation: you can cancel at any time',
+        'Audits: only test websites you own or have permission to test',
+        'AI: optional, using the provider key you supply',
       ] },
       { type: 'links', items: [
         { label: 'Acceptable use policy', to: '/legal/acceptable-use' },
@@ -887,16 +899,16 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/cookies': {
     eyebrow: 'Legal',
     title: 'Cookie policy',
-    subtitle: 'The cookies Website Tester sets and why.',
+    subtitle: 'The cookies Lerixo sets and why.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What this policy will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language summary, not a legal agreement. If you need formal wording for a contract or review, contact us.' },
+      { type: 'h2', text: 'The cookie we use' },
       { type: 'list', items: [
-        'The single first-party session cookie used to keep you signed in',
-        'Our approach of zero third-party tracking',
-        'How to manage or clear cookies in your browser',
-        'How we will notify you of changes',
+        'One first-party session cookie keeps you signed in',
+        'There are no third-party tracking cookies',
       ] },
+      { type: 'h2', text: 'How to clear it' },
+      { type: 'p', text: 'You can delete cookies in your browser’s privacy settings. If you clear the session cookie, you will need to sign in again.' },
       { type: 'links', items: [{ label: 'Privacy policy', to: '/legal/privacy' }] },
       { type: 'cta', title: 'Questions about cookies?', primary: { label: 'Contact us', to: '/contact' } },
     ],
@@ -905,19 +917,17 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/dpa': {
     eyebrow: 'Legal',
     title: 'Data processing agreement',
-    subtitle: 'Terms for processing personal data on behalf of customers.',
+    subtitle: 'What to know, and how to ask for an agreement.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What the DPA will cover' },
+      { type: 'p', text: 'This page is a summary, not a signed agreement. If your company needs a data processing agreement, contact us before you start using Lerixo for that data.' },
+      { type: 'h2', text: 'Facts for your assessment' },
       { type: 'list', items: [
-        'Roles of the parties and scope of processing',
-        'Categories of data and data subjects',
-        'Security measures, including per-company workspace isolation',
-        'Use of subprocessors',
-        'International data transfers',
-        'Assistance with data subject requests',
-        'Breach notification',
-        'Deletion and return of data',
+        'Data processed: account details, workspace content and audit results',
+        'Separation: workspace data is isolated per company account',
+        'Retention: uptime pings for 90 days, audit history for the lifetime of the project',
+        'Payments: Stripe and Razorpay',
+        'AI features: optional, using the provider you configure',
+        'Export: Settings, then Data export',
       ] },
       { type: 'links', items: [
         { label: 'Subprocessors', to: '/legal/subprocessors' },
@@ -930,16 +940,15 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/sla': {
     eyebrow: 'Legal',
     title: 'Service level agreement',
-    subtitle: 'Service commitments for Enterprise accounts.',
+    subtitle: 'What the Enterprise plan includes, and what to ask before you subscribe.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Pending legal review. SLA terms and figures will be published here with the final text.' },
-      { type: 'h2', text: 'What the SLA will cover' },
+      { type: 'p', text: 'The Enterprise plan includes a priority SLA. No uptime figure is stated on this website, so ask sales for the terms in writing before you subscribe.' },
+      { type: 'h2', text: 'Questions to ask sales' },
       { type: 'list', items: [
-        'Which plans the SLA applies to (priority SLA is part of Enterprise)',
-        'Service availability commitment and how it is measured',
-        'Support priority and how to raise a request',
-        'Exclusions such as scheduled maintenance',
-        'Service credits and how to claim them',
+        'What availability is committed to, and how is it measured?',
+        'How quickly are support requests answered?',
+        'What is excluded, such as scheduled maintenance?',
+        'Are there service credits, and how do you claim them?',
       ] },
       { type: 'links', items: [{ label: 'Enterprise', to: '/enterprise' }] },
       { type: 'cta', title: 'Questions about Enterprise terms?', primary: { label: 'Contact sales', to: '/contact' } },
@@ -949,16 +958,15 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/acceptable-use': {
     eyebrow: 'Legal',
     title: 'Acceptable use policy',
-    subtitle: 'What you may and may not use Website Tester for.',
+    subtitle: 'What you may and may not use Lerixo for.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What this policy will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language summary, not a legal agreement. If you need formal wording for a contract or review, contact us.' },
+      { type: 'h2', text: 'Use Lerixo responsibly' },
       { type: 'list', items: [
-        'Auditing only websites you own or are authorised to test',
-        'Prohibited activity, including abuse of audits or tools against third parties',
-        'Fair use of audit volumes and API access',
-        'Security research and responsible disclosure',
-        'Enforcement and account suspension',
+        'Audit only websites you own or are authorised to test',
+        'Do not use audits or tools to disrupt someone else’s website',
+        'Stay within the audit quota of your plan',
+        'Report security problems in Lerixo through responsible disclosure',
       ] },
       { type: 'links', items: [
         { label: 'Terms of service', to: '/legal/terms' },
@@ -973,12 +981,12 @@ export const MARKETING: Record<string, MarketingPage> = {
     title: 'Subprocessors',
     subtitle: 'Third parties that process customer data on our behalf.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Subprocessor list will be published here.' },
-      { type: 'h2', text: 'What this page will list' },
+      { type: 'p', text: 'This page describes the third parties named on our website. For a complete list for your records, contact us.' },
+      { type: 'h2', text: 'Third parties we name' },
       { type: 'list', items: [
-        'Each subprocessor’s name and purpose',
-        'Location of processing',
-        'How we notify customers of changes',
+        'Stripe and Razorpay process payments',
+        'The AI provider you configure processes content for optional AI features',
+        'GTmetrix and Google PageSpeed Insights are used by the modules of the same name',
       ] },
       { type: 'p', text: 'Optional AI features send content only to the AI provider whose API key you configure. Payments are processed by Stripe and Razorpay.' },
       { type: 'links', items: [
@@ -992,18 +1000,19 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/gdpr': {
     eyebrow: 'Legal',
     title: 'GDPR',
-    subtitle: 'How Website Tester approaches the EU General Data Protection Regulation.',
+    subtitle: 'How Lerixo approaches the EU General Data Protection Regulation.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: PENDING_LEGAL },
-      { type: 'h2', text: 'What this page will cover' },
+      { type: 'callout', tone: 'info', title: 'About this page', text: 'This is a plain-language summary, not a legal agreement. If you need formal wording for a contract or review, contact us.' },
+      { type: 'h2', text: 'Facts for your GDPR assessment' },
       { type: 'list', items: [
-        'Our role as controller and processor',
-        'Lawful bases for processing',
-        'Data subject rights and how to exercise them',
-        'Data retention and deletion',
-        'International transfers',
-        'Data processing agreement and subprocessors',
+        'Workspace data is isolated per company account',
+        'One first-party session cookie and no third-party tracking',
+        'Uptime pings are deleted after 90 days',
+        'Audit history is kept for the lifetime of the project',
+        'You can export workspace data under Settings, then Data export',
       ] },
+      { type: 'h2', text: 'Make a data request' },
+      { type: 'p', text: 'Use the contact form to ask about access, correction or deletion of your personal data. Tell us which account it is about.' },
       { type: 'links', items: [
         { label: 'Privacy policy', to: '/legal/privacy' },
         { label: 'Data processing agreement', to: '/legal/dpa' },
@@ -1016,16 +1025,15 @@ export const MARKETING: Record<string, MarketingPage> = {
   '/legal/responsible-disclosure': {
     eyebrow: 'Legal',
     title: 'Responsible disclosure',
-    subtitle: 'How to report a security vulnerability in Website Tester.',
+    subtitle: 'How to report a security vulnerability in Lerixo.',
     blocks: [
-      { type: 'callout', tone: 'pending', text: 'Pending review. The final disclosure policy, scope and reporting channel will be published here.' },
-      { type: 'h2', text: 'What this policy will cover' },
-      { type: 'list', items: [
-        'In-scope and out-of-scope systems',
-        'How to submit a report and what to include',
-        'Testing rules: no data access beyond what is needed, no service disruption',
-        'How we acknowledge and follow up on reports',
-        'Safe harbour for good-faith research',
+      { type: 'p', text: 'Found a security problem in Lerixo? Please tell us before you share it with anyone else.' },
+      { type: 'h2', text: 'How to report it' },
+      { type: 'steps', items: [
+        { title: 'Write to us', text: 'Use the contact form and mark your message as a security report.' },
+        { title: 'Describe the problem', text: 'Include the page or endpoint, the steps to reproduce it and what an attacker could do.' },
+        { title: 'Test with care', text: 'Do not access data beyond what you need to show the problem, and do not disrupt the service.' },
+        { title: 'Work with us', text: 'We reply by email and may ask for more detail.' },
       ] },
       { type: 'links', items: [
         { label: 'Security', to: '/security' },

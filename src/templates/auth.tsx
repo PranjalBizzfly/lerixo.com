@@ -251,7 +251,7 @@ function AcceptInvite() {
   const token = sp.get('token') ?? '';
   const m = useApiMutation('auth.acceptInvite');
   return (
-    <Card eyebrow="TEAM INVITATION" title="Accept Invitation" subtitle="You were invited to join a company workspace on Website Tester.">
+    <Card eyebrow="TEAM INVITATION" title="Accept Invitation" subtitle="You were invited to join a company workspace on Lerixo.">
       {!token && <div className="auth-notice" role="alert">This page needs the invitation link from your email.</div>}
       <button type="button" className="auth-primary" disabled={!token || m.status === 'pending'} onClick={async () => { const r = await m.run({ token }); if (r.ok) navigate('/app'); }}>{m.status === 'pending' ? <span className="auth-spinner" /> : <>Accept and continue <ArrowRight size={17} /></>}</button>
       <Notice status={m.status} error={m.error} />

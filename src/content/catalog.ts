@@ -116,7 +116,7 @@ export const SEVERITY_META: Record<Severity, { label: string; desc: string; colo
   critical: { label: 'Critical', desc: 'Breaks user flow, availability or SEO ranking. Fix today.', color: 'text-rose-700 dark:text-rose-300', bg: 'bg-rose-50 dark:bg-rose-500/15', border: 'border-rose-200 dark:border-rose-400/30', dot: 'bg-rose-600' },
   major: { label: 'Major', desc: 'Significant impact. Fix this sprint.', color: 'text-orange-700 dark:text-orange-300', bg: 'bg-orange-50 dark:bg-orange-500/15', border: 'border-orange-200 dark:border-orange-400/30', dot: 'bg-orange-600' },
   warning: { label: 'Warning', desc: 'Should fix soon. Not blocking.', color: 'text-amber-800 dark:text-amber-300', bg: 'bg-amber-50 dark:bg-amber-500/15', border: 'border-amber-200 dark:border-amber-400/30', dot: 'bg-amber-500' },
-  notice: { label: 'Notice', desc: 'Best-practice nudge.', color: 'text-sky-700 dark:text-sky-300', bg: 'bg-sky-50 dark:bg-sky-500/15', border: 'border-sky-200 dark:border-sky-400/30', dot: 'bg-sky-600' },
+  notice: { label: 'Notice', desc: 'Best-practice nudge.', color: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-100 dark:bg-slate-400/15', border: 'border-slate-300 dark:border-slate-400/30', dot: 'bg-slate-500' },
   suggestion: { label: 'Suggestion', desc: 'Optional polish.', color: 'text-emerald-800 dark:text-emerald-300', bg: 'bg-emerald-50 dark:bg-emerald-500/15', border: 'border-emerald-200 dark:border-emerald-400/30', dot: 'bg-emerald-600' },
 };
 

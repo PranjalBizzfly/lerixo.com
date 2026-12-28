@@ -1,0 +1,76 @@
+/* Deals & Offers. Colours come from the site tokens; the few extra tones are defined per theme here. */
+:root,html[data-theme=dark]{--dl-stage-a:#10211c;--dl-stage-b:#0e171a;--dl-paper:#1b262a;--dl-paper-2:#20332b;--dl-edge:rgb(255 255 255/.14);--dl-box:#065f46;--dl-box-2:#115e56;--dl-ribbon:#6ee7b7;--dl-sheen:rgb(110 231 183/.14);--dl-shadow:0 22px 44px -24px rgb(0 0 0/.8)}
+html[data-theme=light]{--dl-stage-a:#e3f7ee;--dl-stage-b:#f3fbf8;--dl-paper:#fff;--dl-paper-2:#f0faf6;--dl-edge:#bfe3d5;--dl-box:#5cc9ad;--dl-box-2:#45b598;--dl-ribbon:#fff;--dl-sheen:rgb(16 185 129/.13);--dl-shadow:0 20px 38px -24px rgb(6 95 70/.38)}
+
+/* ---------- pointer tilt + light ---------- */
+.dl-persp{perspective:1100px}
+.dl-tilt{position:relative;height:100%}
+.dl-sheen{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.dl-sheen>span{position:absolute;left:-190px;top:-190px;width:380px;height:380px;background:radial-gradient(closest-side,var(--dl-sheen),transparent)}
+@media (hover:hover){.dl-persp:hover .dl-sheen{opacity:1}}
+
+/* ---------- status pill: the live one gets a foil sweep ---------- */
+.dl-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--wt-line-strong);background:var(--wt-subtle);color:var(--wt-body)}
+.dl-pill[data-status=live]{border-color:transparent;background:#047857;color:#fff}
+.dl-pill[data-status=live]::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.5) 50%,transparent 65%);transform:translateX(-110%);animation:dl-foil 4.5s ease-in-out infinite}
+@keyframes dl-foil{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+
+/* ---------- flip cards (both faces share one grid cell, so the taller one sets the height) ---------- */
+.dl-flip{display:block;width:100%;height:100%;min-height:210px;perspective:1000px;text-align:left;border-radius:16px;cursor:pointer}
+.dl-flip-in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.dl-flip[data-flipped=true] .dl-flip-in{transform:rotateY(180deg)}
+.dl-face{grid-area:1/1;display:flex;flex-direction:column;padding:22px;border-radius:16px;border:1px solid var(--wt-line);background:var(--wt-surface);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dl-face-back{transform:rotateY(180deg);background:var(--dl-paper-2);border-color:var(--dl-edge)}
+@media (hover:hover){.dl-flip:hover .dl-face{border-color:var(--wt-brand)}}
+
+/* ---------- hero stage ---------- */
+.dl-stage{height:400px;overflow:hidden;border-radius:24px;border:1px solid var(--dl-edge);background:linear-gradient(160deg,var(--dl-stage-a),var(--dl-stage-b));display:grid;place-items:center}
+.dl-stage-note{position:absolute;left:20px;bottom:16px;font-size:12px;font-weight:600;color:var(--wt-body)}
+.dl-stage i{display:block;height:7px;border-radius:4px;background:var(--dl-edge)}
+.dl-stage i:last-child{width:60%}
+.dl-stage b{color:var(--wt-ink)}
+
+.dl-gift{position:relative;width:220px;height:170px;margin-top:90px}
+.dl-gift-box{position:absolute;inset:36px 10px 0;border-radius:6px 6px 14px 14px;background:linear-gradient(180deg,var(--dl-box),var(--dl-box-2));box-shadow:var(--dl-shadow)}
+.dl-gift-lid{position:absolute;left:0;right:0;top:26px;height:42px;border-radius:10px;background:var(--dl-box);box-shadow:var(--dl-shadow);transform-origin:0 100%}
+.dl-ribbon-v{position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:var(--dl-ribbon);opacity:.9}
+.dl-bow::before,.dl-bow::after{content:"";position:absolute;bottom:100%;width:42px;height:26px;border:8px solid var(--dl-ribbon);border-radius:60% 40% 10% 50%}
+.dl-bow::before{right:50%}.dl-bow::after{left:50%;border-radius:40% 60% 50% 10%}
+.dl-gift-card{position:absolute;left:36px;right:36px;top:22px;height:130px;padding:14px;display:grid;gap:9px;align-content:start;border-radius:12px;background:var(--dl-paper);border:1px solid var(--dl-edge);font-size:13px}
+.dl-tag{position:absolute;right:-34px;bottom:26px;padding:9px 14px 9px 18px;border-radius:6px 12px 12px 6px;background:var(--dl-paper);border:1px solid var(--dl-edge);color:var(--wt-ink);font-size:13px;font-weight:700;box-shadow:var(--dl-shadow);cursor:grab}
+.dl-tag:active{cursor:grabbing}
+@media (hover:none){.dl-tag{pointer-events:none}}
+
+.dl-cal{position:relative;width:210px;height:230px;margin-top:20px;perspective:900px}
+.dl-cal-page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:var(--dl-paper);border:1px solid var(--dl-edge);box-shadow:var(--dl-shadow)}
+.dl-cal-page span{font-size:15px;font-weight:700;color:var(--wt-brand-ink)}
+.dl-cal-page b{font-size:104px;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.dl-cal-under{transform:translateY(8px) scale(.97)}.dl-cal-under2{transform:translateY(16px) scale(.94)}
+.dl-cal-top{transform-origin:50% 0;background:var(--dl-paper-2)}
+.dl-cal-bar{position:absolute;left:-8px;right:-8px;top:-10px;height:22px;border-radius:8px;background:var(--dl-box)}
+
+.dl-env{position:relative;width:260px;height:170px;margin-top:70px;perspective:900px}
+.dl-env-back,.dl-env-front{position:absolute;inset:0;border-radius:12px}
+.dl-env-back{background:var(--dl-box-2);box-shadow:var(--dl-shadow)}
+.dl-env-front{background:var(--dl-box);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.dl-env-flap{position:absolute;left:0;right:0;top:0;height:100px;background:var(--dl-box);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
+.dl-env-letter{position:absolute;left:24px;right:24px;top:14px;height:140px;padding:16px;display:grid;gap:10px;align-content:start;border-radius:10px;background:var(--dl-paper);border:1px solid var(--dl-edge);color:var(--wt-brand-ink)}
+
+.dl-tix{position:relative;width:170px;height:230px}
+.dl-ticket{position:absolute;inset:0;padding:20px;display:grid;gap:11px;align-content:end;border-radius:16px;background:var(--dl-paper-2);border:1px solid var(--dl-edge);box-shadow:var(--dl-shadow);font-size:14px;transform-origin:50% 100%}
+.dl-ticket::before{content:"";height:92px;border-radius:9px;background:var(--dl-box);opacity:.55}
+.dl-ticket-main{background:var(--dl-paper)}.dl-ticket-main::before{opacity:1}
+
+/* ---------- footer block (the footer is dark in both themes) ---------- */
+.dl-foot-sub{margin-bottom:9px;font-size:11.5px;font-weight:700;color:#94a3b8}
+.dl-foot-sub[data-status=live]{color:#6ee7b7}
+.dl-foot-all{display:inline-block;border-radius:4px;font-size:13px;font-weight:600;color:#6ee7b7;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.dl-foot-all:hover{text-decoration-color:currentColor}
+
+@media (max-width:640px){.dl-stage{height:340px}.dl-flip{min-height:180px}}
+@media (prefers-reduced-motion:reduce){.dl-pill[data-status=live]::after{display:none}.dl-flip-in{transition:none!important}}
+
+/* ---------- contrast on the offer pages: darker button green and body-toned breadcrumbs (AA in both themes) ---------- */
+.dl-cta.wt-btn{background:#047857;color:#fff}
+.dl-cta.wt-btn:hover{background:#065f46}
+.dl-crumbs nav{color:var(--wt-body)}

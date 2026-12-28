@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Activity, ArrowRight, Bell, Bot, ChevronDown, Code2, FileText, LogIn, Mail, Menu, Plug, Search, ShieldCheck, Sparkles, Zap, type LucideIcon } from 'lucide-react';
+import { Activity, ArrowRight, Award, Bell, Bot, ChevronDown, Code2, CreditCard, FileText, Globe, LogIn, Mail, Menu, Plug, Search, ShieldCheck, Sparkles, Tag, Zap, type LucideIcon } from 'lucide-react';
 import { MODULES, TOOLS } from '../../content/catalog';
-import { WebsiteTesterLogo, SocialIconButtons, ThemeToggle } from '../brand';
+import { LerixoLogo, SocialIconButtons, ThemeToggle } from '../brand';
 import { ButtonLink } from '../ui/core';
 import { FOOTER_COLUMNS, FOOTER_LEGAL, type SitemapGroup } from '../../content/footerSitemap';
 import { ARCH_SECTIONS } from '../../content/architecture';
@@ -11,7 +11,10 @@ import { Drawer } from '../ui/overlay';
 import { CommandPalette, useCommandShortcut } from './CommandPalette';
 import { cn } from '../../lib/cn';
 import { PageFaq } from '../content/PageFaq';
-import { NavBunny } from './NavBunny';
+import { NavHighlight } from './NavHighlight';
+import { FooterDeals } from '../deals/FooterDeals';
+import { DEALS_PATH, DEALS_TITLE } from '../../content/deals';
+import './footer-recognition.css';
 
 type MenuItem = { to: string; label: string; text?: string; icon?: LucideIcon };
 type MenuSection = { title?: string; items: MenuItem[] };
@@ -90,10 +93,18 @@ const NAV: NavEntry[] = [
     sections: [{ items: [
       { to: '/about', label: 'About' }, { to: '/customers', label: 'Customers' }, { to: '/enterprise', label: 'Enterprise' },
       { to: '/careers', label: 'Careers' }, { to: '/press', label: 'Press' }, { to: '/partners', label: 'Partners' },
+      { to: '/recognition', label: 'Recognition' },
     ] }],
   } },
   { kind: 'link', to: '/how-it-works', label: 'How It Works' },
-  { kind: 'link', to: '/pricing', label: 'Pricing' },
+  { kind: 'menu', menu: {
+    name: 'Pricing', cols: 1, width: 'w-[280px]',
+    sections: [{ items: [
+      { to: '/pricing', label: 'Plans & Pricing', text: 'Free, Pro and Enterprise', icon: CreditCard },
+      { to: DEALS_PATH, label: DEALS_TITLE, text: 'Live and upcoming offers', icon: Tag },
+      { to: '/pricing/fair-price-guarantee', label: 'Fair Price Guarantee', text: 'Pricing by country', icon: Globe },
+    ] }],
+  } },
   { kind: 'link', to: '/about', label: 'About' },
   { kind: 'link', to: '/contact', label: 'Contact' },
 ];
@@ -106,6 +117,10 @@ const menuLinks = (m: MenuDef) => [...m.sections, ...(m.band ?? [])].flatMap((s)
 /** True when the current page belongs to this menu (drives the active indicator). */
 const menuActive = (m: MenuDef, path: string) =>
   menuLinks(m).some((it) => path === it.to || path.startsWith(`${it.to}/`)) || (m.footer ? path === m.footer.to : false);
+
+/** The menu entry for the current page: the longest match, so /pricing/deals_and_offers/* marks Deals & Offers, not Plans. */
+const currentItem = (m: MenuDef, path: string) =>
+  menuLinks(m).filter((it) => path === it.to || path.startsWith(`${it.to}/`)).sort((a, b) => b.to.length - a.to.length)[0]?.to;
 
 const NAV_ITEM = 'relative isolate h-9 px-2 2xl:px-3 rounded-full inline-flex items-center gap-1 whitespace-nowrap transition-colors duration-200 hover:text-brand-ink';
 
@@ -134,6 +149,7 @@ function NavMenu({ menu, open, setOpen, active, hover, highlighted }: { menu: Me
     links[n]?.focus();
   };
   const close = () => setOpen(null);
+  const current = currentItem(menu, useLocation().pathname);
   // A mouse click on an already hover-opened menu keeps it open; touch and keyboard toggle.
   const onTriggerClick = () => setOpen(pointerType.current === 'mouse' ? menu.name : open ? null : menu.name);
   const gridCols = { 1: '', 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-[1.25fr_1fr_1fr_1fr]' }[menu.cols];
@@ -169,8 +185,8 @@ function NavMenu({ menu, open, setOpen, active, hover, highlighted }: { menu: Me
                       {sec.items.map((it) => {
                         const Icon = it.icon;
                         return (
-                          <Link key={it.to} to={it.to} onClick={close} style={{ ['--i' as string]: itemIndex++ }}
-                            className={cn('wt-dd-item group rounded-xl hover:bg-brand-soft focus:bg-brand-soft flex items-start gap-2.5 outline-none transition-colors duration-150', menu.mega ? 'px-3 py-1.5' : 'px-3 py-2')}>
+                          <Link key={it.to} to={it.to} onClick={close} aria-current={current === it.to ? 'page' : undefined} style={{ ['--i' as string]: itemIndex++ }}
+                            className={cn(current === it.to && 'bg-brand-soft', 'wt-dd-item group rounded-xl hover:bg-brand-soft focus:bg-brand-soft flex items-start gap-2.5 outline-none transition-colors duration-150', menu.mega ? 'px-3 py-1.5' : 'px-3 py-2')}>
                             {Icon && <Icon className="w-4 h-4 text-brand-ink mt-0.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />}
                             <span className="min-w-0">
                               <span className="block text-xs font-bold text-ink transition-colors group-hover:text-brand-ink group-focus:text-brand-ink">{it.label}</span>
@@ -250,12 +266,12 @@ export function MarketingHeader() {
     <header data-scrolled={scrolled} className={cn('sticky top-0 z-40 bg-header backdrop-blur-md border-b transition-[box-shadow,border-color] duration-300', scrolled ? 'border-line shadow-[0_8px_30px_-12px_rgb(0_0_0/0.45)]' : 'border-line/60')}>
       <span aria-hidden className="wt-header-line" />
       <div className="wt-container h-16 xl:h-20 flex items-center gap-3 2xl:gap-4">
-        <Link to="/" aria-label="Website Tester home" className="shrink-0"><WebsiteTesterLogo /></Link>
+        <Link to="/" aria-label="Lerixo home" className="shrink-0"><LerixoLogo /></Link>
         <MotionConfig reducedMotion="user">
         <nav ref={navRef} aria-label="Main" onPointerLeave={() => setHovered(null)} onBlur={(e) => { if (!navRef.current?.contains(e.relatedTarget as Node)) setHovered(null); }}
           className="relative hidden xl:flex flex-1 self-stretch justify-center items-end pb-1.5 gap-0.5 text-[13px] font-medium text-body">
-          {/* Highlight pill, scan bar and the hopping bunny: hovered item, else the open dropdown, else the current page. */}
-          <NavBunny navRef={navRef} target={hovered ?? menu ?? activeNavKey(pathname)} />
+          {/* Highlight pill and scan bar: hovered item, else the open dropdown, else the current page. */}
+          <NavHighlight navRef={navRef} target={hovered ?? menu ?? activeNavKey(pathname)} />
           {NAV.map((n) => {
             const key = n.kind === 'menu' ? n.menu.name : n.to;
             const track = { onPointerEnter: () => setHovered(key), onFocus: () => setHovered(key) };
@@ -295,7 +311,7 @@ export function MarketingHeader() {
                 <div key={sec.title ?? si} className="pb-2">
                   {sec.title && <div className="px-2 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted">{sec.title}</div>}
                   <div className="grid grid-cols-2 gap-0.5">
-                    {sec.items.map((it) => <Link key={it.to} to={it.to} className="px-2 py-2 rounded-lg text-sm text-body hover:bg-subtle hover:text-ink">{it.label}</Link>)}
+                    {sec.items.map((it) => <Link key={it.to} to={it.to} aria-current={currentItem(n.menu, pathname) === it.to ? 'page' : undefined} className="px-2 py-2 rounded-lg text-sm text-body hover:bg-subtle hover:text-ink aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-ink">{it.label}</Link>)}
                   </div>
                 </div>
               ))}
@@ -334,13 +350,18 @@ export function MarketingFooter() {
         {/* ---- 1. Brand, contact, social and the quick-check call to action */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 items-start">
           <div className="space-y-4" data-reveal="fade">
-            <WebsiteTesterLogo darkText={false} />
+            <LerixoLogo darkText={false} />
             <p className="text-sm font-semibold text-white">Catch website issues before your users do.</p>
             <p className="text-[13px] text-slate-400 leading-relaxed max-w-md">20 audit modules and 8 inspection tools in one dashboard for every site you run, with monitoring, severity alerts and shareable reports.</p>
             <div className="flex flex-wrap items-center gap-4">
               <div className="wt-socials"><SocialIconButtons /></div>
               <a href="mailto:dipak@1xl.com" className="inline-flex items-center gap-2 text-xs font-mono text-brand-bright hover:underline underline-offset-4"><Mail className="w-3.5 h-3.5" /> dipak@1xl.com</a>
             </div>
+            {/* Recognition badge: opens /recognition. */}
+            <Link to="/recognition" className="fx-recog">
+              <span className="fx-recog-ico" aria-hidden="true"><Award className="w-[18px] h-[18px]" strokeWidth={2.2} /></span>
+              <span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span>
+            </Link>
           </div>
           <div data-reveal="up" data-delay="100" className="wt-card wt-card-soft p-5 rounded-2xl bg-white/[0.05] backdrop-blur-sm border border-white/10 shadow-[0_20px_50px_-30px_rgb(16_185_129/0.45)] flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex-1">
@@ -357,7 +378,7 @@ export function MarketingFooter() {
         {/* ---- 2. Sitemap of every public page. Resources and Company lead on the left. */}
         <section aria-labelledby="footer-sitemap-title" className="mt-12">
           <h2 id="footer-sitemap-title" className="mb-8" data-reveal="fade">
-            <span className="wt-footer-pill"><Sparkles className="w-3.5 h-3.5 text-brand-bright" aria-hidden /><span className="wt-footer-pill-text text-sm font-bold tracking-wide">Explore Website Tester</span></span>
+            <span className="wt-footer-pill"><Sparkles className="w-3.5 h-3.5 text-brand-bright" aria-hidden /><span className="wt-footer-pill-text text-sm font-bold tracking-wide">Explore Lerixo</span></span>
           </h2>
           {/* 2 columns on phones, 3 on tablets, 6 on desktop; columns fade up one after another.
               Right padding keeps the last column clear of the floating scroll arrows. */}
@@ -389,6 +410,7 @@ export function MarketingFooter() {
               </h2>
               <div data-reveal-stagger="up" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-9 xl:pr-16">
                 {sec.groups.map((g) => <SitemapGroupNav key={g.title} group={g} idPrefix={`arch-${sec.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} />)}
+                {sec.title === 'Ecosystem' && <FooterDeals />}
               </div>
             </section>
           ))}
@@ -398,7 +420,7 @@ export function MarketingFooter() {
       {/* ---- 5. Credit strip, like the other Ullaa products */}
       <div className="relative border-t border-white/10 bg-black/25">
         <p className="wt-container py-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-slate-400">
-          <span>© {new Date().getFullYear()} Website Tester · Part of Ullaa. All Rights Reserved.</span>
+          <span>© {new Date().getFullYear()} Lerixo · Part of Ullaa. All Rights Reserved.</span>
           <span className="font-semibold text-white">Made With{' '}
             <a href="https://mengo.si" target="_blank" rel="noopener noreferrer" className="wt-focus rounded-sm text-brand-bright underline underline-offset-4 decoration-brand/60 hover:decoration-brand-bright transition-colors">mengo.si</a>
           </span>

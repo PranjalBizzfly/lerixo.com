@@ -40,7 +40,7 @@ export const ButtonLink = ({ to, variant, size, icon, className, children }: { t
     : <Link to={to} className={buttonClass(variant, size, className)}>{icon}{children}</Link>;
 
 export const Card = ({ className, children, as: Tag = 'div', ...rest }: { className?: string; children: ReactNode; as?: 'div' | 'section' | 'article' } & Record<string, unknown>) => (
-  <Tag className={cn('rounded-2xl bg-surface border border-line shadow-[0_2px_10px_rgba(15,23,42,0.04)]', className)} {...rest}>{children}</Tag>
+  <Tag className={cn('rounded-2xl bg-surface border border-line shadow-[0_2px_10px_rgba(15,26,22,0.04)]', className)} {...rest}>{children}</Tag>
 );
 
 export const CardHeader = ({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: ReactNode }) => (
@@ -60,7 +60,7 @@ const tones: Record<Tone, string> = {
   good: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30',
   warn: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30',
   bad: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/30',
-  info: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30',
+  info: 'bg-subtle text-body border-line-strong',
 };
 export const Badge = ({ tone = 'neutral', children, className }: { tone?: Tone; children: ReactNode; className?: string }) => (
   <span className={cn('inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold whitespace-nowrap', tones[tone], className)}>{children}</span>

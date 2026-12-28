@@ -143,7 +143,7 @@ export function LaserPortal() {
           <div className="lp-ring">
             <svg viewBox="0 0 100 100">
               <defs>
-                <linearGradient id="lp-ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#34d399" /><stop offset="1" stopColor="#14b8a6" /></linearGradient>
+                <linearGradient id="lp-ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#34d399" /><stop offset="1" stopColor="#059669" /></linearGradient>
               </defs>
               <circle cx="50" cy="50" r={R} className="lp-ring-track" />
               <circle ref={scoreRingRef} cx="50" cy="50" r={R} className="lp-ring-fill" strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - SCORE / 100)} />

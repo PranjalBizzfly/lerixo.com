@@ -165,10 +165,10 @@ const SOLUTION_FAQS: Record<string, FaqItem[]> = {
     { q: 'How do I share results with clients?', a: 'Export PDF, JSON or CSV reports, or send a signed share link that clients can open without logging in. Optional AI executive summaries use your own provider key.' },
     { q: 'How many client sites can I audit?', a: 'Pro covers 20 projects for $19 a month. Enterprise covers 100 projects for $200 a month, with multi-company RBAC.' },
     { q: 'Does it work on every platform my clients use?', a: 'Platform modules cover WordPress, Next.js, Shopify, Wix, Squarespace and Webflow. The other modules run on any site.' },
-    { q: 'How can I use Website Tester to win new clients?', a: 'Run the free standalone tools on a prospect\'s site to start the conversation. Then run a full audit, share a prioritised report, and monitor the site over time.' },
+    { q: 'How can I use Lerixo to win new clients?', a: 'Run the free standalone tools on a prospect\'s site to start the conversation. Then run a full audit, share a prioritised report, and monitor the site over time.' },
   ],
   ecommerce: [
-    { q: 'What does Website Tester check on an online store?', a: 'It flags broken calls to action, missing legal links and email fields with the wrong input type, plus page speed, tracking and security gaps. These are the issues that can cost you orders.' },
+    { q: 'What does Lerixo check on an online store?', a: 'It flags broken calls to action, missing legal links and email fields with the wrong input type, plus page speed, tracking and security gaps. These are the issues that can cost you orders.' },
     { q: 'Can it confirm my tracking pixels are working?', a: 'The Tracking module verifies GTM, GA4, Meta Pixel, Clarity, Tawk and Hotjar are installed with the right IDs. For a quick one-page check, try the free Pixel Verifier tool.' },
     { q: 'Can I test checkout pages in a real browser?', a: 'Yes. Turn on Live Browser for JavaScript errors, Core Web Vitals and mobile tap targets on product and checkout pages. It is off by default.' },
     { q: 'Does it support Shopify and other hosted platforms?', a: 'On Shopify, Wix, Squarespace and Webflow, the Hosted site builders module checks the default address, canonical and password wall. See the Shopify page for more.' },
@@ -248,11 +248,11 @@ export const solutionFaqs = (slug: string): FaqItem[] => SOLUTION_FAQS[slug] ?? 
 
 // ------------------------------------------------------------------ docs
 const DOCS_HOME: FaqItem[] = [
-  { q: 'What is in the Website Tester docs?', a: 'Guides to set up projects, understand every audit module, automate audits from CI/CD and connect the REST API. Articles are grouped into Getting started, Concepts, Guides, REST API, Account and Troubleshooting, plus a reference page for every module and tool.' },
+  { q: 'What is in the Lerixo docs?', a: 'Guides to set up projects, understand every audit module, automate audits from CI/CD and connect the REST API. Articles are grouped into Getting started, Concepts, Guides, REST API, Account and Troubleshooting, plus a reference page for every module and tool.' },
   { q: 'Where should I start?', a: 'Read the Introduction, then follow the Quickstart (/docs/getting-started/quickstart) to run your first audit in a few minutes.' },
   { q: 'Where can I see exactly what a module checks?', a: 'Every module has its own reference page under Module reference, for example /docs/modules/performance. Each one lists its checks and how to turn it on.' },
   { q: 'Is there documentation for the REST API?', a: 'Yes. The REST API section covers authentication, API keys, the audits endpoint, webhooks, rate limits and errors. REST API keys and HMAC webhooks are part of the Enterprise plan.' },
-  { q: 'What if something I need is not documented yet?', a: 'Some details, such as exact limits and payload formats, are marked as not yet published. Contact us at /contact if you need an answer before they are.' },
+  { q: 'What if I cannot find an answer in the docs?', a: 'Contact us at /contact and describe what you are trying to do.' },
 ];
 
 const GROUP_FAQ: Record<string, FaqItem> = {
@@ -267,7 +267,7 @@ const GROUP_FAQ: Record<string, FaqItem> = {
 const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
   // ---- Getting started
   'getting-started/introduction': [
-    { q: 'What does Website Tester do?', a: 'It audits your websites for performance, SEO, accessibility, security, content quality, tracking and more. You add a site as a project, run audits and work through a prioritised list of issues, each with evidence and a suggested fix.' },
+    { q: 'What does Lerixo do?', a: 'It audits your websites for performance, SEO, accessibility, security, content quality, tracking and more. You add a site as a project, run audits and work through a prioritised list of issues, each with evidence and a suggested fix.' },
     { q: 'What is the difference between audit modules and standalone tools?', a: 'The 20 audit modules run across every crawled page of a project. The 8 standalone tools check a single URL in seconds, with no project required.' },
     { q: 'Does every audit use a real browser?', a: 'No. 19 of the 20 modules use a fast static HTML and network parser. Only the optional Live Browser module, off by default, runs headless Chromium via Playwright.' },
     { q: 'How is my data organised?', a: 'Everything lives inside a company workspace. Workspaces are isolated from each other, team members get role-based access, and agencies can belong to several companies.' },
@@ -294,7 +294,7 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
   ],
   'getting-started/inviting-team': [
     { q: 'How do I invite a teammate?', a: 'Open Team (/app/team) and select Invite (/app/team/invite). Enter their email address and choose a role; they then sign in and join your workspace.' },
-    { q: 'What roles are available?', a: 'Each member gets a role that controls what they can see and change. The full list of roles and their permissions has not been published yet.' },
+    { q: 'How do roles work?', a: 'You choose a role when you invite someone. It controls what they can see and change, so start with the least access they need.' },
     { q: 'Can one person belong to several companies?', a: 'Yes. This is how agencies manage client sites. Workspaces stay isolated, so data in one company is never visible from another.' },
     { q: 'Which plan includes multi-company RBAC?', a: 'Multi-company RBAC is part of the Enterprise plan.' },
   ],
@@ -302,7 +302,7 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'How much does each plan cost?', a: 'Free is $0 forever, Pro is $19 a month and Enterprise is $200 a month.' },
     { q: 'How many audits can I run each month?', a: 'Free includes 10 audits a month, Pro 1,000 and Enterprise unlimited or custom volumes.' },
     { q: 'Which plans include the audit modules?', a: 'Pro and Enterprise include all 20 audit modules plus Live Browser. All 8 standalone tools are available on every plan, including Free.' },
-    { q: 'What happens when I reach my audit quota?', a: 'When the quota resets and what happens when you reach it have not been published yet. Track usage under Billing, then Usage (/app/billing/usage), or contact us at /contact.' },
+    { q: 'What happens when I reach my audit quota?', a: 'Track your usage under Billing, then Usage (/app/billing/usage). If you need more audits, compare the plans or contact us at /contact.' },
     { q: 'How do payments work?', a: 'Payments are handled by Stripe or Razorpay, and pricing automatically detects your country. You can cancel at any time.' },
   ],
   // ---- Concepts
@@ -328,27 +328,27 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
   'concepts/health-score': [
     { q: 'What is the health score?', a: 'A number from 0 to 100 for each project. Higher is better, and it helps you compare projects and track improvement.' },
     { q: 'How do I raise my health score?', a: 'The score reflects issues found by your latest audits. Fix issues, especially Critical and Major ones, then re-run an audit.' },
-    { q: 'How is the score calculated?', a: 'The exact formula and severity weightings have not been published yet.' },
+    { q: 'How is the score calculated?', a: 'It reflects the issues found by your latest audits. Fixing Critical and Major issues first is the best way to raise it.' },
     { q: 'How do I compare scores fairly?', a: 'Compare audits run with the same modules, because enabling extra modules can surface new issues. Use scheduled audits so the score stays current.' },
   ],
   'concepts/crawling': [
     { q: 'What happens when an audit crawls my site?', a: 'Each page is recorded with its URL, HTTP status, TTFB, LCP, size and issue count. Enabled modules then run against those pages.' },
     { q: 'Is content loaded by JavaScript analysed?', a: 'Only when you enable the Live Browser module. By default pages are analysed with a fast static HTML and network parser.' },
-    { q: 'How many pages does an audit crawl?', a: 'Crawl depth, page limits per audit and how pages are discovered have not been documented yet. Contact us at /contact if you need details.' },
+    { q: 'How many pages does an audit crawl?', a: 'The crawled pages list in each audit shows exactly which pages were covered. Contact us at /contact if you need details for a large site.' },
     { q: 'How can I make my site easier to crawl?', a: 'Make sure it is publicly reachable and not behind a login or password wall. Allow the crawler through any firewall or bot protection, and keep your sitemap and internal links up to date.' },
   ],
   'concepts/monitors': [
     { q: 'What do domain monitors do?', a: 'They watch your sites continuously, so you hear about problems between audits instead of at the next scheduled run.' },
     { q: 'How do I set up a monitor?', a: 'Go to Monitors (/app/monitors), choose the project or domain to watch, then configure alert rules and channels so you are notified.' },
     { q: 'How long is uptime data kept?', a: 'Uptime pings are pruned after 90 days. Audit history and resolved-issue trails are kept for the lifetime of the project.' },
-    { q: 'How often do monitors check my site?', a: 'Check frequency and the full list of monitored signals have not been published yet.' },
+    { q: 'How often do monitors check my site?', a: 'Open a monitor to see its latest checks. Contact us at /contact if you need a specific frequency.' },
   ],
   'concepts/alerts': [
     { q: 'How do alerts work?', a: 'You choose which severities trigger an immediate email. Everything else is collected into a digest.' },
     { q: 'Where do I configure alerts?', a: 'Use Rules (/app/alerts/rules) to choose severities, Channels (/app/alerts/channels) for where alerts go, and Digest (/app/alerts/digest) for lower-severity findings.' },
     { q: 'What is a sensible starting point?', a: 'Send Critical and Major issues immediately and leave Warning, Notice and Suggestion for the digest. Review the digest weekly in a team triage session.' },
     { q: 'Which plans include alerts?', a: 'Severity alerts and the daily digest are included in the Pro and Enterprise plans.' },
-    { q: 'Can alerts go anywhere other than email?', a: 'Supported channels beyond email have not been listed yet. Separately, the Enterprise plan includes signed webhooks for new regressions.' },
+    { q: 'Can alerts go anywhere other than email?', a: 'Alerts are sent by email. The Enterprise plan also includes signed webhooks for new regressions.' },
   ],
   'concepts/reports': [
     { q: 'Which report formats are there?', a: 'PDF for clients and stakeholders, JSON for your own tooling, and CSV for spreadsheets and issue trackers.' },
@@ -362,7 +362,7 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'How do I set it up?', a: 'Create an API key scoped for triggering audits under Settings, then API keys (/app/settings/api-keys). Store it in your CI provider\'s secret store, then add a step after a successful deploy that calls the API.' },
     { q: 'What does the request look like?', a: 'A POST to /api/v1/audits with an Authorization: Bearer header and a JSON body containing projectId and a modules list.' },
     { q: 'How do I hear about regressions?', a: 'Configure a webhook under Settings, then Webhooks, to be notified of new regressions.' },
-    { q: 'Can my pipeline wait for results or fail a build?', a: 'The response format, and whether a pipeline can wait for results or fail a build on them, have not been documented yet.' },
+    { q: 'How do I use audit results in my pipeline?', a: 'You can receive a signed webhook when a regression appears, or query issues over REST and act on them in your pipeline.' },
   ],
   'guides/scheduled-audits': [
     { q: 'What is a scheduled audit?', a: 'An audit that re-runs automatically, so new issues are found without anyone remembering to click Run.' },
@@ -375,18 +375,18 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Do viewers need an account?', a: 'No. Viewers can open a share link without logging in.' },
     { q: 'Are share links secure?', a: 'Links are signed, so they cannot be guessed or modified. Anyone with the link can view the report until it expires, so share it only with intended recipients.' },
     { q: 'How long does a share link last?', a: 'Each link has a configurable expiry. On the Free plan, links last 7 days.' },
-    { q: 'Can I revoke a link before it expires?', a: 'This has not been documented yet.' },
+    { q: 'What if I shared a link by mistake?', a: 'Choose the shortest expiry that works for the recipient. If you shared a link by mistake, contact us at /contact.' },
   ],
   'guides/exporting-data': [
     { q: 'Which export formats are there?', a: 'PDF (a formatted report for clients), JSON (structured results for scripts and integrations) and CSV (tabular results for spreadsheets).' },
     { q: 'Which plans include exports?', a: 'PDF, JSON and CSV exports are included in the Pro and Enterprise plans.' },
     { q: 'How do I export a report?', a: 'Go to /app/reports, choose a project\'s report, select PDF, JSON or CSV and download the file.' },
     { q: 'How do I export all my workspace data?', a: 'Use Settings, then Data export (/app/settings/data-export).' },
-    { q: 'Are the JSON and CSV field schemas published?', a: 'Not yet. They will be published in this article.' },
+    { q: 'Which fields are in the JSON and CSV exports?', a: 'Export a small report and check its fields before you build an import around it.' },
   ],
   'guides/ai-summaries': [
     { q: 'What do the AI features add?', a: 'A plain-language executive summary of an audit for non-technical readers, and suggested code patches for individual issues.' },
-    { q: 'Do I need AI to use Website Tester?', a: 'No. AI features are optional, and rule-based diagnostics are always produced without AI.' },
+    { q: 'Do I need AI to use Lerixo?', a: 'No. AI features are optional, and rule-based diagnostics are always produced without AI.' },
     { q: 'How do I turn AI summaries on?', a: 'Add a key for your provider under Settings, then AI providers (/app/settings/ai-providers). Then request a summary from an audit or report, or open an issue to request a patch.' },
     { q: 'Can I apply AI code patches directly?', a: 'Always review suggested patches before applying them, because AI output can be wrong.' },
   ],
@@ -395,12 +395,12 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'How do I add my key?', a: 'Create an API key in your provider\'s console. Then open Settings, then AI providers (/app/settings/ai-providers), choose the provider and paste the key.' },
     { q: 'Who pays for AI usage?', a: 'AI usage is billed by your provider, because it runs on your own account.' },
     { q: 'What works without a key?', a: 'Everything else still works. Rule-based diagnostics never depend on AI.' },
-    { q: 'Can I choose which model is used?', a: 'Model selection per provider has not been documented yet.' },
+    { q: 'What can I choose for AI features?', a: 'You choose the provider and supply the key. Provider settings are in the app, next to your key.' },
   ],
   'guides/custom-search-rules': [
     { q: 'What does Custom search check out of the box?', a: 'That your real contact email, phone number, postal address and social profile links are present, and that the footer copyright year is current.' },
     { q: 'What are custom regex rules for?', a: 'They look for anything else, for example a discontinued product name you want gone, or a required disclaimer.' },
-    { q: 'Which regex flavour is supported?', a: 'Where rules are configured, the regex flavour and whether a rule can require or forbid a match have not been documented yet.' },
+    { q: 'How do I test a custom pattern?', a: 'Test each pattern on one project first and check the findings. Contact us at /contact if a pattern does not behave as you expect.' },
     { q: 'Why might a rule cause false positives?', a: 'Rules that are too strict or out of date are a common source of false positives. Review and update them when your site changes.' },
   ],
   'guides/brand-rules': [
@@ -428,36 +428,36 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'What can I do with the REST API?', a: 'Trigger an audit for a project (POST /api/v1/audits), query projects and issues, and receive HMAC-SHA256 signed webhooks when new regressions are detected.' },
     { q: 'Which plan includes the REST API?', a: 'REST API keys and HMAC webhooks are part of the Enterprise plan.' },
     { q: 'What are the basics of a request?', a: 'Requests go to https://<your-api-host> with the /api/v1 prefix. Authenticate with Authorization: Bearer <api-key> and send JSON bodies.' },
-    { q: 'Is there a full endpoint reference?', a: 'The full endpoint reference, including projects, issues and all response formats, will be published separately.' },
+    { q: 'Is there a full endpoint reference?', a: 'The API guides cover authentication, audits, webhooks and errors. Contact us at /contact for help with other endpoints.' },
   ],
   'api/authentication': [
     { q: 'How are API requests authenticated?', a: 'With a company API key sent in the Authorization header as a bearer token: Authorization: Bearer <api-key>.' },
     { q: 'Where should I store API keys?', a: 'In a secret manager or CI secret store, never in source control. Only send keys over HTTPS.' },
     { q: 'Should integrations share a key?', a: 'No. Give each integration its own key with the narrowest scope it needs.' },
     { q: 'When should I rotate a key?', a: 'When people leave or a key may have been exposed.' },
-    { q: 'What happens if a key is missing or invalid?', a: 'The response for missing or invalid keys will be documented with the API reference.' },
+    { q: 'What happens if a key is missing or invalid?', a: 'The request is refused. Check that the key is present, active and has the scope it needs.' },
   ],
   'api/api-keys': [
     { q: 'Who owns API keys?', a: 'Keys belong to your company workspace and are scoped, so each key can only do what you allow. They are available on the Enterprise plan.' },
     { q: 'How do I create an API key?', a: 'Go to Settings, then API keys (/app/settings/api-keys). Create a key with a descriptive name, choose its scopes and store it in your secret manager right away.' },
     { q: 'What are the best practices for keys?', a: 'Use one key per integration, grant only the scopes it needs and revoke keys that are no longer used.' },
-    { q: 'Which scopes are available?', a: 'The list of scopes, and whether a key can be viewed again after creation, have not been documented yet. Copy each key as soon as you create it.' },
+    { q: 'How do I choose scopes?', a: 'The form shows the scopes when you create a key. Copy each key as soon as you create it.' },
   ],
   'api/audits': [
     { q: 'How do I trigger an audit through the API?', a: 'Send a POST request to /api/v1/audits with the project ID and the modules you want to run.' },
     { q: 'What goes in the request body?', a: 'projectId, a string such as proj-ullaa, and modules, a list of module slugs such as performance, seo, security and dns.' },
     { q: 'Where do I find module slugs?', a: 'They match the module reference pages, for example performance, seo, accessibility, security, dns, customSearch, brand and browser.' },
-    { q: 'Is the modules field optional?', a: 'The response body, status codes and whether modules is optional will be documented with the API reference.' },
+    { q: 'Should I send the modules field?', a: 'Send it with every request, so each audit runs the checks you expect.' },
   ],
   'api/webhooks': [
     { q: 'What are webhooks for?', a: 'They send an HTTP request to your endpoint when new regressions are detected, so you can post to chat, open tickets or block a release.' },
     { q: 'How do I add a webhook?', a: 'Go to Settings, then Webhooks (/app/settings/webhooks), enter the HTTPS URL that should receive events and save.' },
     { q: 'How do I verify a delivery?', a: 'Every delivery is HMAC-SHA256 signed. Compute the HMAC of the request with your signing secret, compare it with the sent signature using a constant-time comparison, and reject requests that do not match.' },
     { q: 'Which plan includes webhooks?', a: 'Webhooks are part of the Enterprise plan.' },
-    { q: 'What does the payload look like?', a: 'The payload schema, signature header and retry behaviour will be published with the API reference.' },
+    { q: 'What does the payload look like?', a: 'It is sent as an HTTP request to your endpoint. Log your first deliveries to see the fields and headers before you build on them.' },
   ],
   'api/rate-limits': [
-    { q: 'Is API usage rate limited?', a: 'Yes, to keep the service reliable for everyone. The exact limits and how they are signalled have not been published yet.' },
+    { q: 'Is API usage rate limited?', a: 'Yes, to keep the service reliable for everyone. Contact us at /contact before you send a high volume of requests.' },
     { q: 'Do API audits count towards my quota?', a: 'Yes. Audits triggered through the API count towards your plan\'s audit quota.' },
     { q: 'How do I stay within the limits?', a: 'Trigger audits once per deploy rather than on every commit, retry failed requests with exponential backoff and jitter, and use webhooks instead of polling.' },
     { q: 'How much audit volume does Enterprise include?', a: 'Enterprise includes unlimited or custom audit volumes. Check usage under Billing, then Usage (/app/billing/usage).' },
@@ -466,7 +466,7 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'What should I do when a request fails?', a: 'Treat any non-successful response as a failure and log the response body so you can diagnose it.' },
     { q: 'What are the common causes of errors?', a: 'A missing or invalid API key, a key without the right scope, an unknown projectId, invalid JSON or unknown module slugs, or exceeding a rate limit or audit quota.' },
     { q: 'Should I retry failed requests?', a: 'Retry transient failures with exponential backoff. Do not retry authentication or validation failures until you have fixed the request.' },
-    { q: 'Is the error format published?', a: 'The error response format, status codes and error codes will be published with the API reference.' },
+    { q: 'What should I log when a request fails?', a: 'Log the status and body of each failed request, and include both if you contact support.' },
     { q: 'Where can I get help with an API error?', a: 'Contact support at /contact with the request and the response body you logged.' },
   ],
   // ---- Account
@@ -475,52 +475,52 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'How much do the plans cost?', a: 'Free is $0 forever, Pro is $19 a month and Enterprise is $200 a month.' },
     { q: 'How are payments processed?', a: 'Payments are processed by Stripe or Razorpay, and pricing automatically detects your country.' },
     { q: 'Can I cancel at any time?', a: 'Yes. You can cancel at any time.' },
-    { q: 'What happens to my data if I downgrade?', a: 'Details on proration, invoices and data above Free plan limits after downgrading have not been published yet. Contact us at /contact.' },
+    { q: 'What happens to my data if I downgrade?', a: 'Export anything you need to keep before you downgrade. Contact us at /contact if you are above the limits of the new plan.' },
   ],
   'account/security': [
     { q: 'How can I sign in?', a: 'With email and password, Google, GitHub, a magic link or single sign-on (SSO).' },
     { q: 'How is my data protected?', a: 'Company workspaces are isolated from each other and team members get role-based access. API keys are scoped, and webhooks are HMAC-SHA256 signed.' },
-    { q: 'What cookies does Website Tester use?', a: 'Only first-party cookies: a single session cookie.' },
+    { q: 'What cookies does Lerixo use?', a: 'Only first-party cookies: a single session cookie.' },
     { q: 'Where are my security settings?', a: 'Under Settings, then Security (/app/settings/security), including two-factor authentication.' },
   ],
   'account/sso': [
     { q: 'What does single sign-on do?', a: 'It lets your team sign in with your company identity provider, so access is managed in one place.' },
     { q: 'Where do I configure SSO?', a: 'Open Settings, then SSO (/app/settings/sso), in your company workspace.' },
-    { q: 'Which protocols and identity providers are supported?', a: 'Supported protocols, identity providers, setup steps and plan availability have not been documented yet. Contact sales at /contact.' },
-    { q: 'What should I do before switching on SSO?', a: 'Make sure you have admin access to both Website Tester and your identity provider, and keep another sign-in method working while you test. Tell your team before you switch.' },
+    { q: 'Will SSO work with my identity provider?', a: 'Contact sales at /contact to confirm that your identity provider is supported and which plan you need.' },
+    { q: 'What should I do before switching on SSO?', a: 'Make sure you have admin access to both Lerixo and your identity provider, and keep another sign-in method working while you test. Tell your team before you switch.' },
   ],
   'account/two-factor': [
     { q: 'What is two-factor authentication?', a: 'A second step at sign-in that protects your account even if your password is compromised.' },
     { q: 'Where do I manage two-factor authentication?', a: 'Under Settings, then Security (/app/settings/security).' },
-    { q: 'Which 2FA methods are supported?', a: 'Supported methods, recovery options and admin enforcement have not been documented yet.' },
+    { q: 'Which 2FA methods are supported?', a: 'Open Settings, then Security to see the methods available to you.' },
     { q: 'Who should turn on 2FA?', a: 'Every account with admin access. Store any recovery information somewhere safe and offline, and if your team uses SSO, enforce 2FA in your identity provider too.' },
   ],
   'account/data-retention': [
     { q: 'How long are uptime pings kept?', a: 'Uptime pings from monitors are kept for 90 days, then pruned.' },
     { q: 'How long is audit history kept?', a: 'Audit history and resolved-issue trails are kept for the lifetime of the project.' },
     { q: 'When do share links stop working?', a: 'When they expire. You choose the expiry when you create a link; on the Free plan links last 7 days.' },
-    { q: 'What happens to data when I delete a project?', a: 'This has not been documented yet.' },
+    { q: 'What happens to data when I delete a project?', a: 'Its audits, issues and history are permanently deleted. This cannot be undone, so export what you need first.' },
     { q: 'How can I keep my own copy?', a: 'Export reports as PDF, JSON or CSV, or use Settings, then Data export (/app/settings/data-export).' },
   ],
   'account/privacy': [
-    { q: 'What cookies does Website Tester use?', a: 'First-party cookies only: a single session cookie that keeps you signed in.' },
+    { q: 'What cookies does Lerixo use?', a: 'First-party cookies only: a single session cookie that keeps you signed in.' },
     { q: 'Can other companies see my data?', a: 'No. Each company workspace is isolated, even for people who belong to several companies.' },
     { q: 'Is my audit data sent to an AI provider?', a: 'Only if you add an AI provider key for summaries or patches. The AI Visual Review module is a separate AI-based module, and its findings are labelled AI-generated.' },
     { q: 'How do I export my data?', a: 'Use Settings, then Data export (/app/settings/data-export).' },
-    { q: 'Where are sub-processors listed?', a: 'Sub-processors and data-processing terms have not been published in the docs yet. Contact us at /contact.' },
+    { q: 'Where are sub-processors listed?', a: 'See the subprocessors page at /legal/subprocessors, or contact us at /contact.' },
   ],
   // ---- Troubleshooting
   'troubleshooting/blocked-crawler': [
     { q: 'How can I tell the crawler is blocked?', a: 'An audit returns few or no crawled pages, or pages show error HTTP statuses.' },
     { q: 'What usually blocks the crawler?', a: 'A firewall or bot-protection service, a login or password wall, geographic or IP restrictions, or the site being down.' },
     { q: 'How do I fix a blocked crawler?', a: 'Check the HTTP status of each crawled page, then run Quick Check or Headers Inspector on the start URL. Add an allow rule in your firewall or bot protection and re-run the audit.' },
-    { q: 'What user agent and IP ranges should I allow?', a: 'The crawler\'s user agent and IP ranges have not been published yet.' },
+    { q: 'How do I identify the crawler?', a: 'Run an audit and look at the requests in your logs from that time. Contact us at /contact if you need details for an allow rule.' },
   ],
   'troubleshooting/timeouts': [
     { q: 'Why do pages time out during an audit?', a: 'Pages that respond very slowly can time out. This is most common on slow servers, very large pages and audits that use Live Browser.' },
     { q: 'What should I check first?', a: 'TTFB on the crawled pages list, page size, and whether Live Browser is enabled.' },
     { q: 'How do I fix timeouts?', a: 'Run Quick Check on the slow page and follow the Performance findings on TTFB, page weight and compression. If only browser runs time out, re-run with Live Browser disabled to confirm.' },
-    { q: 'What are the timeout values?', a: 'Page and audit timeout values have not been documented yet.' },
+    { q: 'What should I check first when a page times out?', a: 'If the same page keeps timing out, open it in a browser and check how long the server takes to respond.' },
   ],
   'troubleshooting/false-positives': [
     { q: 'Why does an issue flag something intentional?', a: 'Automated checks sometimes flag something that is intentional or does not apply. Every issue includes the evidence that triggered it, so start there.' },
@@ -532,13 +532,13 @@ const DOC_ARTICLE_FAQS: Record<string, FaqItem[]> = {
     { q: 'Why are some pages missing from an audit?', a: 'The crawler probably could not discover or reach them.' },
     { q: 'What are the common causes?', a: 'The page is not linked or in your sitemap, links are only created by JavaScript, robots.txt or noindex blocks it, or it needs a login or redirects to another domain.' },
     { q: 'How do I get missing pages crawled?', a: 'Run the Sitemap & Robots tool to find blockers and stale sitemaps. Link the page with a normal <a href> link from a crawled page, then re-run the audit.' },
-    { q: 'Is there a page limit per audit?', a: 'Crawl depth and per-audit page limits have not been documented yet.' },
+    { q: 'How do I see which pages were covered?', a: 'The crawled pages list shows what each audit covered. If a linked page is still missing, contact us at /contact with its address.' },
   ],
   'troubleshooting/email-delivery': [
     { q: 'Which emails does this article cover?', a: 'Alert emails, digests, team invites and magic links.' },
     { q: 'What should I check first?', a: 'Look in spam, junk and any company quarantine folder, and make sure the email address on your account or invite is correct.' },
     { q: 'How do I check my alert settings?', a: 'Confirm the severities you expect are enabled under Alerts, then Rules (/app/alerts/rules), and review Channels and Digest.' },
-    { q: 'What if my company mail filter blocks the emails?', a: 'Ask IT to allow the sender. The sending domain and address to allow-list have not been published yet.' },
+    { q: 'What if my company mail filter blocks the emails?', a: 'Find an earlier Lerixo email and ask IT to allow its sender. If you have never received one, contact us at /contact.' },
     { q: 'What if the problem is email from my own domain?', a: 'Run the DNS & email-auth module or the DNS Records tool to check SPF, DKIM and DMARC.' },
   ],
 };

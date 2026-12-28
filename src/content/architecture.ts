@@ -12,7 +12,7 @@ export type ArchSection = { title: string; groups: SitemapGroup[] };
 export const ARCH_NEW_PAGES: [string, string, string][] = [
   // About us
   ['/about/our-story', 'Our story', 'Company'], ['/about/mission-vision', 'Mission and vision', 'Company'], ['/about/values', 'Our values', 'Company'],
-  ['/about/leadership', 'Leadership', 'Company'], ['/about/team', 'Our team', 'Company'], ['/about/locations', 'Locations', 'Company'], ['/about/awards', 'Awards and recognition', 'Company'],
+  ['/about/leadership', 'Leadership', 'Company'], ['/about/team', 'Our team', 'Company'], ['/about/locations', 'Locations', 'Company'],
   // Offerings
   ['/products', 'Products', 'Product'], ['/services', 'Services', 'Product'], ['/solutions', 'Solutions', 'Solutions'], ['/industries', 'Industries', 'Solutions'],
   // Customers
@@ -43,23 +43,14 @@ export const ARCH_NEW_PAGES: [string, string, string][] = [
   // Ecosystem pages (stand-ins for the subdomains in sections 2 to 4)
   ['/academy', 'Academy', 'Ecosystem'], ['/resellers', 'Resellers', 'Ecosystem'], ['/marketplace', 'Marketplace', 'Ecosystem'], ['/procurement', 'Procurement', 'Ecosystem'],
   ['/developers', 'Developers', 'Ecosystem'], ['/sandbox', 'Sandbox', 'Ecosystem'], ['/labs', 'Labs', 'Ecosystem'],
-  // Promotional campaigns
-  ...([
-    ['black-friday', 'Black Friday'], ['cyber-monday', 'Cyber Monday'], ['11-11-singles-day', '11.11 Singles’ Day'], ['christmas', 'Christmas'], ['new-year', 'New Year'],
-    ['boxing-day', 'Boxing Day'], ['year-end-clearance', 'Year-end clearance'], ['easter', 'Easter'], ['valentines-day', 'Valentine’s Day'], ['summer-sale', 'Summer sale'],
-    ['back-to-business', 'Back to business'], ['spring-sale', 'Spring sale'], ['anniversary', 'Anniversary'], ['founders-day', 'Founders’ Day'], ['flash-sale', 'Flash sale'],
-    ['lifetime-deal', 'Lifetime deal'], ['startup-small-business', 'Startup and small business'], ['world-productivity-day', 'World Productivity Day'], ['halloween', 'Halloween'], ['secret-deal', 'Secret deal'],
-  ] as const).map(([slug, name]): [string, string, string] => [`/deals/${slug}`, `${name} deals`, 'Deals']),
 ];
-
-const DEAL_LINKS = ARCH_NEW_PAGES.filter(([p]) => p.startsWith('/deals/')).map(([to, title]) => ({ label: title.replace(/ deals$/, ''), to }));
 
 export const ARCH_SECTIONS: ArchSection[] = [
   { title: 'Main Website', groups: [
     { title: 'About Us', links: [
       { label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Our story', to: '/about/our-story' }, { label: 'Mission and vision', to: '/about/mission-vision' },
       { label: 'Values', to: '/about/values' }, { label: 'Leadership', to: '/about/leadership' }, { label: 'Team', to: '/about/team' },
-      { label: 'Locations', to: '/about/locations' }, { label: 'Awards', to: '/about/awards' },
+      { label: 'Locations', to: '/about/locations' }, { label: 'Awards', to: '/recognition' },
     ] },
     { title: 'Offerings', links: [
       { label: 'Products', to: '/products' }, { label: 'Services', to: '/services' }, { label: 'Solutions', to: '/solutions' }, { label: 'Industries', to: '/industries' },
@@ -117,6 +108,5 @@ export const ARCH_SECTIONS: ArchSection[] = [
       { label: 'Careers', to: '/careers' }, { label: 'Trust', to: '/trust' }, { label: 'Media', to: '/media' },
       { label: 'Investors', to: '/investors' }, { label: 'Sustainability', to: '/sustainability' },
     ] },
-    { title: 'Promotional Campaigns', links: DEAL_LINKS },
   ] },
 ];

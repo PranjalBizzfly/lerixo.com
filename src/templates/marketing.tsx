@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Building2, Check, ChevronDown, ExternalLink, Info, LifeBuoy, Mail, Search, ShieldCheck, type LucideIcon } from 'lucide-react';
 import type { PageDef, FieldDef } from '../routes/types';
 import { MARKETING } from '../content/marketing';
+import { FEED_FALLBACKS } from '../content/feedFallbacks';
 import { MODULES, PLANS, TOOLS, moduleBySlug, toolBySlug, type ModuleCategory } from '../content/catalog';
 import { Blocks, slugify } from '../components/content/Blocks';
 import type { Block } from '../content/types';
@@ -21,11 +22,14 @@ import { balancedGrid } from '../lib/grid';
 import { RevealWords } from '../components/ui/reveal';
 import { Workflow } from '../components/marketing/Workflow';
 import { CoverageSection, TechSection } from '../components/marketing/TechAndCoverage';
+import { CurrentDeals } from '../components/deals/DealCard';
+import { DEALS_PATH } from '../content/deals';
 import { PlanCards, PlanComparison, PlanPersonas, PlanRecommender } from '../components/marketing/Pricing';
 import { ModuleExplainer } from '../components/marketing/ModuleExplainer';
 import { MODULE_DETAILS } from '../content/moduleDetails';
 import { AlertDemo, ExportDemo, MonitorDemo, SeverityDemo, SolutionModules, SOLUTION_MODULES } from '../components/marketing/Demos';
 
+import { PageScene } from '../components/scene3d/PageScene';
 import { Hero, Section, SectionHead } from '../components/marketing/Page';
 
 // ------------------------------------------------------------------ public forms
@@ -166,8 +170,8 @@ export function ContactPage({ def }: { def: PageDef }) {
         </aside>
       </Section>
       <Section>
-        <SectionHead eyebrow="FAQ" title="Before you write" accent="write" />
-        <div className="max-w-3xl"><Blocks blocks={[{ type: 'faq', items: CONTACT_FAQ }]} variant="marketing" /></div>
+        <SectionHead center eyebrow="FAQ" title="Before you write" accent="write" />
+        <div className="max-w-3xl mx-auto"><Blocks blocks={[{ type: 'faq', items: CONTACT_FAQ }]} variant="marketing" /></div>
       </Section>
     </>
   );
@@ -296,6 +300,18 @@ export function Pricing() {
       <Section>
         <PlanCards />
         <p data-reveal="fade" className="text-xs font-mono text-muted mt-8 text-center max-w-4xl mx-auto">Prices are monthly. No yearly option is published. Cancel anytime. Stripe and Razorpay supported. Prices are shown for your country automatically.</p>
+        <div data-reveal="up" className="mt-8 max-w-4xl mx-auto p-5 sm:p-6 rounded-2xl bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-base font-bold text-ink">Fair Price Guarantee</h2>
+            <p className="text-sm text-body mt-1">See how paid plan pricing is set by country using World Bank GDP per capita data.</p>
+          </div>
+          <Link to="/pricing/fair-price-guarantee" className="shrink-0 text-sm font-semibold text-brand-ink inline-flex items-center gap-1 hover:underline">Find your country <ArrowRight className="w-4 h-4" /></Link>
+        </div>
+      </Section>
+      <Section>
+        <SectionHead id="deals-offers" eyebrow="Deals & Offers" title="Live and upcoming offers" text="Each offer has its own page with its dates and full terms." />
+        <CurrentDeals />
+        <Link to={DEALS_PATH} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">See All Offers <ArrowRight className="w-4 h-4" /></Link>
       </Section>
       <Section>
         <SectionHead id="compare" eyebrow="Compare plans" title="Every plan, side by side" text="Usage limits, testing, reports, team access and support for each plan." />
@@ -355,7 +371,7 @@ export function ModulesIndex() {
       </Section>
       <Section><CoverageSection /></Section>
       <Section>
-        <SectionHead eyebrow="How Website Tester works" title="From URL to report in seven steps" />
+        <SectionHead eyebrow="How Lerixo works" title="From URL to report in seven steps" />
         <div data-reveal="up"><Workflow /></div>
       </Section>
     </>
@@ -475,7 +491,7 @@ export function Feed({ def }: { def: PageDef }) {
       {body.length > 0 && <Section className="space-y-10"><Blocks blocks={body} variant="marketing" /></Section>}
       <Section>
         {page && <SectionHead id="feed" eyebrow={def.title} title={FEED_HEADINGS[feed] ?? def.title} text={intro} />}
-        <Card data-reveal="up">
+        {q.status === 'unavailable' && FEED_FALLBACKS[feed] ? <div className="space-y-10"><Blocks blocks={FEED_FALLBACKS[feed]} variant="marketing" /></div> : <Card data-reveal="up">
           <QueryView query={q} empty={<EmptyState title={`No ${def.title.toLowerCase()} entries published yet`} />}>
             {(items) => (
               <ul className="divide-y divide-line" data-reveal-stagger="up">
@@ -493,7 +509,7 @@ export function Feed({ def }: { def: PageDef }) {
               </ul>
             )}
           </QueryView>
-        </Card>
+        </Card>}
       </Section>
       {closing.length > 0 && <Section><Blocks blocks={closing} variant="marketing" /></Section>}
     </>
@@ -508,7 +524,7 @@ export function SharedReport() {
   useDocumentTitle('Shared report');
   return (
     <Section className="pt-12 space-y-6">
-      <div><div className="text-xs font-mono uppercase tracking-wider text-brand-ink">Shared report</div><h1 className="text-3xl font-extrabold text-ink mt-1">Website Audit Report</h1><p className="text-sm text-muted mt-1">Shared via a signed link. No sign-in required.</p></div>
+      <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_280px]"><div className="min-w-0"><div className="text-xs font-mono uppercase tracking-wider text-brand-ink">Shared report</div><h1 className="text-3xl font-extrabold text-ink mt-1">Website Audit Report</h1><p className="text-sm text-muted mt-1">Shared via a signed link. No sign-in required.</p></div><PageScene path="/share/:token" size="doc" /></div>
       <QueryView query={q} isEmpty={(d) => !d}>
         {(d) => (
           <div className="space-y-6">

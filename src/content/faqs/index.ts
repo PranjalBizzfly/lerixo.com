@@ -4,11 +4,12 @@ import { PAGE_FAQS } from './pages';
 import { docsFaqs, moduleFaqs, solutionFaqs, toolFaqs } from './catalogFaqs';
 import { BLOG_FAQS } from './blogFaqs';
 import { ARCH_FAQS } from '../arch';
+import { DEALS, dealPath } from '../deals';
 
 export type { FaqItem } from './types';
 
 /** Pages that already show their own FAQ in the page body, so no second list is added. */
-export const PAGES_WITH_OWN_FAQ = ['/', '/faq', '/contact'];
+export const PAGES_WITH_OWN_FAQ = ['/', '/faq', '/contact', ...DEALS.map(dealPath)];
 
 export function faqFor(pathname: string): FaqItem[] | null {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;

@@ -5,7 +5,7 @@ import { Moon, Sun } from 'lucide-react';
 // Logos inside links can remount when the click navigates; a logo mounted right after a click plays the animation too.
 let lastLogoClick = 0;
 
-export const WebsiteTesterLogo = ({ darkText = true, compact = false }: { darkText?: boolean; compact?: boolean }) => {
+export const LerixoLogo = ({ darkText = true, compact = false }: { darkText?: boolean; compact?: boolean }) => {
   const ref = useRef<HTMLDivElement>(null);
   const play = () => {
     const el = ref.current;
@@ -28,14 +28,14 @@ export const WebsiteTesterLogo = ({ darkText = true, compact = false }: { darkTe
           <path d="M8.4 12.3L10.8 14.7L15.6 9.8" stroke="#2EE59D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
-      {!compact && <span className={`wt-logo-word ${darkText ? 'text-ink' : 'wt-logo-word-light text-white'}`}>Website Tester</span>}
+      {!compact && <span className={`wt-logo-word ${darkText ? 'text-ink' : 'wt-logo-word-light text-white'}`}>Lerixo</span>}
     </div>
   );
 };
 
 // Theme lives on <html data-theme> (set before paint in index.html) and in localStorage.
 const getTheme = () =>
-  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 
 export const ThemeToggle = ({ className = '' }: { className?: string }) => {
   const [theme, setTheme] = useState(getTheme);

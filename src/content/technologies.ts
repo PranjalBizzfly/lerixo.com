@@ -1,4 +1,4 @@
-// Tools & technologies behind Website Tester, and how each testing area is covered.
+// Tools & technologies behind Lerixo, and how each testing area is covered.
 // Every entry is limited to what the product copy (catalog.ts and the original landing page) already states.
 // Nothing here is a third-party endorsement: no logos are shown, only names.
 import {
@@ -58,7 +58,7 @@ export const TECHNOLOGIES: Technology[] = [
     advantages: ['Audits finish in seconds', 'No browser needed for most checks'],
   },
   {
-    name: 'Website Tester SEO checks', icon: Search, category: 'SEO analysis', status: 'integrated',
+    name: 'Lerixo SEO checks', icon: Search, category: 'SEO analysis', status: 'integrated',
     usedFor: 'Titles, meta descriptions, canonical tags, Open Graph, sitemap and image alt text.',
     howWeUseIt: 'The SEO module checks every audited page. The Schema Validator and Sitemap & Robots tools check a single URL.',
     modules: ['seo', 'content'], tools: ['schema-validator', 'sitemap-robots'],
@@ -205,7 +205,7 @@ export const TESTING_AREAS: TestingArea[] = [
       { q: 'What should I do after a finding?', a: 'Follow the fix on the finding, assign it to a teammate, then re-run the audit to confirm it is resolved.' },
     ],
     modules: ['security', 'technical', 'dns', 'wordpress', 'nextjs'], tools: ['headers-inspector', 'ssl-tls', 'dns-records'],
-    limits: 'These are configuration checks. Website Tester does not perform penetration testing or in-depth vulnerability scanning.',
+    limits: 'These are configuration checks. Lerixo does not perform penetration testing or in-depth vulnerability scanning.',
   },
   {
     id: 'accessibility', name: 'Accessibility testing', icon: Eye, status: 'partial',

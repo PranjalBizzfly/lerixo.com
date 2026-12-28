@@ -1,0 +1,1 @@
+import{r as e,H as o}from"./index-1BT8yxwA.js";function a(t=3e4){const[n,r]=e.useState(()=>Date.now());return e.useEffect(()=>{const s=window.setInterval(()=>r(Date.now()),t);return()=>window.clearInterval(s)},[t]),n}const w=()=>o(a());export{a,w as u};
