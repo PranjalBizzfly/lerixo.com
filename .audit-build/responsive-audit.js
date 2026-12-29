@@ -274,7 +274,6 @@ const ARCH_NEW_PAGES = [
   ["/about/leadership", "Leadership", "Company"],
   ["/about/team", "Our team", "Company"],
   ["/about/locations", "Locations", "Company"],
-  ["/about/awards", "Awards and recognition", "Company"],
   // Offerings
   ["/products", "Products", "Product"],
   ["/services", "Services", "Product"],
@@ -344,32 +343,114 @@ const ARCH_NEW_PAGES = [
   ["/procurement", "Procurement", "Ecosystem"],
   ["/developers", "Developers", "Ecosystem"],
   ["/sandbox", "Sandbox", "Ecosystem"],
-  ["/labs", "Labs", "Ecosystem"],
-  // Promotional campaigns
-  ...[
-    ["black-friday", "Black Friday"],
-    ["cyber-monday", "Cyber Monday"],
-    ["11-11-singles-day", "11.11 Singles’ Day"],
-    ["christmas", "Christmas"],
-    ["new-year", "New Year"],
-    ["boxing-day", "Boxing Day"],
-    ["year-end-clearance", "Year-end clearance"],
-    ["easter", "Easter"],
-    ["valentines-day", "Valentine’s Day"],
-    ["summer-sale", "Summer sale"],
-    ["back-to-business", "Back to business"],
-    ["spring-sale", "Spring sale"],
-    ["anniversary", "Anniversary"],
-    ["founders-day", "Founders’ Day"],
-    ["flash-sale", "Flash sale"],
-    ["lifetime-deal", "Lifetime deal"],
-    ["startup-small-business", "Startup and small business"],
-    ["world-productivity-day", "World Productivity Day"],
-    ["halloween", "Halloween"],
-    ["secret-deal", "Secret deal"]
-  ].map(([slug, name]) => [`/deals/${slug}`, `${name} deals`, "Deals"])
+  ["/labs", "Labs", "Ecosystem"]
 ];
-ARCH_NEW_PAGES.filter(([p]) => p.startsWith("/deals/")).map(([to, title]) => ({ label: title.replace(/ deals$/, ""), to }));
+const DEALS_PATH = "/pricing/deals_and_offers";
+const DEALS_TITLE = "Deals & Offers";
+const DEALS = [
+  {
+    slug: "christmas_offer",
+    title: "Christmas Offer",
+    name: "Christmas",
+    badge: "Christmas",
+    scene: "gift",
+    startsAt: "2026-12-01T00:00:00Z",
+    endsAt: "2026-12-31T00:00:00Z",
+    discount: null,
+    plan: "Pro",
+    headline: "A website that works while you are on holiday.",
+    summary: "December brings more visitors, more last-minute edits and fewer people at their desks. Check the pages that matter, then let alerts watch the rest.",
+    deliverables: [
+      { title: "Gift guide links", text: "Link Checker sorts up to 60 links into OK, redirect, slow or broken.", icon: "link", to: "/tools/link-checker", plan: "Free" },
+      { title: "Certificate expiry", text: "The SSL / TLS tool shows when your certificate runs out, before visitors see a warning.", icon: "lock", to: "/tools/ssl-tls", plan: "Free" },
+      { title: "Alerts while you are away", text: "Severity alerts and a daily digest bring problems to you.", icon: "bell", to: "/alerts", plan: "Pro" },
+      { title: "Quick page check", text: "Response time, page weight and the top findings for any URL.", icon: "zap", to: "/tools/quick-check", plan: "Free" }
+    ],
+    faqs: [
+      { q: "How can I find out about problems while the office is closed?", a: "Severity alerts and a daily digest, listed on the Pro plan, send problems to you instead of waiting for someone to look." },
+      { q: "What happens if my certificate expires over Christmas?", a: "Visitors would see a browser warning and many would leave. Check the expiry date now with the free SSL / TLS tool." },
+      { q: "Can I give Lerixo as a gift?", a: "Gift subscriptions are not a published option. You can share a report with someone using a share link instead." }
+    ],
+    cta: { label: "Start free", to: "/signup" },
+    closing: { title: "Check your site before you switch off", text: "The Free plan includes 1 project, 10 audits a month and all 8 standalone tools." }
+  },
+  {
+    slug: "new_year_offer",
+    title: "New Year Offer",
+    name: "New Year",
+    badge: "New Year",
+    scene: "calendar",
+    startsAt: "2026-12-31T00:00:00Z",
+    endsAt: "2027-01-08T00:00:00Z",
+    discount: null,
+    plan: "Pro",
+    headline: "A website resolution you can keep.",
+    summary: "Most website resolutions fail because someone has to remember to check. Set a baseline in January, then let scheduled audits do the remembering.",
+    deliverables: [
+      { title: "Set a baseline", text: "Run your first audit and compare every later audit against it.", icon: "chart", to: "/docs/getting-started/first-audit" },
+      { title: "Make it regular", text: "Scheduled audits run on their own, so the habit does not depend on memory.", icon: "repeat", to: "/docs/guides/scheduled-audits" },
+      { title: "Update the footer year", text: "The Custom search module checks your copyright year, which is easy to forget in January.", icon: "clock", to: "/modules/customSearch", plan: "Pro" }
+    ],
+    faqs: [
+      { q: "What is a good first check for the new year?", a: "Run a full audit to set a baseline, then fix the critical issues first. Do not forget the copyright year in your footer." },
+      { q: "How do I make website checks a regular habit?", a: "Use scheduled audits so checks run on their own. The scheduled audits guide in the docs explains how to set one up." },
+      { q: "Can I start free and upgrade later in the year?", a: "Yes. You can move from Free to Pro or Enterprise whenever you need more projects, audits or features." }
+    ],
+    cta: { label: "Create your account", to: "/signup" },
+    closing: { title: "Start the year with a baseline audit", text: "Free includes 1 project and 10 audits a month at no cost." }
+  },
+  {
+    slug: "valentines_day_offer",
+    title: "Valentine’s Day Offer",
+    name: "Valentine’s Day",
+    badge: "Valentine’s Day",
+    scene: "envelope",
+    startsAt: "2027-02-08T00:00:00Z",
+    endsAt: "2027-02-15T00:00:00Z",
+    discount: null,
+    plan: "Pro",
+    headline: "Show your website some love.",
+    summary: "Gift shops, florists and restaurants get a short, sharp rush around 14 February. Booking forms, order buttons and contact details have to be right first time.",
+    deliverables: [
+      { title: "Contact details", text: "The Custom search module checks for your real email, phone, address and social links.", icon: "phone", to: "/modules/customSearch", plan: "Pro" },
+      { title: "Booking and order buttons", text: "The Functional & UX module finds broken calls to action.", icon: "cursor", to: "/modules/functional", plan: "Pro" },
+      { title: "Gift and menu pages", text: "Quick Check shows how heavy a page is and how fast it responds.", icon: "zap", to: "/tools/quick-check", plan: "Free" }
+    ],
+    faqs: [
+      { q: "My business is busiest in February. What matters most?", a: "Booking and order buttons that work, contact details that are correct and pages that load quickly on mobile. Fix those before anything else." },
+      { q: "Can Lerixo check my contact details are correct?", a: "The Custom search module, part of the 20 audit modules listed on Pro, checks for your real email, phone, address and social links." },
+      { q: "Is the Free plan enough for one small shop?", a: "For occasional checks on one site, often yes. Free covers 1 project and 10 audits a month, and Pro adds the full set of audit modules." }
+    ],
+    cta: { label: "Create a free account", to: "/signup" },
+    closing: { title: "Make sure customers can reach you", text: "Start free with 1 project and 10 audits a month." }
+  },
+  {
+    slug: "easter_offer",
+    title: "Easter Offer",
+    name: "Easter",
+    badge: "Easter",
+    scene: "tickets",
+    startsAt: "2027-03-22T00:00:00Z",
+    endsAt: "2027-03-30T00:00:00Z",
+    discount: null,
+    plan: "Pro",
+    headline: "Launch the campaign, then enjoy the long weekend.",
+    summary: "Easter often means a landing page, a newsletter and a four-day weekend. Check all three before the break.",
+    deliverables: [
+      { title: "Campaign landing pages", text: "Link Checker confirms every link on the page goes somewhere.", icon: "link", to: "/tools/link-checker", plan: "Free" },
+      { title: "Newsletter deliverability", text: "DNS Records checks SPF and DMARC before the Easter email goes out.", icon: "server", to: "/tools/dns-records", plan: "Free" },
+      { title: "Social previews", text: "Schema Validator shows your Open Graph and X card tags, so shared links look right.", icon: "share", to: "/tools/schema-validator", plan: "Free" }
+    ],
+    faqs: [
+      { q: "How can I check how my Easter page looks when shared?", a: "Run Schema Validator on the page. It reports your Open Graph and X card tags, which control the preview on social networks." },
+      { q: "Can a marketing team share results without everyone signing up?", a: "Yes. Reports can be shared with a link, and on the Free plan share links last 7 days." },
+      { q: "Do I need a paid plan to check one landing page?", a: "No. The standalone tools are included on the Free plan and work on any public URL." }
+    ],
+    cta: { label: "Sign up free", to: "/signup" },
+    closing: { title: "Check your Easter campaign", text: "The Free plan costs nothing and includes all 8 standalone tools." }
+  }
+];
+const dealPath = (d) => `${DEALS_PATH}/${d.slug}`;
 const col = (key, label, kind, hideOnMobile) => ({ key, label, kind, hideOnMobile });
 const projectCols = [col("name", "Project", "strong"), col("url", "URL", "url"), col("score", "Score", "score"), col("critical", "Critical", "number", true), col("major", "Major", "number", true), col("lastRun", "Last audit", "text", true)];
 const issueCols = [col("title", "Issue", "strong"), col("severity", "Severity", "severity"), col("module", "Module", "module", true), col("page", "Page", "url", true), col("status", "Status", "status"), col("assignee", "Assignee", "text", true)];
@@ -432,13 +513,13 @@ const MARKETING_COPY_PAGES = [
 ];
 const FORMS = { "/demo": "demo", "/partners": "partners" };
 const FEEDS = [
-  ["/customers", "Customers", "customers", "Stories from teams that use Website Tester to keep their sites healthy."],
-  ["/careers", "Careers", "careers", "Open roles at Website Tester."],
+  ["/customers", "Customers", "customers", "Stories from teams that use Lerixo to keep their sites healthy."],
+  ["/careers", "Careers", "careers", "Open roles at Lerixo."],
   ["/press", "Press", "press", "News, announcements and media resources."],
   ["/changelog", "Changelog", "changelog", "Everything we ship, newest first."],
   ["/roadmap", "Roadmap", "roadmap", "What we are working on next."],
   ["/blog", "Blog", "blog", "Guides and notes on website quality, performance, SEO and accessibility."],
-  ["/status", "System status", "status", "Live status of the Website Tester platform."]
+  ["/status", "System status", "status", "Live status of the Lerixo platform."]
 ];
 const marketing = [
   { path: "/", title: "Catch website issues before users do", layout: "home", kind: "home" },
@@ -452,7 +533,16 @@ const marketing = [
   { path: "/blog/:slug", title: "Blog post", layout: "marketing", kind: "blogPost" },
   { path: "/share/:token", title: "Shared report", layout: "marketing", kind: "sharedReport" },
   // Pages from the site-architecture PDF, linked from the footer's architecture section.
-  ...ARCH_NEW_PAGES.map(([path, title, group]) => ({ path, title, layout: "marketing", kind: "marketing", group, props: { key: path } }))
+  ...ARCH_NEW_PAGES.map(([path, title, group]) => ({ path, title, layout: "marketing", kind: "marketing", group, props: { key: path } })),
+  // Premium product landing page (own header use, own footer) and the two policy pages linked from it.
+  { path: "/lerixo", title: "Lerixo overview", layout: "home", kind: "lerixo", group: "Product" },
+  { path: "/recognition", title: "Recognition", layout: "marketing", kind: "recognition", group: "Company" },
+  { path: "/pricing/fair-price-guarantee", title: "Fair Price Guarantee", layout: "marketing", kind: "fairPrice", group: "Product" },
+  // Deals & Offers: one hub and one page per entry in src/content/deals.ts.
+  { path: DEALS_PATH, title: DEALS_TITLE, layout: "marketing", kind: "dealsHub", group: "Product" },
+  ...DEALS.map((d) => ({ path: dealPath(d), title: d.title, layout: "marketing", kind: "deal", group: "Deals", props: { slug: d.slug } })),
+  // Old address: the awards page moved to /recognition.
+  { path: "/about/awards", title: "Awards and recognition", layout: "bare", kind: "redirect", props: { to: "/recognition", label: "Recognition" } }
 ];
 const auth = [
   ["/login", "Sign in", "login"],
@@ -618,7 +708,7 @@ const appPages = [
   settingsPage(list("/app/settings/webhooks", "Webhooks", "Signed notifications (HMAC-SHA256) sent when a regression is detected.", {
     endpoint: "webhooks.list",
     columns: [col("url", "Endpoint", "url"), col("events", "Events", "mono", true), col("lastDelivery", "Last delivery", "text", true), col("status", "Status", "status")],
-    create: { label: "Add endpoint", endpoint: "webhooks.create", successText: "Webhook endpoint added.", fields: [f("url", "Endpoint URL", "url", { required: true, placeholder: "https://hooks.example.com/website-tester" }), f("events", "Events", "select", { options: ["regression.detected"] })] }
+    create: { label: "Add endpoint", endpoint: "webhooks.create", successText: "Webhook endpoint added.", fields: [f("url", "Endpoint URL", "url", { required: true, placeholder: "https://hooks.example.com/lerixo" }), f("events", "Events", "select", { options: ["regression.detected"] })] }
   })),
   settingsPage(list("/app/settings/ai-providers", "AI providers", "Bring your own key for AI summaries and code patches. AI is optional.", {
     endpoint: "aiProviders.list",
@@ -646,9 +736,9 @@ const appPages = [
 ];
 const PAGES = [...marketing, ...auth, ...onboarding, ...docs, ...appPages, ...errors];
 ["Overview", ...DOC_GROUPS.map((g) => g[1]), "Module reference", "Tool reference"];
-const WIDTHS = [375, 768, 1280];
-const PORT = 4179;
-const DEBUG_PORT = 9339;
+const WIDTHS = process.env.AUDIT_WIDTHS?.split(",").map(Number) ?? [375, 768, 1280];
+const PORT = Number(process.env.AUDIT_PORT ?? 4179);
+const DEBUG_PORT = PORT + 5160;
 const BASE = `http://127.0.0.1:${PORT}`;
 const BROWSERS = [
   process.env.CHROME_PATH,
@@ -741,7 +831,8 @@ async function main() {
   if (!browser) throw new Error("No Chrome or Edge found; set CHROME_PATH.");
   if (!existsSync("dist/index.html")) throw new Error("Run `npm run build` first.");
   const only = process.env.AUDIT_PATHS?.split(",").map((s) => s.trim()).filter(Boolean);
-  const paths = only ?? PAGES.filter((p) => !p.path.includes(":") && p.path !== "*").map((p) => p.path);
+  const [shard, shards] = (process.env.AUDIT_SHARD ?? "1/1").split("/").map(Number);
+  const paths = (only ?? PAGES.filter((p) => !p.path.includes(":") && p.path !== "*").map((p) => p.path)).filter((_, i) => i % shards === shard - 1);
   const procs = [];
   const profile = mkdtempSync(join(tmpdir(), "wt-audit-"));
   const cleanup = () => {

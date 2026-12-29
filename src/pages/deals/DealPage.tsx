@@ -3,43 +3,21 @@ import { MotionConfig } from 'framer-motion';
 import { ArrowRight, Bell, Check, Clock, Gauge, Info, Link2, Lock, MousePointerClick, Phone, Repeat, Server, Share2, Zap, type LucideIcon } from 'lucide-react';
 import type { PageDef } from '../../routes/types';
 import { PLANS } from '../../content/catalog';
-import { DEALS_PATH, DEALS_TITLE, dealBySlug, dealFaqs, dealPath, dealStatus, dealTerms, dealWindow, type Deal, type DealIcon, type DealScene as Scene, type DealStatus } from '../../content/deals';
+import { DEALS_PATH, DEALS_TITLE, dealBySlug, dealFaqs, dealPath, dealStatus, dealTerms, dealWindow, type Deal, type DealIcon, type DealStatus } from '../../content/deals';
 import { Section, SectionHead } from '../../components/marketing/Page';
 import { Blocks } from '../../components/content/Blocks';
 import { Badge, ButtonLink } from '../../components/ui/core';
 import { Breadcrumbs, usePageMeta } from '../../components/ui/page';
 import { CurrentDeals, StatusPill } from '../../components/deals/DealCard';
+import { Countdown } from '../../components/deals/Countdown';
+import { DealBand } from '../../components/deals/DealBand';
+import { DealLayers } from '../../components/deals/DealLayers';
 import { DealScene } from '../../components/deals/DealScene';
 import { FlipCard, Magnetic } from '../../components/deals/DealMotion';
 import { useNow } from '../../components/deals/useDeals';
-import { balancedGrid } from '../../lib/grid';
 import { cn } from '../../lib/cn';
 
 const ICONS: Record<DealIcon, LucideIcon> = { link: Link2, lock: Lock, bell: Bell, zap: Zap, chart: Gauge, clock: Clock, phone: Phone, cursor: MousePointerClick, server: Server, share: Share2, repeat: Repeat };
-/** How the benefit cards arrive, so each offer page moves differently. */
-const ENTRANCE: Record<Scene, string> = { gift: 'up', calendar: 'left', envelope: 'scale', tickets: 'right' };
-
-function Countdown({ deal, status }: { deal: Deal; status: DealStatus }) {
-  const now = useNow(1000);
-  if (status === 'ended') return null;
-  const left = Math.max(0, Date.parse(status === 'live' ? deal.endsAt : deal.startsAt) - now);
-  const s = Math.floor(left / 1000);
-  const parts: [string, number][] = [['days', Math.floor(s / 86400)], ['hours', Math.floor(s / 3600) % 24], ['min', Math.floor(s / 60) % 60], ['sec', s % 60]];
-  return (
-    <div>
-      <p className="text-[13px] font-semibold text-body">{status === 'live' ? 'Ends in' : 'Starts in'}</p>
-      <div role="timer" aria-live="off" className="mt-2 grid max-w-sm grid-cols-4 gap-2">
-        {parts.map(([label, n]) => (
-          <div key={label} className="rounded-xl border border-line bg-surface py-2.5 text-center">
-            <div className="text-2xl font-extrabold tabular-nums text-ink">{String(n).padStart(2, '0')}</div>
-            <div className="text-[11px] text-muted">{label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const noticeFor = (deal: Deal, status: DealStatus) =>
   status === 'ended' ? 'This offer has ended. The published plan prices apply.'
     : deal.discount ? `${deal.discount.label}. ${deal.discount.terms}`
@@ -49,7 +27,6 @@ export default function DealPage({ def }: { def: PageDef }) {
   const deal = dealBySlug((def.props as { slug: string }).slug)!;
   const status = dealStatus(deal, useNow());
   usePageMeta({ title: deal.title, description: deal.summary, path: dealPath(deal) });
-  const benefits = balancedGrid(deal.deliverables.length, { max: 4 });
   return (
     <MotionConfig reducedMotion="user">
       <article key={deal.slug}>
@@ -73,6 +50,8 @@ export default function DealPage({ def }: { def: PageDef }) {
           <DealScene deal={deal} />
         </section>
 
+        <DealBand deal={deal} status={status} />
+
         <Section>
           <SectionHead id="terms" eyebrow="Terms" title="Terms and eligibility" text="Select a card to turn it over and read the exact terms." />
           <div data-reveal-stagger="up" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -82,23 +61,19 @@ export default function DealPage({ def }: { def: PageDef }) {
 
         <Section>
           <SectionHead eyebrow="Included" title="What to check with Lerixo" text="These features are part of the published product, with or without an offer." />
-          <div data-reveal-stagger={ENTRANCE[deal.scene]} className={benefits.container}>
-            {deal.deliverables.map((b, i) => {
-              const Icon = ICONS[b.icon];
-              return (
-                <div key={b.title} className={benefits.item(i)}>
-                  <Link to={b.to} className="wt-card wt-focus flex h-full flex-col rounded-2xl border border-line bg-surface p-5">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="wt-card-icon flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-ink"><Icon className="h-5 w-5" aria-hidden /></span>
-                      {b.plan && <Badge>{b.plan} plan</Badge>}
-                    </span>
-                    <h3 className="mt-4 font-bold text-ink">{b.title}</h3>
-                    <span className="mt-1 text-sm leading-relaxed text-body">{b.text}</span>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+          <DealLayers scene={deal.scene} items={deal.deliverables.map((b) => {
+            const Icon = ICONS[b.icon];
+            return { key: b.title, node: (
+              <Link to={b.to} draggable={false} className="wt-card wt-focus flex h-full flex-col rounded-2xl border border-line bg-surface p-5">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="wt-card-icon flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+                  {b.plan && <Badge>{b.plan} plan</Badge>}
+                </span>
+                <h3 className="mt-4 font-bold text-ink">{b.title}</h3>
+                <span className="mt-1 text-sm leading-relaxed text-body">{b.text}</span>
+              </Link>
+            ) };
+          })} />
         </Section>
 
         <Section>
@@ -124,7 +99,7 @@ export default function DealPage({ def }: { def: PageDef }) {
           <div data-reveal="scale" className="flex flex-col gap-6 rounded-3xl border border-brand/30 bg-brand-soft p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div><h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{deal.closing.title}</h2><p className="mt-2 text-ink">{deal.closing.text}</p></div>
             <div className="flex flex-wrap gap-3">
-              <Magnetic><ButtonLink to={deal.cta.to} size="lg" className="dl-cta">{deal.cta.label}</ButtonLink></Magnetic>
+              <Magnetic><ButtonLink to={deal.cta.to} size="lg" className="dl-cta">{deal.cta.label} <ArrowRight className="h-4 w-4" /></ButtonLink></Magnetic>
               <ButtonLink to="/pricing" size="lg" variant="secondary">See pricing</ButtonLink>
             </div>
           </div>

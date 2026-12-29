@@ -1,6 +1,6 @@
 /* Deals & Offers. Colours come from the site tokens; the few extra tones are defined per theme here. */
-:root,html[data-theme=dark]{--dl-stage-a:#10211c;--dl-stage-b:#0e171a;--dl-paper:#1b262a;--dl-paper-2:#20332b;--dl-edge:rgb(255 255 255/.14);--dl-box:#065f46;--dl-box-2:#115e56;--dl-ribbon:#6ee7b7;--dl-sheen:rgb(110 231 183/.14);--dl-shadow:0 22px 44px -24px rgb(0 0 0/.8)}
-html[data-theme=light]{--dl-stage-a:#e3f7ee;--dl-stage-b:#f3fbf8;--dl-paper:#fff;--dl-paper-2:#f0faf6;--dl-edge:#bfe3d5;--dl-box:#5cc9ad;--dl-box-2:#45b598;--dl-ribbon:#fff;--dl-sheen:rgb(16 185 129/.13);--dl-shadow:0 20px 38px -24px rgb(6 95 70/.38)}
+:root,html[data-theme=dark]{--dl-stage-a:#10211c;--dl-stage-b:#0e171a;--dl-paper:#1b262a;--dl-paper-2:#20332b;--dl-edge:rgb(255 255 255/.14);--dl-box:#065f46;--dl-box-2:#115e56;--dl-ribbon:#6ee7b7;--dl-sheen:rgb(110 231 183/.14);--dl-foil:rgb(167 243 208/.16);--dl-shadow:0 22px 44px -24px rgb(0 0 0/.8)}
+html[data-theme=light]{--dl-stage-a:#e3f7ee;--dl-stage-b:#f3fbf8;--dl-paper:#fff;--dl-paper-2:#f0faf6;--dl-edge:#bfe3d5;--dl-box:#5cc9ad;--dl-box-2:#45b598;--dl-ribbon:#fff;--dl-sheen:rgb(16 185 129/.13);--dl-foil:rgb(255 255 255/.75);--dl-shadow:0 20px 38px -24px rgb(6 95 70/.38)}
 
 /* ---------- pointer tilt + light ---------- */
 .dl-persp{perspective:1100px}
@@ -67,8 +67,34 @@ html[data-theme=light]{--dl-stage-a:#e3f7ee;--dl-stage-b:#f3fbf8;--dl-paper:#fff
 .dl-foot-all{display:inline-block;border-radius:4px;font-size:13px;font-weight:600;color:#6ee7b7;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
 .dl-foot-all:hover{text-decoration-color:currentColor}
 
+/* one diagonal foil sweep on load, and again each time the pointer enters */
+.dl-stage-foil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,var(--dl-foil) 50%,transparent 62%);transform:translateX(-110%);animation:dl-sweep 1.5s ease-out .5s}
+@media (hover:hover){.dl-persp:hover .dl-stage-foil{animation:dl-sweep-again 1.5s ease-out}}
+@keyframes dl-sweep{to{transform:translateX(110%)}}
+@keyframes dl-sweep-again{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+
+/* ---------- dates, countdown and price band ---------- */
+.dl-band{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;padding:clamp(20px,4vw,44px);border-radius:24px;border:1px solid var(--dl-edge);background:linear-gradient(160deg,var(--dl-stage-a),var(--dl-stage-b))}
+@media (min-width:1024px){.dl-band{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
+.dl-window{position:relative;height:22px}
+.dl-track{position:absolute;inset:6px 0;border-radius:6px;overflow:hidden;background:var(--dl-edge)}
+.dl-track i{display:block;height:100%;background:var(--wt-brand);transform-origin:0 50%}
+.dl-window[data-status=upcoming] .dl-track i{opacity:.4}
+.dl-window[data-status=upcoming] .dl-mark{display:none}
+.dl-mark{position:absolute;inset:0;pointer-events:none}
+.dl-mark span{position:absolute;left:-7px;top:0;width:14px;height:22px;border-radius:5px;background:var(--dl-paper);border:3px solid var(--wt-brand)}
+.dl-fact,.dl-panel{min-width:0;border-radius:16px;border:1px solid var(--dl-edge);background:var(--dl-paper)}
+.dl-fact{padding:16px 18px}
+.dl-fact dt{font-size:13px;color:var(--wt-body)}
+.dl-fact dd{margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--wt-ink)}
+.dl-fact dd small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--wt-body)}
+.dl-fact dd.dl-fact-text{font-size:18px;line-height:1.5;letter-spacing:-.01em}
+.dl-panel{padding:24px;box-shadow:var(--dl-shadow)}
+.dl-cta svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.dl-cta:hover svg{transform:translateX(4px)}
+
 @media (max-width:640px){.dl-stage{height:340px}.dl-flip{min-height:180px}}
-@media (prefers-reduced-motion:reduce){.dl-pill[data-status=live]::after{display:none}.dl-flip-in{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.dl-stage-foil{display:none}.dl-cta svg{transition:none}.dl-pill[data-status=live]::after{display:none}.dl-flip-in{transition:none!important}}
 
 /* ---------- contrast on the offer pages: darker button green and body-toned breadcrumbs (AA in both themes) ---------- */
 .dl-cta.wt-btn{background:#047857;color:#fff}

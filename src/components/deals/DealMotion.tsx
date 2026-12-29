@@ -1,16 +1,23 @@
 // Motion building blocks for the offer pages. Transform and opacity only; pointer effects run for a mouse
 // only (never touch) and everything is off under prefers-reduced-motion.
-import { useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useState, type PointerEvent, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { cn } from '../../lib/cn';
 import type { DealTerm } from '../../content/deals';
 
 const SPRING = { stiffness: 180, damping: 20, mass: 0.6 };
 
+/** True with a mouse or trackpad. Dragging is off everywhere else, so touch scrolling stays free. */
+export function useFinePointer() {
+  const [fine, setFine] = useState(false);
+  useEffect(() => { setFine(window.matchMedia('(hover: hover) and (pointer: fine)').matches); }, []);
+  return fine;
+}
+
 /** Card that leans towards the cursor in 3D, with a soft light that follows it. */
-export function TiltCard({ children, className, max = 7 }: { children: ReactNode; className?: string; max?: number }) {
+export function TiltCard({ children, className, max = 7, spring = SPRING }: { children: ReactNode; className?: string; max?: number; spring?: typeof SPRING }) {
   const reduced = useReducedMotion();
-  const rotateX = useSpring(0, SPRING), rotateY = useSpring(0, SPRING);
+  const rotateX = useSpring(0, spring), rotateY = useSpring(0, spring);
   const x = useMotionValue(0), y = useMotionValue(0);
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (reduced || e.pointerType !== 'mouse') return;
